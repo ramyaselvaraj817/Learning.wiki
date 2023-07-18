@@ -1,6 +1,5 @@
-sample code with explanations for some of the commonly used React hooks:
 
-Certainly! Here's an explanation of each React hook with detailed examples:
+ Explanation of each React hook with detailed examples:
 
 1. **useState**:
    - Description: useState is used to add state to functional components.
