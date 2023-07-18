@@ -1,4 +1,4 @@
-## REACT INTERVIEW Questions & Answers
+## REACT INTERVIEW Questions & Detailed Answers
 
 ## 1. What is React?
 * React is an open-source JavaScript library for building user interfaces. It was developed by Facebook and is widely used by developers to create dynamic and interactive web applications. React allows developers to efficiently build reusable UI components and manage the state of those components.
