@@ -1,1 +1,1 @@
-## # REACT INTERVIEW Questions & Answers
+## REACT INTERVIEW Questions & Answers
