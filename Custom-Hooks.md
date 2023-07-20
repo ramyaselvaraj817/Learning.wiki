@@ -1,3 +1,23 @@
+# Short Definition of Custom Hook:
+A custom hook in React is a JavaScript function that follows the naming convention of starting with the prefix "use" and encapsulates reusable logic, state, or side effects, allowing it to be shared across multiple components.
+
+# Uses of Custom Hook:
+1. Reusability: Custom hooks promote code reusability by encapsulating complex logic and functionalities, reducing duplication and making it easy to share code across different components.
+
+2. Logic Abstraction: Custom hooks abstract away complex logic, making component code cleaner, more focused on presentation, and easier to understand.
+
+3. State Management: Custom hooks can handle stateful logic, providing a way to manage state across components without resorting to higher-order components or render props.
+
+4. Code Organization: Custom hooks help organize code by separating concerns and making components more maintainable and readable.
+
+5. Performance Optimization: Custom hooks, like `useMemo` and `useCallback`, can optimize performance by memoizing expensive computations or preventing unnecessary re-renders.
+
+6. Encapsulation: Custom hooks encapsulate functionalities, providing a clean and modular way to handle specific tasks in your React application.
+
+7. Composability: Custom hooks are composable, allowing you to combine them with other hooks or components to build more complex behaviors.
+
+Overall, custom hooks are a powerful feature in React that contributes to cleaner, more reusable, and maintainable codebases by abstracting logic and promoting code organization. They are a key tool for developing scalable and efficient React applications.
+
 Sample implementation of a custom hook called `useToggle`, which allows you to toggle between two states.
 
 # useToggle
