@@ -129,28 +129,50 @@
    Explanation: In the example above, the `useMemo` hook is used to memoize the result of an expensive calculation. The result is calculated only when the `number` prop changes, preventing unnecessary re-computations.
 
 # 6. useCallback:
+ In React, the `useCallback` hook is used to memoize a function, preventing unnecessary re-creation of the function on each render. This is particularly useful when dealing with components that pass down functions as props to child components. By using `useCallback`, you can ensure that the function reference remains the same between renders, optimizing performance and preventing child components from re-rendering unless their dependencies change.
 
-    - Description: useCallback is used to memoize a function, preventing unnecessary re-creation of the function on every render.
-    - Example:
-     ```jsx
-     import React, { useState, useCallback } from 'react';
+Example:
+Let's consider a parent component that renders a child component and provides it with a callback function as a prop. We'll use `useCallback` to ensure that the callback function is not recreated on each render of the parent component.
 
-     function Counter() {
-     const [count, setCount] = useState(0);
+```jsx
+import React, { useState, useCallback } from 'react';
+import ChildComponent from './ChildComponent';
 
-     const increment = useCallback(() => {
-     setCount(count + 1);
-     }, [count]);
+function ParentComponent() {
+  const [count, setCount] = useState(0);
 
-     return (
-     <div>
+  // Using useCallback to memoize the callback function
+  const handleIncrement = useCallback(() => {
+    setCount((prevCount) => prevCount + 1);
+  }, []);
+
+  return (
+    <div>
+      <h2>Parent Component</h2>
       <p>Count: {count}</p>
-      <button onClick={increment}>Increment</button>
-     </div>
-     );
-     }
-     ```
-     Explanation: In the example above, the useCallback hook is used to memoize the increment function. The increment function is only re-created when the count state changes, preventing unnecessary re-creations. This is useful when passing callbacks to child components to avoid unnecessary re-renders.
+      {/* Pass the memoized callback function to the child component */}
+      <ChildComponent onIncrement={handleIncrement} />
+    </div>
+  );
+}
+```
+
+Now, in the child component, we can use the `onIncrement` prop to call the callback function passed down from the parent:
+
+```jsx
+import React from 'react';
+
+function ChildComponent({ onIncrement }) {
+  return (
+    <div>
+      <h3>Child Component</h3>
+      <button onClick={onIncrement}>Increment</button>
+    </div>
+  );
+}
+```
+
+Without using `useCallback` in the parent component, the `handleIncrement` function would be recreated on every render, leading to unnecessary re-renders of the child component, even if the function itself hasn't changed. By using `useCallback`, the function is memoized, and the child component will only re-render if other dependencies of the child component have changed, providing a performance optimization.
 
 # 7. useRef:
    - Description: useRef is used to create a mutable reference that persists across renders.
