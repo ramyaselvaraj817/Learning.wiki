@@ -1,3 +1,27 @@
+# Concepts
+React hooks are a set of functions provided by React to add stateful logic and side effects to functional components. They were introduced in React 16.8 and allow developers to use state and other React features without writing a class. The main concepts of React hooks are:
+
+1. `useState`: The `useState` hook is used to add stateful logic to functional components. It allows you to declare and manage state variables within a function component.
+
+2. `useEffect`: The `useEffect` hook enables the management of side effects in functional components. It is used to perform actions after the component has rendered or to handle cleanup tasks when the component unmounts.
+
+3. `useContext`: The `useContext` hook provides a way to consume values from React's Context API within functional components. It allows you to access and update context values without using higher-order components or render props.
+
+4. `useReducer`: The `useReducer` hook is an alternative to `useState` for managing complex state logic that involves multiple actions. It follows the same pattern as Redux reducers.
+
+5. `useCallback`: The `useCallback` hook is used to memoize functions to prevent unnecessary re-renders when passing them down as props to child components.
+
+6. `useMemo`: The `useMemo` hook is used to memoize the result of a function, preventing expensive calculations from being re-computed on every render.
+
+7. `useRef`: The `useRef` hook is used to create mutable references that persist across renders. It is commonly used to access and manipulate DOM elements.
+
+8. `useImperativeHandle`: The `useImperativeHandle` hook allows a parent component to interact with child components that are using forward refs.
+
+9. `useLayoutEffect`: The `useLayoutEffect` hook is similar to `useEffect`, but it runs synchronously after all DOM mutations. It is useful when you need to measure or manipulate DOM elements before the browser repaints.
+
+10. `useDebugValue`: The `useDebugValue` hook is used to display custom labels in React DevTools when inspecting hooks.
+
+
 
  # Explanation of each React hook with detailed examples:
 
