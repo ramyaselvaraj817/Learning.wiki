@@ -1,6 +1,6 @@
 
 
-useEffect:
+## useEffect:
    ##  Description: useEffect is used to perform side effects in functional components.
    - Example:
      ```jsx
