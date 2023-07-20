@@ -1,7 +1,7 @@
 
 
 useEffect:
-   -##  Description: useEffect is used to perform side effects in functional components.
+   ##  Description: useEffect is used to perform side effects in functional components.
    - Example:
      ```jsx
      import React, { useState, useEffect } from 'react';
