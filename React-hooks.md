@@ -21,6 +21,35 @@ React hooks are a set of functions provided by React to add stateful logic and s
 
 10. `useDebugValue`: The `useDebugValue` hook is used to display custom labels in React DevTools when inspecting hooks.
 
+# Rules of Hooks
+
+The Rules of Hooks are a set of guidelines and restrictions introduced by React to ensure that hooks are used correctly and consistently. Adhering to these rules is crucial to preventing bugs and unexpected behavior in React components. Here are the key rules of hooks:
+
+1. Only Call Hooks at the Top Level:
+   - Hooks must be called at the top level of a function component or another custom hook. They should not be called inside loops, conditions, or nested functions.
+
+2. Call Hooks Only from React Functions:
+   - Hooks should only be used in functional components, custom hooks, or other React-related functions. They should not be used in regular JavaScript functions or class components.
+
+3. Don't Call Hooks Conditionally:
+   - Hooks should be called unconditionally, not inside conditional statements. React relies on the order of hooks, and calling hooks conditionally can lead to incorrect state updates.
+
+4. Always Call Hooks in the Same Order:
+   - The order of hooks in a component must always be the same between renders. Do not re-arrange hooks or place them in conditional blocks.
+
+5. Never Call Hooks from Regular JavaScript Functions:
+   - Hooks should only be called from within functional components, custom hooks, or other React-related functions. Do not call hooks from event handlers, callbacks, or regular JavaScript functions.
+
+6. Use Hooks in the Top-Level Function Component:
+   - Hooks should be used directly within the top-level function component or a custom hook. Avoid defining and using hooks inside nested functions.
+
+7. Name Custom Hooks with "use" Prefix:
+   - Custom hooks must be named with the prefix "use" to signal that they are hooks and follow the rules of hooks.
+
+8. Use React Hooks Only with React Versions Supporting Hooks:
+   - React hooks are supported starting from React 16.8. Ensure you are using a compatible version of React to use hooks.
+
+By following these rules, you ensure that your components work as expected, maintain a consistent state, and avoid potential bugs caused by improper usage of hooks. It is essential to understand and apply these rules when using hooks in your React applications.
 
 
  # Explanation of each React hook with detailed examples:
