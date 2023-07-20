@@ -703,3 +703,43 @@ const handleButtonClick = useCallback(() => {
 ```
 
 In conclusion, `useCallback` is a powerful tool for optimizing performance when dealing with function references in React components. However, it should be used judiciously for functions that genuinely require memoization and reusing the same reference across renders. Carefully consider the size and complexity of functions before deciding to use `useCallback` for all function declarations in your components.
+
+# CUSTOM HOOKS
+ sample implementation of a custom hook called `useToggle`, which allows you to toggle between two states.
+
+```jsx
+import { useState, useCallback } from 'react';
+
+function useToggle(initialState = false) {
+  const [state, setState] = useState(initialState);
+
+  const toggle = useCallback(() => {
+    setState((prevState) => !prevState);
+  }, []);
+
+  return [state, toggle];
+}
+```
+
+Usage:
+```jsx
+import React from 'react';
+import { useToggle } from './useToggle';
+
+function MyComponent() {
+  const [isOn, toggleIsOn] = useToggle(false);
+
+  return (
+    <div>
+      <p>Toggle state: {isOn ? 'ON' : 'OFF'}</p>
+      <button onClick={toggleIsOn}>Toggle</button>
+    </div>
+  );
+}
+```
+
+In this `useToggle` custom hook, we use the `useState` hook to create a state variable called `state` and a function called `setState` to update the state. The hook takes an optional `initialState` parameter, which defaults to `false`. We then use `useCallback` to memoize the `toggle` function, which toggles the state value between `true` and `false`.
+
+The `useToggle` hook returns a tuple `[state, toggle]`, where `state` is the current state value, and `toggle` is the function to toggle the state.
+
+Using the `useToggle` hook in a component allows you to easily manage a toggle state with minimal boilerplate code. This custom hook improves code reusability and readability by encapsulating the logic for handling toggle states into a single reusable function.
