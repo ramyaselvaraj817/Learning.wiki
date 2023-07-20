@@ -1,4 +1,5 @@
-# React Router is a popular library for handling client-side routing in React applications. It allows you to define routes, navigate between different pages, and manage the history of your application without triggering a full page reload. React Router provides a declarative way to manage your app's UI based on the URL.
+# React Router 
+React Router is a popular library for handling client-side routing in React applications. It allows you to define routes, navigate between different pages, and manage the history of your application without triggering a full page reload. React Router provides a declarative way to manage your app's UI based on the URL.
 
 Let's explore the main concepts of React Router and see how they work with sample code:
 
