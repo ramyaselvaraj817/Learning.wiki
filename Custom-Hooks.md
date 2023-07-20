@@ -1,5 +1,7 @@
 Sample implementation of a custom hook called `useToggle`, which allows you to toggle between two states.
 
+# useToggle
+
 ```jsx
 import { useState, useCallback } from 'react';
 
