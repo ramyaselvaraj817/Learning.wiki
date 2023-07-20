@@ -1,4 +1,4 @@
-# Short Definition of Custom Hook:
+# Definition:
 A custom hook in React is a JavaScript function that follows the naming convention of starting with the prefix "use" and encapsulates reusable logic, state, or side effects, allowing it to be shared across multiple components.
 
 # Uses of Custom Hook:
