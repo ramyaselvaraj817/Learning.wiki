@@ -131,7 +131,7 @@ Service Workers have a specific scope defined during registration. The scope det
 
 Service Workers have incredible potential to transform web applications into full-fledged Progressive Web Apps, providing users with a better experience, even in challenging network conditions. However, they require careful implementation to ensure proper caching strategies, update handling, and adherence to best practices for reliable and performant offline capabilities.
 
-Sure, here are some interview questions about Progressive Web Apps (PWA) and Service Workers along with their answers:
+# Questions about Progressive Web Apps (PWA) and Service Workers
 
 1. **What is a Progressive Web App (PWA)?**
    Answer: A Progressive Web App (PWA) is a web application that leverages modern web technologies to provide a native app-like experience to users. PWAs are designed to be fast, reliable, and engaging, and they work across different devices and platforms. They are installable, work offline, and can send push notifications.
