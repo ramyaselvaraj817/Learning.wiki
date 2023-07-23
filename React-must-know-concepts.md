@@ -49,4 +49,38 @@ As a developer working with React, it's important to have a deep understanding o
 13. **Axios**:
     - HTTP Requests: Axios is a widely-used library for making HTTP requests from React applications. It provides a simple and efficient way to interact with APIs, handle request and response interceptors, and handle error scenarios.
 
+14. **Portal**:
+    - React Portal is a feature in React that allows you to render children components into a different DOM node outside the parent component's hierarchy. It enables you to render content outside the normal DOM hierarchy, which can be useful for creating overlays, modals, tooltips, and other components that need to be rendered outside their parent containers.
+
+`// App.js`
+`import React, { useState } from 'react';`
+`import ReactDOM from 'react-dom';`
+
+`const PortalExample = () => {`
+  `const [showPortal, setShowPortal] = useState(false);`
+
+  `const togglePortal = () => {`
+    `setShowPortal(prevState => !prevState);`
+  `};`
+
+  `return (`
+    `<div>`
+      `<h1>React Portal Example</h1>`
+      `<button onClick={togglePortal}>`
+        `{showPortal ? 'Hide Portal Content' : 'Show Portal Content'}`
+      `</button>`
+
+      `{showPortal && ReactDOM.createPortal(`
+        `<div className="portal-content">`
+          `This content is rendered using React Portal and is outside the main DOM hierarchy.`
+        `</div>,`
+        `document.getElementById('portal-root') // Specify the portal's target DOM node`
+      `)}`
+    `</div>`
+  `);`
+`};`
+
+`export default PortalExample;`
+
+
 Understanding these concepts in-depth will empower you to build complex and robust React applications. It's essential to continuously explore the React documentation, stay up-to-date with the latest features and best practices, and practice applying these concepts in real-world projects.
