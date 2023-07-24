@@ -101,3 +101,64 @@
 >  ```
 
 
+11. **Question: Explain the concept of lexical scope in JavaScript.**
+
+   Lexical scope, also known as static scope, means that the visibility of variables is determined by their position in the source code during the lexical analysis phase. When a function is defined, it captures the scope where it is defined, not where it is called. This behavior allows nested functions to access variables from their containing functions.
+
+12. **Question: Can you access variables declared in an inner function from an outer function?**
+
+   No, you cannot directly access variables declared in an inner function from an outer function. Variables declared inside a function are local to that function and are not accessible outside of it. This concept is known as "function scope."
+
+Consider the following example:
+
+```javascript
+function outerFunction() {
+  const outerVariable = "Hello";
+
+  function innerFunction() {
+    const innerVariable = "World";
+    console.log(outerVariable); // This will work and log "Hello"
+  }
+
+  innerFunction();
+  console.log(innerVariable); // This will result in an error: "innerVariable is not defined"
+}
+
+outerFunction();
+```
+
+In this example, the `outerFunction` contains the `outerVariable`, which is accessible within the `innerFunction` because of lexical scope (closure). However, the `innerVariable` is local to the `innerFunction` and cannot be accessed outside of it. Attempting to log `innerVariable` outside of the `innerFunction` will result in a reference error since it is not defined in the outer scope.
+
+To access variables from an inner function in an outer function, you would need to return the value from the inner function and then use it in the outer function. Here's an example:
+
+```javascript
+function outerFunction() {
+  const outerVariable = "Hello";
+
+  function innerFunction() {
+    const innerVariable = "World";
+    return innerVariable;
+  }
+
+  const result = innerFunction();
+  console.log(result); // This will log "World"
+}
+
+outerFunction();
+```
+
+By returning the value of `innerVariable` from the `innerFunction`, we can assign it to a variable `result` in the `outerFunction`, making it accessible and usable in the outer scope.
+
+13. **Question: What happens if you declare a variable with `var` inside a block statement?**
+
+   Variables declared with `var` inside a block statement will not have block scope. They will be hoisted to the top of their containing function or global scope and will be accessible throughout that scope.
+
+14. **Question: How can you create a private variable in JavaScript?**
+
+   JavaScript doesn't have built-in support for private variables, but you can achieve privacy using closures. By defining a function inside another function, you can create a private variable that is not directly accessible from outside.
+
+15. **Question: Explain the term "scope chain" in JavaScript.**
+
+  The scope chain refers to the hierarchy of scopes that JavaScript uses to look up variables. When a variable is accessed, the JavaScript engine searches for it first in the current scope, and if not found, it goes up the scope chain until it reaches the global scope.
+
+
