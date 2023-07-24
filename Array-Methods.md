@@ -247,7 +247,7 @@ Certainly! Let's continue with the remaining array instance methods in JavaScrip
    - Example:
      ```javascript
      const numbers = [1, 2, 3, 4, 5];
-     const removedElements = numbers.splice(2, 2, 6, 7);
+     const removedElements = numbers.splice(2, 2, 6, 7); // .splice(startIndex, deleteCount, items to insert)
      // Output: numbers = [1, 2, 6, 7, 5], removedElements = [3, 4]
      ```
 
