@@ -52,35 +52,102 @@ As a developer working with React, it's important to have a deep understanding o
 14. **Portal**:
     - React Portal is a feature in React that allows you to render children components into a different DOM node outside the parent component's hierarchy. It enables you to render content outside the normal DOM hierarchy, which can be useful for creating overlays, modals, tooltips, and other components that need to be rendered outside their parent containers.
 
-`// App.js`
-`import React, { useState } from 'react';`
-`import ReactDOM from 'react-dom';`
 
-`const PortalExample = () => {`
-  `const [showPortal, setShowPortal] = useState(false);`
+```jsx
+// App.js
+import React, { useState } from 'react';
+import ReactDOM from 'react-dom';
 
-  `const togglePortal = () => {`
-    `setShowPortal(prevState => !prevState);`
-  `};`
+const PortalExample = () => {
+  const [showPortal, setShowPortal] = useState(false);
 
-  `return (`
-    `<div>`
-      `<h1>React Portal Example</h1>`
-      `<button onClick={togglePortal}>`
-        `{showPortal ? 'Hide Portal Content' : 'Show Portal Content'}`
-      `</button>`
+  const togglePortal = () => {
+    setShowPortal(prevState => !prevState);
+  };
 
-      `{showPortal && ReactDOM.createPortal(`
-        `<div className="portal-content">`
-          `This content is rendered using React Portal and is outside the main DOM hierarchy.`
-        `</div>,`
-        `document.getElementById('portal-root') // Specify the portal's target DOM node`
-      `)}`
-    `</div>`
-  `);`
-`};`
+  return (
+    <div>
+      <h1>React Portal Example</h1>
+      <button onClick={togglePortal}>
+        {showPortal ? 'Hide Portal Content' : 'Show Portal Content'}
+      </button>
 
-`export default PortalExample;`
+      {showPortal && ReactDOM.createPortal(
+        <div className="portal-content">
+          This content is rendered using React Portal and is outside the main DOM hierarchy.
+        </div>,
+        document.getElementById('portal-root') // Specify the portal's target DOM node
+      )}
+    </div>
+  );
+};
+
+export default PortalExample;
+```
+
+In this example, we have a simple React component called `PortalExample`. It renders a button that toggles the visibility of the portal content. When the button is clicked, we use `ReactDOM.createPortal` to render the content inside the specified `#portal-root` div, which is located outside the main React app's DOM hierarchy.
+
+Here's the `index.html` file:
+
+```html
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Portal Example</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="portal-root"></div> <!-- This is where the portal content will be rendered -->
+  </body>
+</html>
+```
+
+15. **Higher Order Component**
+
+   A Higher-Order Component (HOC) is a design pattern in React that allows you to reuse component logic and share functionality across different components. It is a function that takes a component as an argument and returns a new component with additional props or behavior. HOCs are useful for cross-cutting concerns such as data fetching, authentication, and other common functionalities.
+
+Sure! Here's an easy example of a Higher-Order Component (HOC):
+
+```jsx
+import React from 'react';
+
+// Higher-Order Component
+const withBackgroundColor = (WrappedComponent, color) => {
+  const WithBackgroundColor = (props) => {
+    return <div style={{ backgroundColor: color }}>
+      <WrappedComponent {...props} />
+    </div>;
+  };
+
+  return WithBackgroundColor;
+};
+
+// Component to be wrapped
+const DisplayMessage = ({ message }) => {
+  return <h2>{message}</h2>;
+};
+
+// Wrap DisplayMessage with the withBackgroundColor HOC
+const MessageWithBackground = withBackgroundColor(DisplayMessage, 'lightblue');
+
+// App component
+const App = () => {
+  return (
+    <div>
+      <h1>Higher-Order Component Easy Example</h1>
+      <MessageWithBackground message="Hello, I have a light blue background!" />
+    </div>
+  );
+};
+
+export default App;
+```
+
+
+This easy example showcases how you can use Higher-Order Components to add additional functionality or styling to a component by wrapping it with a new component that adds the desired behavior.
+
+This example is straightforward and demonstrates the concept of using React Portal to render content outside the main React app's DOM tree. When you click the "Show Portal Content" button, the content will appear outside the main `#root` div but within the `#portal-root` div. When you click "Hide Portal Content," it will disappear from the main UI. This showcases how React Portal can be used to render content outside the typical component hierarchy, making it useful for creating overlays, tooltips, modals, and more.
 
 
 Understanding these concepts in-depth will empower you to build complex and robust React applications. It's essential to continuously explore the React documentation, stay up-to-date with the latest features and best practices, and practice applying these concepts in real-world projects.
