@@ -96,6 +96,7 @@
 >    };
 
 >    const boundFunction = obj.greet.bind(obj);
+
 >    boundFunction(); // Output: "Hello, John"
 >  ```
 
