@@ -884,11 +884,11 @@ Styled Components allows you to create reusable, encapsulated, and dynamic style
 
 # Rapid development with Next.js, Gatsby and Remix frameworks
 
-**Rapid Development with Next.js, Gatsby, and Remix Frameworks:**
 
 Next.js, Gatsby, and Remix are popular frameworks that supercharge React development by providing powerful features out of the box. They simplify the setup and development process, making it easier and faster to build React applications.
 
 1. **Next.js:**
+   Next.js is a full-featured framework for React that provides server-side rendering, static site generation, and more.
 
 2. **Gatsby:**
    Gatsby is a static site generator that uses React and GraphQL to build blazing-fast websites.
