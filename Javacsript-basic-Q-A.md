@@ -45,16 +45,15 @@
 >    (function () {
 >      console.log('I am a self-invoking function.');
 >    })();
-   ```
+>   ```
 
 12. **Question: How do you clone an object in JavaScript?**
->   Cloning an object in JavaScript can be tricky due to the reference behavior. One way to shallow clone an object is using the spread operator (`...`).
-
->    Example:
->    ```javascript
->    const originalObj = { name: 'John', age: 30 };
+> Cloning an object in JavaScript can be tricky due to the reference behavior. One way to shallow clone an object is using the spread operator (`...`).
+>     Example:
+>     ```javascript
+>     const originalObj = { name: 'John', age: 30 };
 >    const clonedObj = { ...originalObj };
->    ```
+>     ```
 
 5. **Question: What is event bubbling and event capturing in JavaScript?**
 >   Event bubbling and event capturing are two phases of the event propagation process. When an event is triggered on a DOM element, it can propagate up the DOM tree (bubbling) or down the DOM tree (capturing). Bubbling is the default behavior.
@@ -66,10 +65,10 @@
 >  In JavaScript, every object has a prototype from which it inherits properties and methods. When accessing a property or method on an object, JavaScript looks up the prototype chain until it finds the property or reaches the top-level `Object.prototype`. This is known as prototypal inheritance.
 
 8. **Question: What is the difference between `null` and `undefined` in JavaScript?**
->   `null` represents an intentional absence of value, whereas `undefined` represents the absence of a value that has not been initialized. `null` is a value that can be assigned to a variable, while `undefined` is the default value for uninitialized variables.
+>  `null` represents an intentional absence of value, whereas `undefined` represents the absence of a value that has not been initialized. `null` is a value that can be assigned to a variable, while `undefined` is the default value for uninitialized variables.
 
 9. **Question: How can you handle errors in asynchronous code with `async/await`?**
->   In `async/await` functions, you can use a `try...catch` block to handle errors. Any errors that occur within the `try` block can be caught and handled in the `catch` block.
+> In `async/await` functions, you can use a `try...catch` block to handle errors. Any errors that occur within the `try` block can be caught and handled in the `catch` block.
 
 >    Example:
 >    ```javascript
@@ -85,7 +84,7 @@
 >    ```
 
 10. **Question: What is the `bind()` method in JavaScript?**
->     The `bind()` method is used to create a new function with the same function body as the original function but with a fixed value for the `this` keyword. It allows you to set the context in which a function is invoked.
+>  The `bind()` method is used to create a new function with the same function body as the original function but with a fixed value for the `this` keyword. It allows you to set the context in which a function is invoked.
 
 >    Example:
 >    ```javascript
@@ -98,6 +97,6 @@
 
 >    const boundFunction = obj.greet.bind(obj);
 >    boundFunction(); // Output: "Hello, John"
-   ```
+>  ```
 
 
