@@ -26,7 +26,7 @@
   >  In JavaScript, `this` refers to the object that is currently executing the function. The value of `this` depends on how the function is called.
 
 7. **Question: What are closures in JavaScript?**
->     Closures are functions that have access to variables from their containing (enclosing) functions, even after the outer function has finished executing. They allow preserving the state of variables across multiple function calls.
+> Closures are functions that have access to variables from their containing (enclosing) functions, even after the outer function has finished executing. They allow preserving the state of variables across multiple function calls.
 
 8. **Question: How do you create an object in JavaScript?**
  >  Objects in JavaScript can be created using object literals `{}`, the `new` keyword with a constructor function, or by using ES6 class syntax.
