@@ -134,3 +134,124 @@
       const numbers = [1, 2, 3, 4, 5];
       const hasEvenNumber = numbers.some(num => num % 2 === 0);
       // Output: true
+
+16. **`copyWithin()`**
+   - Description: Copies a sequence of elements within an array to another location in the same array, overwriting existing values.
+   - Example:
+     ```javascript
+     const fruits = ['apple', 'banana', 'orange', 'grape', 'kiwi'];
+     fruits.copyWithin(2, 0, 2);
+     // Output: ['apple', 'banana', 'apple', 'banana', 'kiwi']
+     ```
+
+17. **`entries()`**
+   - Description: Returns a new Array Iterator object that contains the key-value pairs for each index in the array.
+   - Example:
+     ```javascript
+     const fruits = ['apple', 'banana', 'orange'];
+     const iterator = fruits.entries();
+     for (const [index, value] of iterator) {
+       console.log(index, value);
+     }
+     // Output: 0 apple, 1 banana, 2 orange
+     ```
+
+18. **`every()`**
+   - Description: Tests whether all elements in the array pass the provided test function, returning `true` or `false`.
+   - Example:
+     ```javascript
+     const numbers = [2, 4, 6, 8, 10];
+     const allEven = numbers.every(num => num % 2 === 0);
+     // Output: true
+     ```
+
+19. **`fill()`**
+   - Description: Fills all elements of an array with a static value, optionally specifying start and end positions.
+   - Example:
+     ```javascript
+     const numbers = [1, 2, 3, 4, 5];
+     numbers.fill(0, 1, 3);
+     // Output: [1, 0, 0, 4, 5]
+     ```
+
+20. **`findIndex()`**
+   - Description: Returns the index of the first element in the array that satisfies the provided test function, or `-1` if no element is found.
+   - Example:
+     ```javascript
+     const numbers = [1, 2, 3, 4, 5];
+     const foundIndex = numbers.findIndex(num => num > 3);
+     // Output: 3 (index of the element 4)
+     ```
+
+21. **`flat()`**
+   - Description: Creates a new array with all sub-array elements concatenated recursively up to the specified depth.
+   - Example:
+     ```javascript
+     const nestedArray = [1, [2, [3, [4]]]];
+     const flatArray = nestedArray.flat(Infinity);
+     // Output: [1, 2, 3, 4]
+     ```
+
+22. **`flatMap()`**
+    - Description: Maps each element using a mapping function, then flattens the result into a new array.
+    - Example:
+      ```javascript
+      const numbers = [1, 2, 3];
+      const mappedAndFlattened = numbers.flatMap(num => [num * 2, num * 3]);
+      // Output: [2, 3, 4, 6, 6, 9]
+      ```
+
+23. **`lastIndexOf()`**
+    - Description: Returns the last index at which a given element is found in the array, or `-1` if not found.
+    - Example:
+      ```javascript
+      const numbers = [1, 2, 3, 4, 2];
+      console.log(numbers.lastIndexOf(2)); // Output: 4 (last index of 2)
+      ```
+
+24. **`reduceRight()`**
+    - Description: Similar to `reduce()`, but it processes the elements of the array from right to left.
+    - Example:
+      ```javascript
+      const numbers = [1, 2, 3, 4, 5];
+      const concatenatedString = numbers.reduceRight((accumulator, currentValue) => accumulator + currentValue, '');
+      // Output: "54321"
+      ```
+
+25. **`splice()`**
+    - Description: Adds or removes elements from an array at a specified index, modifying the original array.
+    - Example:
+      ```javascript
+      const numbers = [1, 2, 3, 4, 5];
+      const removedElements = numbers.splice(2, 2, 6, 7);
+      // Output: [1, 2, 6, 7, 5], removedElements = [3, 4]
+      ```
+
+26. **`toLocaleString()`**
+    - Description: Returns a string representing the elements of an array, formatted as a localized string based on the given locale and options.
+    - Example:
+      ```javascript
+      const numbers = [1234.56, 7890.12];
+      const formattedNumbers = numbers.toLocaleString('en-US');
+      // Output: "1,234.56,7,890.12"
+      ```
+
+27. **`toString()`**
+    - Description: Returns a string representing the array and its elements, separated by commas.
+    - Example:
+      ```javascript
+      const fruits = ['apple', 'banana', 'orange'];
+      const fruitsString = fruits.toString();
+      // Output: "apple,banana,orange"
+      ```
+
+28. **`unshift()`**
+    - Description: Adds one or more elements to the beginning of an array and returns the new length of the array.
+    - Example:
+      ```javascript
+      const numbers = [2, 3, 4];
+      const newLength = numbers.unshift(1);
+      // Output: [1, 2, 3, 4], newLength = 4
+      ```
+
+These are all the available array methods in JavaScript. Understanding these methods and when to use them is crucial for effective array manipulation and data processing in JavaScript.
