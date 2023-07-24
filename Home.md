@@ -1,4 +1,3 @@
-Welcome to the interview wiki!
 
 # React
 *  [React Overview](https://github.com/ramyaselvaraj817/interview/wiki/React-overview)
