@@ -87,3 +87,77 @@ export default ComponentB;
 ```
 
 The Context API allows you to avoid prop drilling, making it easier to manage and share global state between components. Remember that you can use the Context API for more complex state management, but if your application requires more advanced features like state persistence or complex state changes, you might consider using external state management libraries like Redux or MobX.
+
+
+EXAMPLE
+
+Sure! Here's a code sample demonstrating how to use the Context API in React:
+
+```jsx
+// Step 1: Create the Context
+import React, { createContext, useState, useContext } from 'react';
+
+// Create a new context with a default value
+const MyContext = createContext();
+
+// Step 2: Create a Provider Component
+const MyContextProvider = ({ children }) => {
+  // Define the state or data you want to share
+  const [count, setCount] = useState(0);
+
+  return (
+    <MyContext.Provider value={{ count, setCount }}>
+      {children}
+    </MyContext.Provider>
+  );
+};
+
+// Step 3: Use the Context in your Components
+const DisplayCount = () => {
+  // Use the useContext hook to access the context value
+  const { count } = useContext(MyContext);
+
+  return <div>Count: {count}</div>;
+};
+
+const IncreaseButton = () => {
+  // Use the useContext hook to access the context value and update the count
+  const { count, setCount } = useContext(MyContext);
+
+  const handleIncrease = () => {
+    setCount(count + 1);
+  };
+
+  return <button onClick={handleIncrease}>Increase</button>;
+};
+
+const DecreaseButton = () => {
+  // Use the useContext hook to access the context value and update the count
+  const { count, setCount } = useContext(MyContext);
+
+  const handleDecrease = () => {
+    setCount(count - 1);
+  };
+
+  return <button onClick={handleDecrease}>Decrease</button>;
+};
+
+// Step 4: Wrap your App with the Provider Component
+const App = () => {
+  return (
+    <MyContextProvider>
+      <DisplayCount />
+      <IncreaseButton />
+      <DecreaseButton />
+    </MyContextProvider>
+  );
+};
+
+export default App;
+```
+
+In this example, we create a context using `createContext` and a Provider component `MyContextProvider`, which wraps around the components that need to access the shared data. The `MyContextProvider` provides the state `count` and the `setCount` function to update the count to all the components wrapped inside it.
+
+The components `DisplayCount`, `IncreaseButton`, and `DecreaseButton` are consuming the `count` and `setCount` values using the `useContext` hook. When you click the "Increase" or "Decrease" buttons, the count will be updated, and the `DisplayCount` component will re-render with the updated count.
+
+The Context API allows you to pass data and functions down the component tree without explicitly passing them through props, making it a powerful tool for managing state and sharing data across multiple components in your React application.
