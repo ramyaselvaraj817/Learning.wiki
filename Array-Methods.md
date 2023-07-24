@@ -277,3 +277,37 @@ Certainly! Let's continue with the remaining array instance methods in JavaScrip
      const newLength = numbers.unshift(1);
      // Output: numbers = [1, 2, 3, 4], newLength = 4
      ```
+
+# Q/A
+
+1. **Question: Explain the difference between `forEach()` and `map()` methods.**
+   - Explanation: Both `forEach()` and `map()` are array iteration methods, but they have different purposes. `forEach()` is used to iterate over each element in an array and execute a provided callback function for each element. It doesn't return a new array. On the other hand, `map()` also iterates over each element and executes a callback function, but it returns a new array containing the results of the callback function for each element.
+
+2. **Question: What is the purpose of the `filter()` method?**
+   - Explanation: The `filter()` method is used to create a new array containing elements that pass a provided test (specified by a callback function). It iterates through each element in the array and includes only those elements for which the callback function returns `true`.
+
+3. **Question: How can you remove elements from an array using the `splice()` method?**
+   - Explanation: The `splice()` method can be used to add or remove elements from an array at a specified index. To remove elements, you need to specify the index from which you want to remove elements and the number of elements to remove. For example, `arr.splice(2, 3)` removes three elements starting from the index `2`.
+
+4. **Question: Explain the use of the `reduce()` method.**
+   - Explanation: The `reduce()` method is used to reduce an array to a single value. It executes a provided callback function for each element of the array, resulting in a single accumulated value. The callback function takes two arguments: the accumulator and the current element. The initial value of the accumulator can be specified as the second argument of `reduce()`.
+
+5. **Question: How can you add elements to the end of an array using the `push()` method?**
+   - Explanation: The `push()` method is used to add one or more elements to the end of an array. It modifies the original array and returns the new length of the array. For example, `arr.push(6)` adds the element `6` to the end of the array `arr`.
+
+6. **Question: Explain the purpose of the `every()` method.**
+   - Explanation: The `every()` method tests whether all elements in an array pass a provided test (specified by a callback function). It returns `true` if all elements pass the test; otherwise, it returns `false`. The iteration stops if any element fails the test.
+
+7. **Question: How can you find the index of the first occurrence of an element in an array using the `indexOf()` method?**
+   - Explanation: The `indexOf()` method is used to find the index of the first occurrence of a specified element in an array. It returns the index if the element is found; otherwise, it returns `-1`.
+
+8. **Question: What is the purpose of the `slice()` method?**
+   - Explanation: The `slice()` method is used to create a shallow copy of a portion of an array into a new array. It takes two arguments: the start index (inclusive) and the end index (exclusive). If the end index is not provided, the method will copy until the end of the array.
+
+9. **Question: Explain the use of the `find()` method.**
+   - Explanation: The `find()` method is used to find the first element in an array that satisfies a provided test (specified by a callback function). It returns the first matching element, or `undefined` if no element satisfies the condition.
+
+10. **Question: How can you check if an element is present in an array using the `includes()` method?**
+    - Explanation: The `includes()` method is used to check if an array includes a specific element. It returns `true` if the element is found; otherwise, it returns `false`.
+
+These questions cover a range of array methods and their applications in JavaScript, showcasing the different functionalities that can be achieved using these methods.
