@@ -36,6 +36,10 @@
 *  [React-Context-API](https://github.com/ramyaselvaraj817/interview/wiki/React-Context-API)
 * [CSS In JS](https://github.com/ramyaselvaraj817/interview/wiki/CSS%E2%80%90in%E2%80%90JS)
 
-# JAVASCRIPT
+# JavaScript
+
+* [JS Basics](https://github.com/ramyaselvaraj817/interview/wiki/Javascript-Basics)
+* [JS Q/A](https://github.com/ramyaselvaraj817/interview/wiki/Javacsript-basic-Q-A)
+* [JS Array Methods](https://github.com/ramyaselvaraj817/interview/wiki/Array-Methods)
 
 
