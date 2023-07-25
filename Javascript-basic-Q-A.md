@@ -55,19 +55,19 @@
 >    const clonedObj = { ...originalObj };
 >     ```
 
-5. **Question: What is event bubbling and event capturing in JavaScript?**
+13. **Question: What is event bubbling and event capturing in JavaScript?**
 >   Event bubbling and event capturing are two phases of the event propagation process. When an event is triggered on a DOM element, it can propagate up the DOM tree (bubbling) or down the DOM tree (capturing). Bubbling is the default behavior.
 
-6. **Question: What is a Promise in JavaScript?**
+14. **Question: What is a Promise in JavaScript?**
 >  A Promise is an object representing the eventual completion (or failure) of an asynchronous operation and its resulting value. Promises help in handling asynchronous code more elegantly and provide a better approach for error handling.
 
-7. **Question: Explain the concept of prototypal inheritance in JavaScript.**
+15. **Question: Explain the concept of prototypal inheritance in JavaScript.**
 >  In JavaScript, every object has a prototype from which it inherits properties and methods. When accessing a property or method on an object, JavaScript looks up the prototype chain until it finds the property or reaches the top-level `Object.prototype`. This is known as prototypal inheritance.
 
-8. **Question: What is the difference between `null` and `undefined` in JavaScript?**
+16. **Question: What is the difference between `null` and `undefined` in JavaScript?**
 >  `null` represents an intentional absence of value, whereas `undefined` represents the absence of a value that has not been initialized. `null` is a value that can be assigned to a variable, while `undefined` is the default value for uninitialized variables.
 
-9. **Question: How can you handle errors in asynchronous code with `async/await`?**
+17. **Question: How can you handle errors in asynchronous code with `async/await`?**
 > In `async/await` functions, you can use a `try...catch` block to handle errors. Any errors that occur within the `try` block can be caught and handled in the `catch` block.
 
 >    Example:
@@ -83,7 +83,7 @@
 >    }
 >    ```
 
-10. **Question: What is the `bind()` method in JavaScript?**
+18. **Question: What is the `bind()` method in JavaScript?**
 
 >  The `bind()` method is used to create a new function with the same function body as the original function but with a fixed value for the `this` keyword. It allows you to set the context in which a function is invoked.
 
@@ -99,11 +99,11 @@
 >   ```
 
 
-11. **Question: Explain the concept of lexical scope in JavaScript.**
+19. **Question: Explain the concept of lexical scope in JavaScript.**
 
 >   Lexical scope, also known as static scope, means that the visibility of variables is determined by their position in the source code during the lexical analysis phase. When a function is defined, it captures the scope where it is defined, not where it is called. This behavior allows nested functions to access variables from their containing functions.
 
-12. **Question: Can you access variables declared in an inner function from an outer function?**
+20. **Question: Can you access variables declared in an inner function from an outer function?**
 
   >  No, you cannot directly access variables declared in an inner function from an outer function. Variables declared inside a function are local to that function and are not accessible outside of it. This concept is known as "function scope."
 
@@ -147,15 +147,15 @@
 
 > By returning the value of `innerVariable` from the `innerFunction`, we can assign it to a variable `result` in the `outerFunction`, making it accessible and usable in the outer scope.
 
-13. **Question: What happens if you declare a variable with `var` inside a block statement?**
+21. **Question: What happens if you declare a variable with `var` inside a block statement?**
 
 >    Variables declared with `var` inside a block statement will not have block scope. They will be hoisted to the top of their containing function or global scope and will be accessible throughout that scope.
 
-14. **Question: How can you create a private variable in JavaScript?**
+22. **Question: How can you create a private variable in JavaScript?**
 
 >    JavaScript doesn't have built-in support for private variables, but you can achieve privacy using closures. By defining a function inside another function, you can create a private variable that is not directly accessible from outside.
 
-15. **Question: Explain the term "scope chain" in JavaScript.**
+23. **Question: Explain the term "scope chain" in JavaScript.**
 
 >   The scope chain refers to the hierarchy of scopes that JavaScript uses to look up variables. When a variable is accessed, the JavaScript engine searches for it first in the current scope, and if not found, it goes up the scope chain until it reaches the global scope.
 
