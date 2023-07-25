@@ -122,7 +122,7 @@ JavaScript's flexible and dynamic typing allows developers to write code more fr
 
 These are just the basics of JavaScript. As you delve deeper into JavaScript, you'll discover more advanced concepts like closures, asynchronous programming, promises, and modern ES6 features, which can significantly enhance your development skills. JavaScript is a powerful language with a vast ecosystem of libraries and frameworks, making it a versatile tool for various types of web development projects.
 
-##Parameters vs arguments
+## Parameters vs arguments
 In the context of programming and functions, "parameters" and "arguments" refer to different concepts, but they are often used interchangeably. Let's clarify the difference between them:
 
 1. **Parameters:**
