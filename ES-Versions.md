@@ -3,6 +3,82 @@ As a programming language, JavaScript is widely used in web development for crea
 
 The ECMAScript standard is developed and maintained by Ecma International, a Swiss-based standards organization, and it is officially designated as ECMA-262. This standard serves as the foundation of JavaScript, and its versions directly influence the development and evolution of the language. In this article, we'll provide an overview of the ECMAScript evolution, offering insights into some of the key updates in each version.
 
+## Features introduced
+
+1. ECMAScript 6 (ES6) - Released in 2015:
+
+   - Arrow Functions
+   - Classes
+   - Template Literals
+   - Destructuring Assignment
+   - Default Parameters
+   - Rest and Spread Operators
+   - Let and Const
+   - Modules (import/export)
+   - Promises
+   - Symbol
+   - Iterators and Generators
+   - Maps and Sets
+   - And more...
+
+2. ECMAScript 7 (ES7) - Released in 2016:
+
+   - Array.prototype.includes()
+   - Exponentiation Operator (\*\*)
+   - Async Functions (with `await` in regular functions)
+   - And more...
+
+3. ECMAScript 8 (ES8) - Released in 2017:
+
+   - String Padding (String.prototype.padStart() and String.prototype.padEnd())
+   - Object.values() and Object.entries()
+   - Object.getOwnPropertyDescriptors()
+   - Async Functions with `await` in Object Properties
+   - Trailing Commas in Function Parameters Lists and Calls (e.g., function(param1, param2,))
+   - And more...
+
+4. ECMAScript 9 (ES9) - Released in 2018:
+
+   - Asynchronous Iteration (for-await-of)
+   - Rest/Spread Properties for Objects
+   - Promise.prototype.finally()
+   - RegExp Improvements (Named Capture Groups, DotAll Flag)
+   - Optional Catch Binding
+   - Updated Function.prototype.toString()
+   - Shared Memory and Atomics (Atomics.wake() and Atomics.wait())
+   - And more...
+
+5. ECMAScript 10 (ES10) - Released in 2019:
+
+   - Array.prototype.flat() and Array.prototype.flatMap()
+   - String.prototype.trimStart() and String.prototype.trimEnd()
+   - Optional Catch Binding (_)
+   - Object.fromEntries()
+   - Symbol.prototype.description
+   - BigInt Data Type
+   - globalThis Object
+   - And more...
+
+6. ECMAScript 11 (ES11) - Released in 2020:
+
+   - String.prototype.matchAll()
+   - Dynamic Import (import())
+   - Promise.allSettled()
+   - Optional Chaining (?.) and Nullish Coalescing (??)
+   - And more...
+
+7. ECMAScript 12 (ES12) - Released in 2021:
+
+   - String.prototype.replaceAll()
+   - Numeric Separators
+   - Promise.any()
+   - Logical Assignment Operators (||=, &&=, ??=)
+   - String.prototype.trimStart() and String.prototype.trimEnd() (Standardized)
+   - AggregateError
+   - WeakRef and FinalizationRegistry
+   - And more...
+
+
 ## ECMAScript 6 (2015)
 ES6 (ECMAScript 2015) introduced many new features that enhanced the capabilities of JavaScript. Here is a list of some of the prominent features along with code examples for each:
 
