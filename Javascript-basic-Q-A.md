@@ -87,18 +87,18 @@
 
 >  The `bind()` method is used to create a new function with the same function body as the original function but with a fixed value for the `this` keyword. It allows you to set the context in which a function is invoked.
 
->     ```javascript
+
+ >    Example:
+>    ```javascript
 >     const obj = {
->       name: 'John',
->       greet() {
->         console.log('Hello, ' + this.name);
->       },
->     };
->     const boundFunction = obj.greet.bind(obj);
->     boundFunction(); // Output: "Hello, John"
->   ```
-
-
+>        name: 'John',
+>        greet() {
+>          console.log('Hello, ' + this.name);
+>        },
+>      };
+>      const boundFunction = obj.greet.bind(obj);
+>      boundFunction(); // Output: "Hello, John"
+>    ```
 19. **Question: Explain the concept of lexical scope in JavaScript.**
 
 >   Lexical scope, also known as static scope, means that the visibility of variables is determined by their position in the source code during the lexical analysis phase. When a function is defined, it captures the scope where it is defined, not where it is called. This behavior allows nested functions to access variables from their containing functions.
