@@ -78,6 +78,20 @@ The ECMAScript standard is developed and maintained by Ecma International, a Swi
    - WeakRef and FinalizationRegistry
    - And more...
 
+8. ECMAScript 13 (ES13) - 2022
+
+   1. Class Field Declarations
+   2. Private Methods and Fields
+   3. Await Operator at the Top Level
+   4. Static Class Fields and Static Private Methods
+   5. Class static Block
+   6. Exist Checks for Private Fields
+   7. at() Method for Indexing
+   8. RegExp Match Indices
+   9. Object.hasOwn() Method
+   10. Error Cause
+   11. Array Find from Last
+
 
 ## ECMAScript 6 (2015)
 ES6 (ECMAScript 2015) introduced many new features that enhanced the capabilities of JavaScript. Here is a list of some of the prominent features along with code examples for each:
