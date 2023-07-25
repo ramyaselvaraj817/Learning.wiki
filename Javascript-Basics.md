@@ -149,3 +149,82 @@ These are just the basics of JavaScript. As you delve deeper into JavaScript, yo
    In this case, `3` and `5` are the arguments passed to the `add` function. During the function call, the parameter `a` will take the value `3`, and the parameter `b` will take the value `5`. The function will then return the sum of the arguments, which is `8`.
 
 In summary, parameters are defined in the function declaration and represent the expected inputs, while arguments are the actual values passed to the function when it is called. When you call a function, you provide arguments that correspond to the function's parameters, and the function uses those arguments to perform its operation and return a result.
+
+
+Javascript Functions
+
+Sure! Let's explain closure, currying, compose, and functional purity with sample code for each concept:
+
+1. **Closure:**
+   A closure is a function that remembers the variables in its lexical scope, even if the function is executed outside that scope.
+
+   ```javascript
+   function outerFunction() {
+     const outerVariable = 10;
+
+     function innerFunction() {
+       console.log(outerVariable); // Accessing outerVariable through closure
+     }
+
+     return innerFunction;
+   }
+
+   const closureFunction = outerFunction();
+   closureFunction(); // Output: 10
+   ```
+
+   In this example, the `innerFunction` forms a closure and remembers the `outerVariable` from its lexical scope (the `outerFunction`).
+
+2. **Currying:**
+   Currying is a technique of converting a function that takes multiple arguments into a sequence of functions that take a single argument.
+
+   ```javascript
+   function add(x) {
+     return function (y) {
+       return x + y;
+     };
+   }
+
+   const addFive = add(5);
+   console.log(addFive(3)); // Output: 8
+   ```
+
+   The `add` function is curried, allowing us to create new functions with specific arguments like `addFive` that adds 5 to any given number.
+
+3. **Compose:**
+   Compose is a functional programming concept where functions are combined to form a new function by applying the output of one function as the input of another.
+
+   ```javascript
+   function addTwo(x) {
+     return x + 2;
+   }
+
+   function multiplyByThree(x) {
+     return x * 3;
+   }
+
+   const composedFunction = (x) => multiplyByThree(addTwo(x));
+   console.log(composedFunction(4)); // Output: 18
+   ```
+
+   In this example, `composedFunction` is created by composing the `addTwo` and `multiplyByThree` functions.
+
+4. **Functional Purity:**
+   Functional purity is a concept where a function's output solely depends on its input and does not have any side effects on the external state.
+
+   ```javascript
+   const pureFunction = (x, y) => x + y;
+   console.log(pureFunction(3, 5)); // Output: 8
+
+   let externalState = 10;
+   const impureFunction = (x) => {
+     externalState += x;
+     return externalState;
+   };
+   console.log(impureFunction(5)); // Output: 15
+   console.log(impureFunction(3)); // Output: 18
+   ```
+
+   In the `pureFunction`, the output depends solely on its input, while `impureFunction` has side effects by modifying the external `externalState`.
+
+These advanced concepts in functional programming can help write cleaner, more maintainable, and predictable code by emphasizing the use of pure functions and functional composition.
