@@ -414,7 +414,7 @@ ES9, also known as ECMAScript 2018, introduced several useful features that furt
 
 These are some of the essential features introduced in ES9. As with other ECMAScript versions, the support for these features may vary among different JavaScript environments and browsers. However, modern JavaScript environments generally provide support for most of the features introduced in ES9 and beyond.
 
-ECMAScript 2019 ( ES10 )
+## ECMAScript 2019 ( ES10 )
 ES10, also known as ECMAScript 2019, introduced several new features and improvements to JavaScript. Here is a list of the notable features introduced in ES10 along with code examples for each:
 
 1. **Array.prototype.flat() and Array.prototype.flatMap():**
