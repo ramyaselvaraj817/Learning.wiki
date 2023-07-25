@@ -154,8 +154,6 @@ In summary, parameters are defined in the function declaration and represent the
 
 ## Javascript Functions
 
-Sure! Let's explain closure, currying, compose, and functional purity with sample code for each concept:
-
 1. **Closure:**
    A closure is a function that remembers the variables in its lexical scope, even if the function is executed outside that scope.
 
