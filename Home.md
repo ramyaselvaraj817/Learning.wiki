@@ -40,7 +40,7 @@
 # JavaScript
 
 * [JS Basics](https://github.com/ramyaselvaraj817/interview/wiki/Javascript-Basics)
-* [JS Q/A](https://github.com/ramyaselvaraj817/interview/wiki/Javacsript-basic-Q-A)
+* [Javascript-basic-Q-A](https://github.com/ramyaselvaraj817/interview/wiki/Javascript-basic-Q-A)
 * [JS Array Methods](https://github.com/ramyaselvaraj817/interview/wiki/Array-Methods)
 
 
