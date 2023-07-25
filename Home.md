@@ -34,6 +34,7 @@
 *  [React-Router](https://github.com/ramyaselvaraj817/interview/wiki/React-Router)
 *  [React-Performance-Optimization](https://github.com/ramyaselvaraj817/interview/wiki/React-Performance-Optimization)
 *  [React-Context-API](https://github.com/ramyaselvaraj817/interview/wiki/React-Context-API)
+* [React-Design-Patterns](https://github.com/ramyaselvaraj817/interview/wiki/React-Design-Patterns)
 * [CSS In JS](https://github.com/ramyaselvaraj817/interview/wiki/CSS%E2%80%90in%E2%80%90JS)
 
 # JavaScript
