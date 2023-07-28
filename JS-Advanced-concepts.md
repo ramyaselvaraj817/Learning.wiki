@@ -269,3 +269,6 @@ Depending on your specific use case, you may choose either shallow cloning or de
 
 For the longest time, you had to resort to workarounds and libraries to create a deep copy of a JavaScript object. However, most browsers have a new structuredClone(), a built-in function for deep-copying!
 
+```javascript
+const myDeepCopy = structuredClone(myOriginal);
+```
