@@ -440,10 +440,10 @@ By following these steps, you can introduce static typing to your JavaScript cod
 
 Sure! Here are the questions related to functions in JavaScript along with their answers:
 
-1. **What is a function in JavaScript?**
+### 1. **What is a function in JavaScript?**
    A function is a reusable block of code that performs a specific task or calculates a value. Functions in JavaScript are objects and can be assigned to variables, passed as arguments to other functions, and returned from other functions.
 
-2. **How do you define a function in JavaScript?**
+### 2. **How do you define a function in JavaScript?**
    There are two ways to define a function in JavaScript: using function declarations and function expressions.
 
    **Function Declaration:**
@@ -460,10 +460,10 @@ Sure! Here are the questions related to functions in JavaScript along with their
    };
    ```
 
-3. **What is the difference between function declarations and function expressions?**
+### 3. **What is the difference between function declarations and function expressions?**
    Function declarations are hoisted, meaning they can be used before they are defined in the code. Function expressions are not hoisted and must be defined before they are used.
 
-4. **How do you call a function in JavaScript?**
+### 4. **How do you call a function in JavaScript?**
    To call a function, you simply use the function name followed by parentheses `()`.
 
    Example:
@@ -471,10 +471,10 @@ Sure! Here are the questions related to functions in JavaScript along with their
    greet(); // Output: "Hello!"
    ```
 
-5. **What is a return statement in a function? Why is it important?**
+### 5. **What is a return statement in a function? Why is it important?**
    The `return` statement is used to specify the value that a function should return when called. It is important because it allows functions to produce a result that can be used in other parts of the code.
 
-6. **Can a function return multiple values in JavaScript? If yes, how?**
+### 6. **Can a function return multiple values in JavaScript? If yes, how?**
    No, a JavaScript function can only return a single value. However, you can return an object or an array containing multiple values.
 
    Example:
@@ -488,10 +488,10 @@ Sure! Here are the questions related to functions in JavaScript along with their
    console.log(user.age);  // Output: 30
    ```
 
-7. **What is a higher-order function in JavaScript?**
+### 7. **What is a higher-order function in JavaScript?**
    A higher-order function is a function that takes one or more functions as arguments or returns a function as its result.
 
-8. **What is a callback function, and how is it used?**
+### 8. **What is a callback function, and how is it used?**
    A callback function is a function that is passed as an argument to another function and is executed after the completion of that function.
 
    Example:
@@ -510,7 +510,7 @@ Sure! Here are the questions related to functions in JavaScript along with their
    doSomethingAsync(onComplete);
    ```
 
-9. **What is a self-invoking (immediately-invoked) function in JavaScript? Why is it used?**
+### 9. **What is a self-invoking (immediately-invoked) function in JavaScript? Why is it used?**
    A self-invoking function is a function that is executed immediately after it is defined. It is wrapped in parentheses and followed by `()`.
 
    Example:
@@ -522,7 +522,7 @@ Sure! Here are the questions related to functions in JavaScript along with their
 
    It is often used to create a new scope and avoid polluting the global scope with function declarations or variables.
 
-10. **How do you pass arguments to a function in JavaScript?**
+### 10. **How do you pass arguments to a function in JavaScript?**
     You pass arguments to a function by including them within the parentheses when calling the function.
 
     Example:
@@ -534,7 +534,7 @@ Sure! Here are the questions related to functions in JavaScript along with their
     const sum = add(3, 5); // sum will be 8
     ```
 
-11. **Can a JavaScript function have default parameter values? How are they specified?**
+### 11. **Can a JavaScript function have default parameter values? How are they specified?**
     Yes, JavaScript functions can have default parameter values. You can specify default values by assigning them directly in the function declaration.
 
     Example:
@@ -547,10 +547,10 @@ Sure! Here are the questions related to functions in JavaScript along with their
     greet("John");   // Output: "Hello, John!"
     ```
 
-12. **Explain the concept of a function's scope in JavaScript.**
+### 12. **Explain the concept of a function's scope in JavaScript.**
     The scope of a function refers to the visibility and accessibility of variables and functions within that function. In JavaScript, functions create their own scope, and variables declared within a function are not accessible outside of it (unless explicitly returned).
 
-13. **What is a closure in JavaScript? Provide an example.**
+### 13. **What is a closure in JavaScript? Provide an example.**
     A closure is a function that has access to variables from its outer (enclosing) function, even after the outer function has finished executing.
 
     Example:
@@ -573,7 +573,7 @@ Sure! Here are the questions related to functions in JavaScript along with their
 
     In this example, `inner()` is a closure, and it maintains access to the `count` variable even after `outer()` has returned.
 
-14. **How do arrow functions differ from regular functions in JavaScript?**
+### 14. **How do arrow functions differ from regular functions in JavaScript?**
     Arrow functions are a shorter syntax for writing functions in JavaScript. They do not have their own `this`, `arguments`, or `super` keywords and inherit them from the surrounding scope.
 
     Example:
@@ -587,7 +587,7 @@ Sure! Here are the questions related to functions in JavaScript along with their
     const add = (a, b) => a + b;
     ```
 
-15. **What is the `this` keyword in a function? How does its value get determined?**
+### 15. **What is the `this` keyword in a function? How does its value get determined?**
     The `this` keyword refers to the object that is the current execution context of a function. Its value depends on how the value of the `this` keyword depends on how the function is called. In JavaScript, the binding of `this` is determined by the call-site, which is where the function is invoked. There are several scenarios that affect the value of `this`:
 
 1. **Function Called as a Method:**
@@ -661,7 +661,7 @@ Sure! Here are the questions related to functions in JavaScript along with their
 
 Understanding how the `this` keyword works is crucial when working with JavaScript functions, especially in the context of object-oriented programming and event handling, as it can impact the behavior of functions and their access to object properties.
 
-**16. What is the purpose of the bind, call, and apply methods in JavaScript functions?**
+### **16. What is the purpose of the bind, call, and apply methods in JavaScript functions?**
    - `bind`: The `bind` method allows you to create a new function that has a specific `this` context and, optionally, preset arguments. It does not call the function immediately but returns a new function that can be invoked later.
 
    - `call`: The `call` method allows you to call a function immediately and explicitly specify the `this` context and individual arguments for the function.
@@ -670,7 +670,7 @@ Understanding how the `this` keyword works is crucial when working with JavaScri
 
    These methods are used to control the value of `this` inside a function and are particularly helpful when working with object-oriented programming and when you want to reuse functions with different contexts.
 
-**17. Explain the concept of recursion in JavaScript functions. Provide an example.**
+### **17. Explain the concept of recursion in JavaScript functions. Provide an example.**
    Recursion is a programming technique where a function calls itself to solve a problem. It involves breaking a complex problem into smaller, identical sub-problems, and the function continues to call itself with these sub-problems until it reaches a base case where it no longer needs to call itself.
 
    Example:
@@ -686,7 +686,7 @@ Understanding how the `this` keyword works is crucial when working with JavaScri
    console.log(factorial(5)); // Output: 120 (5! = 5 * 4 * 3 * 2 * 1)
    ```
 
-**18. What is the difference between function hoisting and variable hoisting in JavaScript?**
+### **18. What is the difference between function hoisting and variable hoisting in JavaScript?**
    - Function Hoisting: In JavaScript, function declarations are hoisted to the top of their scope. It means you can call a function before its actual declaration in the code.
 
    - Variable Hoisting: Variable declarations (using `var`) are also hoisted to the top of their scope, but only the declaration is hoisted, not the initialization. If you try to access the variable before its declaration, it will be undefined.
@@ -703,7 +703,7 @@ Understanding how the `this` keyword works is crucial when working with JavaScri
    var x = 5;
    ```
 
-**19. How do you create a function with a variable number of arguments (variadic function) in JavaScript?**
+### **19. How do you create a function with a variable number of arguments (variadic function) in JavaScript?**
    In JavaScript, you can use the `arguments` object within a function to access all the arguments passed to the function, even if the function is not defined with specific parameter names.
 
    Example:
@@ -719,5 +719,5 @@ Understanding how the `this` keyword works is crucial when working with JavaScri
    console.log(sum(1, 2, 3, 4, 5)); // Output: 15
    ```
 
-**20. What are pure functions in JavaScript? Why are they important in functional programming?**
+### **20. What are pure functions in JavaScript? Why are they important in functional programming?**
    Pure functions are functions that always produce the same output for the same input and have no side effects. They do not modify external states or variables and do not rely on external data. Pure functions make it easier to reason about the code, facilitate testing, and help prevent bugs caused by unexpected state changes. In functional programming, the emphasis is on using pure functions to create more predictable and maintainable code.
