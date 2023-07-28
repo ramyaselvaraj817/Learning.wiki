@@ -153,3 +153,49 @@ console.log(add5And6(7)); // Output: 18 (5 + 6 + 7)
 
 ### 15. **Explain the difference between Context and Scope in JavaScript.**
 Scope refers to the visibility and accessibility of variables in a particular part of the code, while context refers to the object to which the `this` keyword refers within a function.
+
+## SECTION 4
+
+### 1.Primitive vs non-primitive types
+In JavaScript, there are two main categories of data types: primitive types and non-primitive types (also known as reference types). Understanding the difference between these types is crucial for working effectively with JavaScript.
+
+**Primitive Types:**
+1. **Number:** Represents both integer and floating-point numbers. Examples: `5`, `3.14`, `NaN` (Not a Number).
+2. **String:** Represents a sequence of characters enclosed in single ('') or double ("") quotes. Examples: `'Hello'`, `"JavaScript"`.
+3. **Boolean:** Represents a logical value: `true` or `false`.
+4. **Undefined:** Represents a variable that has been declared but not assigned a value. Variables are automatically initialized with `undefined`.
+5. **Null:** Represents the intentional absence of any object value. It is often used to signify that a variable does not point to any object.
+6. **Symbol (ES6):** Represents a unique and immutable value that can be used as an identifier for object properties.
+
+Primitive types are immutable, meaning their values cannot be changed once they are assigned. For example:
+
+```javascript
+let x = 5;
+let y = x; // y is assigned the value of x (5)
+x = 10;    // Changing the value of x (y remains 5)
+
+console.log(x); // Output: 10
+console.log(y); // Output: 5
+```
+
+**Non-Primitive Types (Reference Types):**
+1. **Object:** Represents a collection of key-value pairs. Objects are mutable and can contain properties and methods.
+2. **Array:** A special type of object used to store multiple values in a single variable. It is an ordered list of elements.
+3. **Function:** A subtype of object used to define reusable blocks of code.
+4. **Date:** Represents a specific point in time and date.
+5. **RegExp:** Represents a regular expression, used for pattern matching within strings.
+
+Non-primitive types are mutable, meaning their values can be changed after they are created. When you assign a non-primitive value to a variable or pass it as an argument to a function, you are actually assigning/passing a reference to the memory location where the actual value is stored. For example:
+
+```javascript
+let arr1 = [1, 2, 3];
+let arr2 = arr1; // arr2 points to the same memory location as arr1
+
+arr1.push(4);    // This modifies the array at the memory location
+console.log(arr1); // Output: [1, 2, 3, 4]
+console.log(arr2); // Output: [1, 2, 3, 4] (arr2 reflects the change made to arr1)
+```
+
+In this example, both `arr1` and `arr2` refer to the same memory location, so changes made to `arr1` are also reflected in `arr2`.
+
+It's important to be aware of these differences when working with data in JavaScript, as they can lead to unexpected behavior if not properly understood.
