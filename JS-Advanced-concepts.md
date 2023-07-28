@@ -1,4 +1,4 @@
-
+## SECTION 1
 ###  1. **What is a JavaScript engine?**
  A JavaScript engine is a program or interpreter that executes JavaScript code. It takes in JavaScript source code and translates it into machine code or bytecode, which the computer's processor can understand and execute.
 
@@ -31,7 +31,7 @@
 ### 10. **What is the event loop in JavaScript, and how does it work?**
  The event loop is a crucial mechanism in JavaScript that allows handling asynchronous operations. It continuously checks the Call Stack and the Task Queue. When the Call Stack is empty, it takes the first task from the Task Queue and pushes it onto the Call Stack for execution.
 
-topics related to Babel, TypeScript, WebAssembly, call stack, memory heap, Web APIs, converting JavaScript to machine code, memory leaks, garbage collection, single-threaded programs, JavaScript runtime, and Node.js, along with brief answers.
+## SECTION 2
 
 ### 1. **What is Babel, and why is it used in modern web development?**
    Babel is a JavaScript compiler that allows developers to write modern JavaScript code (using the latest ECMAScript features) and convert it into backward-compatible versions to ensure compatibility with older browsers.
