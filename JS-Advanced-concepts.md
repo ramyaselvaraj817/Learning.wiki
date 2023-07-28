@@ -262,3 +262,10 @@ In this example, the `deepClone` is created using `JSON.parse(JSON.stringify(ori
 Keep in mind that deep cloning using `JSON.parse(JSON.stringify())` has limitations. It won't work with objects that have circular references or non-serializable properties like functions or `undefined`.
 
 Depending on your specific use case, you may choose either shallow cloning or deep cloning to create copies of objects or arrays in JavaScript.
+
+### 3. Deep Clone new way
+
+### structuredClone()
+
+For the longest time, you had to resort to workarounds and libraries to create a deep copy of a JavaScript object. However, most browsers have a new structuredClone(), a built-in function for deep-copying!
+
