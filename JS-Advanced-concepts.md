@@ -436,7 +436,7 @@ Here's a step-by-step guide on how to introduce static typing in JavaScript usin
 
 By following these steps, you can introduce static typing to your JavaScript codebase using TypeScript. TypeScript allows you to benefit from static type checking and other advanced features while still enjoying the familiarity of JavaScript. As your codebase grows, static typing can help catch errors early, improve code quality, and make your codebase more maintainable and scalable.
 
-## SECTION 5
+## SECTION 5 FUNCTIONS
 
 Sure! Here are the questions related to functions in JavaScript along with their answers:
 
