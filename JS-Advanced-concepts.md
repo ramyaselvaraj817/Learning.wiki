@@ -69,3 +69,87 @@ JavaScript is single-threaded because it operates on a single main thread in the
 ### 12. **Explain Node.js and its main features.**
 Node.js is an open-source, server-side JavaScript runtime environment that allows running JavaScript code outside the browser. It has a non-blocking I/O model, which makes it efficient for handling concurrent operations, making it suitable for building scalable applications.
 
+## SECTION 3
+
+### 1. **What is an Execution Context in JavaScript?**
+ An execution context is a container that holds information about the execution of a function, including variable scope, function arguments, `this` value, and the reference to the outer environment (lexical environment) of the function.
+
+### 2. **Explain the concept of Lexical Environment in JavaScript.**
+The lexical environment is a part of the execution context that holds identifiers (variable and function names) and their corresponding values. It forms a hierarchical structure and helps in determining the scope of identifiers during variable lookups.
+
+### 3. **What is Hoisting in JavaScript?**
+Hoisting is a behavior in JavaScript where variable and function declarations are moved to the top of their respective scope during the creation phase of the execution context. However, only declarations are hoisted, not the assignments.
+
+### 4. **Describe Function Invocation in JavaScript.**
+Function invocation refers to calling a function in JavaScript. It can be done using various methods, such as function call `()`, function apply `apply()`, and function bind `bind()`.
+
+### 5. **What is the purpose of the `arguments` keyword in JavaScript functions?**
+The `arguments` keyword represents an array-like object containing all the arguments passed to a function, regardless of the number of parameters declared in the function's signature.
+
+### 6. **Explain the concept of Variable Environment in JavaScript.**
+The variable environment is a part of the lexical environment that specifically deals with variables. It stores declared variables and functions in memory during the creation phase.
+
+### 7. **What is the Scope Chain in JavaScript?**
+The scope chain is a linked list of lexical environments. It helps in finding variables during variable lookup by traversing up the chain until the variable is found or until the global environment is reached.
+
+### 8. **What is the difference between Function Scope and Block Scope?**
+Function scope means variables declared within a function are accessible only within that function, while block scope means variables declared with `let` and `const` are limited to the block in which they are defined.
+
+### 9. **What are Global Variables in JavaScript, and how are they accessed?**
+Global variables are variables declared outside any function or block, making them accessible throughout the entire program. They can be accessed directly within any scope.
+
+### 10. **Explain what IIFE (Immediately Invoked Function Expression) is and why it's used.**
+ An IIFE is a JavaScript function that is executed immediately after it is defined. It is often used to create a new scope and avoid polluting the global scope, making it useful for encapsulation and avoiding naming conflicts.
+
+```javascript
+(function () {
+  const name = "John";
+  console.log(`Hello, ${name}! This is an IIFE.`);
+})();
+
+```
+
+### 11. **What is the significance of the `this` keyword in JavaScript?**
+
+`this` is the object that the function is a property of 
+
+The `this` keyword refers to the context in which a function is called. Its value is determined by the way a function is invoked, and it can change dynamically depending on the calling context.
+
+### 12. **Differentiate between Dynamic Scope and Lexical Scope.**
+Lexical scope is determined by the location of a function's definition, while dynamic scope is determined by the location of a function's call. JavaScript uses lexical scope, which means it looks up variables based on the nesting of functions in the source code.
+
+### 13. **Explain the concepts of `call`, `apply`, and `bind` in JavaScript.**
+`call`, `apply`, and `bind` are methods used to set the `this` value explicitly when invoking a function. `call` and `apply` allow immediate function invocation, whereas `bind` creates a new function with the specified `this` value, which can be invoked later.
+
+```javascript
+function greet(name) {
+  console.log(`Hello, ${name}!`);
+}
+
+greet("Alice"); // Hello, Alice!
+greet.call(null, "Bob"); // Hello, Bob!
+greet.apply(null, ["Carol"]); // Hello, Carol!
+const greetAlice = greet.bind(null, "Alice");
+greetAlice(); // Hello, Alice!
+
+```
+
+### 14. **What is Currying in JavaScript?**
+Currying is a technique in functional programming where a function that takes multiple arguments is transformed into a series of functions, each taking a single argument. It allows partial function application and function composition.
+
+```javascript
+
+// Curried function
+const add = (a) => (b) => (c) => a + b + c;
+
+// Partial application of arguments
+const add5 = add(5);
+const add5And6 = add5(6);
+
+// Final result
+console.log(add5And6(7)); // Output: 18 (5 + 6 + 7)
+
+```
+
+### 15. **Explain the difference between Context and Scope in JavaScript.**
+Scope refers to the visibility and accessibility of variables in a particular part of the code, while context refers to the object to which the `this` keyword refers within a function.
