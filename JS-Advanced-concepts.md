@@ -435,3 +435,289 @@ Here's a step-by-step guide on how to introduce static typing in JavaScript usin
    ```
 
 By following these steps, you can introduce static typing to your JavaScript codebase using TypeScript. TypeScript allows you to benefit from static type checking and other advanced features while still enjoying the familiarity of JavaScript. As your codebase grows, static typing can help catch errors early, improve code quality, and make your codebase more maintainable and scalable.
+
+## SECTION 5
+
+Sure! Here are the questions related to functions in JavaScript along with their answers:
+
+1. **What is a function in JavaScript?**
+   A function is a reusable block of code that performs a specific task or calculates a value. Functions in JavaScript are objects and can be assigned to variables, passed as arguments to other functions, and returned from other functions.
+
+2. **How do you define a function in JavaScript?**
+   There are two ways to define a function in JavaScript: using function declarations and function expressions.
+
+   **Function Declaration:**
+   ```javascript
+   function greet() {
+     console.log("Hello!");
+   }
+   ```
+
+   **Function Expression (Anonymous Function):**
+   ```javascript
+   const greet = function() {
+     console.log("Hello!");
+   };
+   ```
+
+3. **What is the difference between function declarations and function expressions?**
+   Function declarations are hoisted, meaning they can be used before they are defined in the code. Function expressions are not hoisted and must be defined before they are used.
+
+4. **How do you call a function in JavaScript?**
+   To call a function, you simply use the function name followed by parentheses `()`.
+
+   Example:
+   ```javascript
+   greet(); // Output: "Hello!"
+   ```
+
+5. **What is a return statement in a function? Why is it important?**
+   The `return` statement is used to specify the value that a function should return when called. It is important because it allows functions to produce a result that can be used in other parts of the code.
+
+6. **Can a function return multiple values in JavaScript? If yes, how?**
+   No, a JavaScript function can only return a single value. However, you can return an object or an array containing multiple values.
+
+   Example:
+   ```javascript
+   function getUserData() {
+     return { name: "John", age: 30 };
+   }
+
+   const user = getUserData();
+   console.log(user.name); // Output: "John"
+   console.log(user.age);  // Output: 30
+   ```
+
+7. **What is a higher-order function in JavaScript?**
+   A higher-order function is a function that takes one or more functions as arguments or returns a function as its result.
+
+8. **What is a callback function, and how is it used?**
+   A callback function is a function that is passed as an argument to another function and is executed after the completion of that function.
+
+   Example:
+   ```javascript
+   function doSomethingAsync(callback) {
+     setTimeout(function() {
+       console.log("Async operation completed");
+       callback();
+     }, 1000);
+   }
+
+   function onComplete() {
+     console.log("Callback executed");
+   }
+
+   doSomethingAsync(onComplete);
+   ```
+
+9. **What is a self-invoking (immediately-invoked) function in JavaScript? Why is it used?**
+   A self-invoking function is a function that is executed immediately after it is defined. It is wrapped in parentheses and followed by `()`.
+
+   Example:
+   ```javascript
+   (function() {
+     console.log("Self-invoking function");
+   })();
+   ```
+
+   It is often used to create a new scope and avoid polluting the global scope with function declarations or variables.
+
+10. **How do you pass arguments to a function in JavaScript?**
+    You pass arguments to a function by including them within the parentheses when calling the function.
+
+    Example:
+    ```javascript
+    function add(a, b) {
+      return a + b;
+    }
+
+    const sum = add(3, 5); // sum will be 8
+    ```
+
+11. **Can a JavaScript function have default parameter values? How are they specified?**
+    Yes, JavaScript functions can have default parameter values. You can specify default values by assigning them directly in the function declaration.
+
+    Example:
+    ```javascript
+    function greet(name = "Guest") {
+      console.log(`Hello, ${name}!`);
+    }
+
+    greet();         // Output: "Hello, Guest!"
+    greet("John");   // Output: "Hello, John!"
+    ```
+
+12. **Explain the concept of a function's scope in JavaScript.**
+    The scope of a function refers to the visibility and accessibility of variables and functions within that function. In JavaScript, functions create their own scope, and variables declared within a function are not accessible outside of it (unless explicitly returned).
+
+13. **What is a closure in JavaScript? Provide an example.**
+    A closure is a function that has access to variables from its outer (enclosing) function, even after the outer function has finished executing.
+
+    Example:
+    ```javascript
+    function outer() {
+      let count = 0;
+
+      function inner() {
+        count++;
+        console.log(count);
+      }
+
+      return inner;
+    }
+
+    const closureFunc = outer();
+    closureFunc(); // Output: 1
+    closureFunc(); // Output: 2
+    ```
+
+    In this example, `inner()` is a closure, and it maintains access to the `count` variable even after `outer()` has returned.
+
+14. **How do arrow functions differ from regular functions in JavaScript?**
+    Arrow functions are a shorter syntax for writing functions in JavaScript. They do not have their own `this`, `arguments`, or `super` keywords and inherit them from the surrounding scope.
+
+    Example:
+    ```javascript
+    // Regular Function
+    function add(a, b) {
+      return a + b;
+    }
+
+    // Arrow Function
+    const add = (a, b) => a + b;
+    ```
+
+15. **What is the `this` keyword in a function? How does its value get determined?**
+    The `this` keyword refers to the object that is the current execution context of a function. Its value depends on how the value of the `this` keyword depends on how the function is called. In JavaScript, the binding of `this` is determined by the call-site, which is where the function is invoked. There are several scenarios that affect the value of `this`:
+
+1. **Function Called as a Method:**
+   When a function is called as a method of an object, `this` refers to the object on which the method is called.
+
+   Example:
+   ```javascript
+   const person = {
+     name: "John",
+     greet: function() {
+       console.log(`Hello, ${this.name}!`);
+     },
+   };
+
+   person.greet(); // Output: "Hello, John!"
+   ```
+
+2. **Function Called as a Function:**
+   When a function is called as a standalone function (not as a method of an object), `this` refers to the global object (in non-strict mode) or `undefined` (in strict mode).
+
+   Example:
+   ```javascript
+   function showName() {
+     console.log(this.name);
+   }
+
+   const name = "John";
+   showName(); // Output: "John" (in non-strict mode), undefined (in strict mode)
+   ```
+
+3. **Function Called with `call`, `apply`, or `bind`:**
+   You can explicitly set the value of `this` using the `call`, `apply`, or `bind` methods of a function.
+
+   Example:
+   ```javascript
+   const person1 = {
+     name: "John",
+   };
+
+   const person2 = {
+     name: "Alice",
+   };
+
+   function greet() {
+     console.log(`Hello, ${this.name}!`);
+   }
+
+   greet.call(person1); // Output: "Hello, John!"
+   greet.apply(person2); // Output: "Hello, Alice!"
+
+   const greetPerson1 = greet.bind(person1);
+   greetPerson1(); // Output: "Hello, John!"
+   ```
+
+4. **Arrow Functions:**
+   Arrow functions do not have their own `this` binding. Instead, they inherit `this` from the surrounding (lexical) scope.
+
+   Example:
+   ```javascript
+   const person = {
+     name: "John",
+     greet: function() {
+       setTimeout(() => {
+         console.log(`Hello, ${this.name}!`);
+       }, 1000);
+     },
+   };
+
+   person.greet(); // Output: "Hello, John!" (since arrow function inherits `this` from `greet`)
+   ```
+
+Understanding how the `this` keyword works is crucial when working with JavaScript functions, especially in the context of object-oriented programming and event handling, as it can impact the behavior of functions and their access to object properties.
+
+**16. What is the purpose of the bind, call, and apply methods in JavaScript functions?**
+   - `bind`: The `bind` method allows you to create a new function that has a specific `this` context and, optionally, preset arguments. It does not call the function immediately but returns a new function that can be invoked later.
+
+   - `call`: The `call` method allows you to call a function immediately and explicitly specify the `this` context and individual arguments for the function.
+
+   - `apply`: The `apply` method is similar to `call`, but it takes arguments as an array.
+
+   These methods are used to control the value of `this` inside a function and are particularly helpful when working with object-oriented programming and when you want to reuse functions with different contexts.
+
+**17. Explain the concept of recursion in JavaScript functions. Provide an example.**
+   Recursion is a programming technique where a function calls itself to solve a problem. It involves breaking a complex problem into smaller, identical sub-problems, and the function continues to call itself with these sub-problems until it reaches a base case where it no longer needs to call itself.
+
+   Example:
+   ```javascript
+   function factorial(n) {
+     if (n === 0 || n === 1) {
+       return 1;
+     } else {
+       return n * factorial(n - 1);
+     }
+   }
+
+   console.log(factorial(5)); // Output: 120 (5! = 5 * 4 * 3 * 2 * 1)
+   ```
+
+**18. What is the difference between function hoisting and variable hoisting in JavaScript?**
+   - Function Hoisting: In JavaScript, function declarations are hoisted to the top of their scope. It means you can call a function before its actual declaration in the code.
+
+   - Variable Hoisting: Variable declarations (using `var`) are also hoisted to the top of their scope, but only the declaration is hoisted, not the initialization. If you try to access the variable before its declaration, it will be undefined.
+
+   Example:
+   ```javascript
+   console.log(add(5, 10)); // Output: 15 (Function hoisting)
+
+   function add(a, b) {
+     return a + b;
+   }
+
+   console.log(x); // Output: undefined (Variable hoisting)
+   var x = 5;
+   ```
+
+**19. How do you create a function with a variable number of arguments (variadic function) in JavaScript?**
+   In JavaScript, you can use the `arguments` object within a function to access all the arguments passed to the function, even if the function is not defined with specific parameter names.
+
+   Example:
+   ```javascript
+   function sum() {
+     let total = 0;
+     for (let i = 0; i < arguments.length; i++) {
+       total += arguments[i];
+     }
+     return total;
+   }
+
+   console.log(sum(1, 2, 3, 4, 5)); // Output: 15
+   ```
+
+**20. What are pure functions in JavaScript? Why are they important in functional programming?**
+   Pure functions are functions that always produce the same output for the same input and have no side effects. They do not modify external states or variables and do not rely on external data. Pure functions make it easier to reason about the code, facilitate testing, and help prevent bugs caused by unexpected state changes. In functional programming, the emphasis is on using pure functions to create more predictable and maintainable code.
