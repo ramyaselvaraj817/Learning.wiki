@@ -489,7 +489,45 @@ Sure! Here are the questions related to functions in JavaScript along with their
    ```
 
 ### 7. **What is a higher-order function in JavaScript?**
-   A higher-order function is a function that takes one or more functions as arguments or returns a function as its result.
+ **Higher-Order Function:**
+
+A higher-order function is a function that either takes another function as an argument or returns a function as its result.
+
+**Simple Code Example:**
+
+```javascript
+// Higher-order function taking a callback function as an argument
+function performOperation(operation, a, b) {
+  return operation(a, b);
+}
+
+// Callback functions for different operations
+function add(a, b) {
+  return a + b;
+}
+
+function subtract(a, b) {
+  return a - b;
+}
+
+function multiply(a, b) {
+  return a * b;
+}
+
+function divide(a, b) {
+  return a / b;
+}
+
+// Using the higher-order function with different callback functions
+console.log(performOperation(add, 5, 3));      // Output: 8
+console.log(performOperation(subtract, 10, 2)); // Output: 8
+console.log(performOperation(multiply, 4, 5));  // Output: 20
+console.log(performOperation(divide, 12, 3));   // Output: 4
+```
+
+In this example, we have a higher-order function `performOperation`, which takes three arguments: an operation (a callback function) and two numbers `a` and `b`. Depending on the provided callback function, `performOperation` invokes the corresponding operation on `a` and `b` and returns the result.
+
+The functions `add`, `subtract`, `multiply`, and `divide` are callback functions representing different arithmetic operations. By passing these callback functions to the `performOperation` higher-order function, we can easily perform different operations on numbers with code reusability and flexibility.
 
 ### 8. **What is a callback function, and how is it used?**
    A callback function is a function that is passed as an argument to another function and is executed after the completion of that function.
