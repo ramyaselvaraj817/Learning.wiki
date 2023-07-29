@@ -573,6 +573,7 @@ The functions `add`, `subtract`, `multiply`, and `divide` are callback functions
     ```
 
 ### 11. **Can a JavaScript function have default parameter values? How are they specified?**
+
     Yes, JavaScript functions can have default parameter values. You can specify default values by assigning them directly in the function declaration.
 
     Example:
@@ -586,6 +587,7 @@ The functions `add`, `subtract`, `multiply`, and `divide` are callback functions
     ```
 
 ### 12. **Explain the concept of a function's scope in JavaScript.**
+
     The scope of a function refers to the visibility and accessibility of variables and functions within that function. In JavaScript, functions create their own scope, and variables declared within a function are not accessible outside of it (unless explicitly returned).
 
 ### 13. **What is a closure in JavaScript? Provide an example.**
@@ -610,7 +612,8 @@ A closure is a function that has access to variables from its outer (enclosing) 
     closureFunc(); // Output: 2
     ```
 
-    In this example, `inner()` is a closure, and it maintains access to the `count` variable even after `outer()` has returned.
+    
+In this example, `inner()` is a closure, and it maintains access to the `count` variable even after `outer()` has returned.
 
 ### Advantages of using closure 
 Sure! Here are some simple code examples that demonstrate the advantages of using closures:
@@ -835,3 +838,77 @@ Understanding how the `this` keyword works is crucial when working with JavaScri
 
 ### **20. What are pure functions in JavaScript? Why are they important in functional programming?**
    Pure functions are functions that always produce the same output for the same input and have no side effects. They do not modify external states or variables and do not rely on external data. Pure functions make it easier to reason about the code, facilitate testing, and help prevent bugs caused by unexpected state changes. In functional programming, the emphasis is on using pure functions to create more predictable and maintainable code.
+
+
+## SECTION 6 - PROTOTYPE INHERITANCE
+
+### **1. What is prototype inheritance in JavaScript?**
+   Prototype inheritance is a way for objects in JavaScript to inherit properties and methods from other objects. Every object in JavaScript has a prototype, which is another object that acts as a template for the current object. When a property or method is accessed on an object, JavaScript first looks for it in the object itself. If it doesn't find it, it looks up the prototype chain until it finds the property or method or reaches the end of the chain (usually the Object prototype).
+
+### **2. How does prototype inheritance work in JavaScript?**
+   When a property or method is accessed on an object, and the object itself does not have that property or method, JavaScript looks up the prototype chain to find it. If the property or method is not found in the object's prototype, it continues to search up the chain until it finds the property or reaches the end of the chain.
+
+### **3. What is the prototype property in JavaScript?**
+   The `prototype` property is a reference to the prototype object of a constructor function. When you create an object using the `new` keyword with a constructor function, the object's `__proto__` property is set to the constructor function's `prototype` object.
+
+### **4. How do you create an object with a specific prototype in JavaScript?**
+   You can use the `Object.create()` method to create an object with a specific prototype. The `Object.create()` method takes an object as an argument and creates a new object with the provided object as its prototype.
+
+### **5. How do you implement inheritance in JavaScript using prototype?**
+   Inheritance in JavaScript can be implemented by setting the prototype of a constructor function to another object. This allows the objects created with that constructor function to inherit properties and methods from the prototype object.
+
+### **6. What is the difference between prototype and `__proto__`?**
+   The `prototype` property is a property of a constructor function that is used to define properties and methods for objects created with that constructor function. On the other hand, `__proto__` is a property of an object that references its prototype.
+
+### **7. How can you extend an object's prototype after it has been created?**
+   You can extend an object's prototype by adding new properties and methods to the prototype object directly.
+
+### **8. What is the role of the `constructor` property in a prototype?**
+   The `constructor` property of a prototype points back to the constructor function itself. It is used to identify the constructor of an object created with that prototype.
+
+### **9. How does JavaScript handle changes to prototype objects after object creation?**
+   If you change a property or method in the prototype object after object creation, the objects that have already been created will reflect those changes because they share the same prototype object.
+
+### **10. How can you check if an object is part of another object's prototype chain?**
+    You can use the `instanceof` operator to check if an object is part of another object's prototype chain. The `instanceof` operator returns `true` if the object's prototype is in the prototype chain of the constructor function.
+
+### **11. Explain the prototype chain in JavaScript.**
+    The prototype chain is a series of linked objects where each object's prototype is the previous object in the chain. When a property or method is accessed on an object, JavaScript looks for it in the object itself first. If not found, it continues to search up the prototype chain until it finds the property or reaches the end of the chain.
+
+### **12. Can you create an object without a prototype in JavaScript?**
+    No, every object in JavaScript has a prototype. If you create an object using object literal syntax `{}`, its prototype will be the `Object.prototype` object.
+
+### **13. How do you avoid shared state issues when working with prototype inheritance?**
+    To avoid shared state issues, it's best to avoid mutating properties directly on the prototype object. Instead, properties that are meant to be unique to each object should be assigned directly to the object itself.
+
+### **14. Explain the concept of constructor functions in prototype inheritance.**
+    Constructor functions are functions used to create and initialize objects. When a constructor function is called with the `new` keyword, it creates a new object and sets its prototype to the constructor's `prototype` property. This allows the new object to inherit properties and methods from the constructor's prototype.
+
+### **15. How can you create a prototype chain with multiple levels of inheritance?**
+    You can create a prototype chain with multiple levels of inheritance by setting the `prototype` property of a constructor function to another object, and then setting the `prototype` property of that object to another object, and so on.
+
+### 16. Prototype chain vs scope chain
+
+The prototype chain and the scope chain are two distinct concepts in JavaScript that serve different purposes. Let's explain each one and highlight the differences between them:
+
+### **Prototype Chain:**
+1. **Definition:** The prototype chain is a mechanism in JavaScript that allows objects to inherit properties and methods from other objects. It is based on the concept of prototype inheritance.
+2. **Usage:** When a property or method is accessed on an object, JavaScript looks for that property or method in the object itself. If it doesn't find it, it continues to look for it in the object's prototype, and then in the prototype of the prototype (prototype of the prototype), forming a chain of prototypes to search.
+3. **Direction:** The prototype chain is a one-way chain that goes from the current object to its prototype and further up the chain to find properties and methods.
+4. **Role of `__proto__`:** The `__proto__` property of an object points to its prototype, indicating the object's position in the prototype chain. However, it is not recommended to use `__proto__` directly; instead, you can access the prototype using `Object.getPrototypeOf()` method or `Object.prototype`.
+
+### **Scope Chain:**
+1. **Definition:** The scope chain is a mechanism in JavaScript used for variable resolution. It determines which variables are accessible from where in the code.
+2. **Usage:** When a variable is accessed in a function, JavaScript first looks for that variable in the function's local scope (its local variables). If it doesn't find the variable there, it continues to look for it in the next outer scope, forming a chain of scopes to search.
+3. **Direction:** The scope chain is a one-way chain that goes from the innermost function's scope to the outermost function's scope, and finally to the global scope.
+4. **Role of Lexical Environment:** The scope chain is closely related to the concept of the lexical environment, which includes the variables, functions, and the reference to the outer environment (scope).
+
+### **Key Differences:**
+1. **Purpose:** The prototype chain is used to implement prototype inheritance and allows objects to inherit properties and methods from other objects. On the other hand, the scope chain is used for variable resolution and determines which variables are accessible from a particular location in the code.
+2. **Function vs. Object:** The scope chain is associated with functions and how variable scoping works, while the prototype chain is associated with objects and how prototype inheritance works.
+3. **Access:** The prototype chain is used when accessing properties and methods on an object, while the scope chain is used when accessing variables within a function.
+4. **Direction:** The prototype chain goes from the current object to its prototype and further up the chain, whereas the scope chain goes from the innermost function's scope to the outermost function's scope and then to the global scope.
+
+In summary, the prototype chain and scope chain are two separate concepts in JavaScript, and they serve distinct purposes: the prototype chain enables prototype inheritance, and the scope chain determines variable resolution within a function's lexical environment. Understanding both concepts is essential for effective JavaScript programming and handling objects and variables in different contexts.
+
+
