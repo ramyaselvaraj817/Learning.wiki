@@ -869,23 +869,30 @@ Understanding how the `this` keyword works is crucial when working with JavaScri
 ### **9. How does JavaScript handle changes to prototype objects after object creation?**
    If you change a property or method in the prototype object after object creation, the objects that have already been created will reflect those changes because they share the same prototype object.
 
+
 ### **10. How can you check if an object is part of another object's prototype chain?**
-    You can use the `instanceof` operator to check if an object is part of another object's prototype chain. The `instanceof` operator returns `true` if the object's prototype is in the prototype chain of the constructor function.
+    
+You can use the `instanceof` operator to check if an object is part of another object's prototype chain. The `instanceof` operator returns `true` if the object's prototype is in the prototype chain of the constructor function.
 
 ### **11. Explain the prototype chain in JavaScript.**
-    The prototype chain is a series of linked objects where each object's prototype is the previous object in the chain. When a property or method is accessed on an object, JavaScript looks for it in the object itself first. If not found, it continues to search up the prototype chain until it finds the property or reaches the end of the chain.
+    
+The prototype chain is a series of linked objects where each object's prototype is the previous object in the chain. When a property or method is accessed on an object, JavaScript looks for it in the object itself first. If not found, it continues to search up the prototype chain until it finds the property or reaches the end of the chain.
 
 ### **12. Can you create an object without a prototype in JavaScript?**
-    No, every object in JavaScript has a prototype. If you create an object using object literal syntax `{}`, its prototype will be the `Object.prototype` object.
+    
+No, every object in JavaScript has a prototype. If you create an object using object literal syntax `{}`, its prototype will be the `Object.prototype` object.
 
 ### **13. How do you avoid shared state issues when working with prototype inheritance?**
-    To avoid shared state issues, it's best to avoid mutating properties directly on the prototype object. Instead, properties that are meant to be unique to each object should be assigned directly to the object itself.
+    
+To avoid shared state issues, it's best to avoid mutating properties directly on the prototype object. Instead, properties that are meant to be unique to each object should be assigned directly to the object itself.
 
 ### **14. Explain the concept of constructor functions in prototype inheritance.**
-    Constructor functions are functions used to create and initialize objects. When a constructor function is called with the `new` keyword, it creates a new object and sets its prototype to the constructor's `prototype` property. This allows the new object to inherit properties and methods from the constructor's prototype.
+    
+Constructor functions are functions used to create and initialize objects. When a constructor function is called with the `new` keyword, it creates a new object and sets its prototype to the constructor's `prototype` property. This allows the new object to inherit properties and methods from the constructor's prototype.
 
 ### **15. How can you create a prototype chain with multiple levels of inheritance?**
-    You can create a prototype chain with multiple levels of inheritance by setting the `prototype` property of a constructor function to another object, and then setting the `prototype` property of that object to another object, and so on.
+ 
+You can create a prototype chain with multiple levels of inheritance by setting the `prototype` property of a constructor function to another object, and then setting the `prototype` property of that object to another object, and so on.
 
 ### 16. Prototype chain vs scope chain
 
