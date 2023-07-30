@@ -100,6 +100,54 @@
    dog.sayBreed(); // Output: I am a Labrador dog.
    ```
 
+### Class inheritance
+In JavaScript, class inheritance allows one class (called the subclass or derived class) to inherit properties and methods from another class (called the superclass or base class). This is achieved using the `extends` keyword, and the subclass can access the properties and methods of the superclass through its prototype chain.
+
+Let's illustrate class inheritance in JavaScript with an example:
+
+```javascript
+// Superclass (Base class)
+class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+
+  eat() {
+    console.log(`${this.name} is eating.`);
+  }
+}
+
+// Subclass (Derived class) inheriting from Animal
+class Dog extends Animal {
+  constructor(name, breed) {
+    super(name); // Call the constructor of the superclass
+    this.breed = breed;
+  }
+
+  bark() {
+    console.log(`Woof! I am a ${this.breed} dog.`);
+  }
+}
+
+// Creating an instance of the Dog class
+const dog = new Dog("Buddy", "Labrador");
+
+// Calling methods of both the subclass and superclass
+dog.eat(); // Output: Buddy is eating.
+dog.bark(); // Output: Woof! I am a Labrador dog.
+
+console.log(dog.name); // Output: Buddy (inherited from Animal superclass)
+console.log(dog.breed); // Output: Labrador
+```
+
+In the above example, we have a superclass `Animal` that has a constructor and a method `eat()`. The subclass `Dog` is created using the `extends` keyword, inheriting the properties and methods of the `Animal` class. The `super()` method is used inside the constructor of the subclass to call the constructor of the superclass and initialize the shared properties.
+
+The `Dog` subclass also has its own method `bark()`, which is specific to dogs and not present in the `Animal` class.
+
+When we create an instance of the `Dog` class (e.g., `const dog = new Dog("Buddy", "Labrador");`), we can call both the methods of the subclass (`eat()` and `bark()`) as well as access the properties (`name` inherited from `Animal` and `breed` specific to `Dog`).
+
+Class inheritance in JavaScript allows us to build hierarchical relationships between classes, promoting code reuse and providing an efficient way to model real-world entities and their behaviors.
+
 ### **6. Prototype Chain:**
    The prototype chain allows objects to inherit properties and methods from their prototype objects.
 
