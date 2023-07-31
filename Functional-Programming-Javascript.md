@@ -221,4 +221,56 @@ console.log(curriedAdd(1, 2)(3)); // Output: 6
 console.log(curriedAdd(1, 2, 3)); // Output: 6
 ```
 
-These are some tricky functional programming questions along with their answers. Understanding these concepts will help you become proficient in functional programming and improve your problem-solving skills in JavaScript.
+### Partial application vs currying
+
+Partial application and currying are both techniques used in functional programming to transform functions with multiple arguments into functions with fewer arguments. However, they are different in their approach and usage.
+
+**Partial Application:**
+Partial application is the process of fixing a certain number of arguments of a function, producing a new function with fewer arguments. It allows you to create a new function by pre-filling some of the parameters of the original function.
+
+**Example of Partial Application:**
+```javascript
+function multiply(a, b) {
+  return a * b;
+}
+
+// Partially applying the multiply function with the first argument fixed as 2
+const double = multiply.bind(null, 2);
+
+console.log(double(5)); // Output: 10 (2 * 5)
+console.log(double(7)); // Output: 14 (2 * 7)
+```
+
+In this example, we use the `bind` method to partially apply the `multiply` function with the first argument set to `2`. This creates a new function called `double` that takes a single argument and multiplies it by `2`.
+
+**Currying:**
+Currying is the process of transforming a function that takes multiple arguments into a series of functions that take one argument each. It returns a new function for each argument, and each returned function expects the next argument in the sequence until all arguments are provided.
+
+**Example of Currying:**
+```javascript
+function add(a, b, c) {
+  return a + b + c;
+}
+
+// Currying the add function
+function curriedAdd(a) {
+  return function (b) {
+    return function (c) {
+      return add(a, b, c);
+    };
+  };
+}
+
+console.log(curriedAdd(1)(2)(3)); // Output: 6 (1 + 2 + 3)
+```
+
+In this example, we manually curry the `add` function by creating nested functions `curriedAdd`, `b` and `c`, each taking one argument and returning the next function until all three arguments are provided, and then the final addition is performed.
+
+**Comparison:**
+The main difference between partial application and currying lies in how the arguments are provided:
+
+- Partial application fixes some arguments of the original function, producing a new function with fewer arguments, but you need to specify the remaining arguments when calling the new function.
+
+- Currying transforms a function with multiple arguments into a series of functions, each taking one argument, and you can call each function successively with one argument until all arguments are provided.
+
+Both techniques are useful depending on the use case and can lead to more reusable and composable code in functional programming.
