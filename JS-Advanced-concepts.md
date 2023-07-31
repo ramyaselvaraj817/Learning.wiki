@@ -1,4 +1,51 @@
 ## SECTION 1
+
+### Javascript exection flow
+JavaScript runs in a single-threaded, event-driven, and non-blocking manner. The JavaScript engine is responsible for executing JavaScript code, while the JavaScript Runtime Environment provides the necessary infrastructure and APIs to interact with the environment in which the JavaScript code is running.
+
+**Flow of JavaScript Execution:**
+1. **Creation of Global Execution Context:**
+When a JavaScript file is loaded or a script is executed, the JavaScript engine creates a global execution context. The global execution context includes the global object (`window` in a web browser), the `this` reference, and sets up the scope chain for variable and function lookups.
+
+2. **Lexical Analysis and Syntax Parsing:**
+The JavaScript engine performs lexical analysis (tokenization) and syntax parsing on the entire script to create an Abstract Syntax Tree (AST). The AST represents the syntactic structure of the code.
+
+3. **Variable and Function Declaration:**
+During the creation phase of the global execution context, variable declarations (using `var`, `let`, or `const`) and function declarations are hoisted to the top of their respective scopes. However, only variable declarations using `var` are initialized with `undefined`, while `let` and `const` variables remain uninitialized (temporal dead zone) until they are reached during the normal flow of code execution.
+
+4. **Execution of Code:**
+The JavaScript engine starts executing the code line by line, following the order of the program. When it encounters a function invocation, it creates a new execution context for that function (function execution context). The function execution context includes the function's arguments, local variables, and establishes a new scope chain.
+
+5. **Function Execution and Scope Chain:**
+When a function is executed, the JavaScript engine follows the scope chain to resolve variable references. If a variable is not found in the current function's scope, it searches the parent scope until it reaches the global scope.
+
+6. **Event Loop and Callbacks (in Non-Blocking Environments):**
+In non-blocking environments like web browsers and Node.js, JavaScript uses an event loop to handle asynchronous operations. When an asynchronous operation, such as an AJAX request or a timer, is encountered, it is moved to the background, and the JavaScript engine continues executing the remaining code. Once the asynchronous operation is completed, a callback function is placed in the message queue.
+
+7. **Event Loop Processing:**
+The event loop continuously checks the message queue when the JavaScript engine is idle (done executing synchronous code). It dequeues callback functions from the message queue and executes them, triggering any necessary code to handle the asynchronous response.
+
+**JavaScript Engine:**
+A JavaScript engine is a program or interpreter that executes JavaScript code. It consists of several components, including:
+
+- **Lexical Analyzer (Tokenizer):** Breaks down the JavaScript source code into tokens (keywords, operators, variables, etc.).
+- **Syntax Parser:** Converts tokens into an Abstract Syntax Tree (AST) to represent the syntactic structure of the code.
+- **Execution Context:** Keeps track of variables, function declarations, and other necessary information during code execution.
+- **Memory Heap:** Allocates memory for variables and objects during runtime.
+- **Call Stack:** Keeps track of function calls and their order of execution.
+- **Just-In-Time (JIT) Compiler (in some engines):** Translates JavaScript code into machine code or bytecode during runtime, optimizing the performance of frequently executed code.
+
+Popular JavaScript engines include V8 (Chrome and Node.js), SpiderMonkey (Firefox), JavaScriptCore (Safari), and Chakra (legacy Edge).
+
+**JavaScript Runtime Environment (JRE):**
+The JavaScript Runtime Environment provides the necessary environment for JavaScript code to run. In the context of the web, the JavaScript Runtime Environment is provided by web browsers. Each browser has its own implementation of the JavaScript engine and provides a set of APIs (e.g., DOM manipulation, AJAX, Timers) to interact with the web page, handle events, and perform various tasks.
+
+For example, in a web browser environment, when a web page containing JavaScript code is loaded, the JavaScript engine provided by the browser interprets or compiles the JavaScript code. The engine interacts with the DOM and other browser APIs to perform tasks such as updating the user interface, handling events, making AJAX requests, and more.
+
+In the case of server-side JavaScript with Node.js, the JavaScript Runtime Environment includes the V8 engine, along with additional modules to interact with the file system, network, and other system-level operations.
+
+In summary, the JavaScript engine executes the JavaScript code, while the JavaScript Runtime Environment provides the necessary infrastructure and APIs to interact with the environment in which the JavaScript code is running.
+
 ###  1. **What is a JavaScript engine?**
  A JavaScript engine is a program or interpreter that executes JavaScript code. It takes in JavaScript source code and translates it into machine code or bytecode, which the computer's processor can understand and execute.
 
