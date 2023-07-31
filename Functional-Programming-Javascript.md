@@ -274,3 +274,85 @@ The main difference between partial application and currying lies in how the arg
 - Currying transforms a function with multiple arguments into a series of functions, each taking one argument, and you can call each function successively with one argument until all arguments are provided.
 
 Both techniques are useful depending on the use case and can lead to more reusable and composable code in functional programming.
+
+### Inheritance vs composition
+Inheritance and composition are two different approaches for structuring and reusing code in object-oriented programming. Both approaches have their own advantages and use cases. Let's explore each of them:
+
+**1. Inheritance:**
+Inheritance is a mechanism where a class (subclass) inherits properties and behaviors from another class (superclass). The subclass can extend or override the behavior of the superclass. This is achieved through the "is-a" relationship, where the subclass is a specialized version of the superclass.
+
+**Example of Inheritance:**
+```javascript
+class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+
+  speak() {
+    return 'Animal sound';
+  }
+}
+
+class Dog extends Animal {
+  constructor(name) {
+    super(name);
+  }
+
+  speak() {
+    return 'Woof!';
+  }
+}
+
+const dog = new Dog('Buddy');
+console.log(dog.name); // Output: "Buddy"
+console.log(dog.speak()); // Output: "Woof!"
+```
+
+**Pros of Inheritance:**
+- It allows code reuse, as subclasses inherit behaviors and properties from the superclass.
+- It follows the "is-a" relationship, which can provide a clear and intuitive design.
+
+**Cons of Inheritance:**
+- It can lead to a tight coupling between classes, making the code less flexible and harder to maintain.
+- Inheritance hierarchies can become complex and difficult to manage.
+
+**2. Composition:**
+Composition is a mechanism where a class (composed class) contains instances of other classes (component classes) as members. Instead of extending behavior through inheritance, a class delegates functionality to the component classes it contains. This is achieved through the "has-a" relationship, where the composed class has components that provide specific functionalities.
+
+**Example of Composition:**
+```javascript
+class Engine {
+  start() {
+    return 'Engine starting...';
+  }
+}
+
+class Car {
+  constructor() {
+    this.engine = new Engine();
+  }
+
+  startCar() {
+    return this.engine.start();
+  }
+}
+
+const myCar = new Car();
+console.log(myCar.startCar()); // Output: "Engine starting..."
+```
+
+**Pros of Composition:**
+- It allows code reuse through smaller, more focused classes (components).
+- It avoids the complexity and tight coupling often associated with inheritance hierarchies.
+- It promotes better separation of concerns and modularity in the codebase.
+
+**Cons of Composition:**
+- While composition provides better flexibility, it might lead to an increase in the number of classes, which can be overwhelming in some cases.
+
+**Choosing Between Inheritance and Composition:**
+The choice between inheritance and composition depends on the specific requirements of your application and the relationships between classes. In general:
+
+- Use inheritance when you have a clear "is-a" relationship between classes, and the subclass is a specialized version of the superclass.
+- Use composition when you have a "has-a" relationship, and you want to build complex objects by combining smaller, more focused components.
+
+It's essential to strike a balance between code reuse, flexibility, and maintainability when designing your object-oriented code. In many cases, a combination of both inheritance and composition can lead to an effective and well-structured design.
