@@ -219,15 +219,15 @@ Promises in JavaScript simplify asynchronous code, making it more readable and m
 
 In JavaScript, understanding threads, concurrency, and parallelism is essential for optimizing performance, especially in the context of asynchronous and concurrent programming. Let's dive into each concept:
 
-**1. Threads:**
+### **1. Threads:**
 A thread is the smallest unit of execution within a process. A process can have multiple threads running concurrently, each executing its own set of instructions. Threads allow for concurrent execution of tasks, and they share the same memory space within a process, making communication between threads more efficient.
 
 However, in traditional JavaScript (in the browser or Node.js), JavaScript code runs in a single thread, often referred to as the "main thread." This single-threaded nature means that JavaScript code is executed sequentially, one operation at a time. This model is also known as "event-driven" or "non-blocking."
 
-**2. Concurrency:**
+### **2. Concurrency:**
 Concurrency refers to the ability of a system to execute multiple tasks concurrently. In the context of JavaScript, concurrency is achieved through mechanisms like asynchronous programming and event loops. While JavaScript is single-threaded, it can still handle concurrent operations through non-blocking asynchronous functions, timers, and other APIs that offload tasks to the background and continue with the main execution.
 
-**3. Parallelism:**
+### **3. Parallelism:**
 Parallelism, on the other hand, refers to the simultaneous execution of multiple tasks, where each task runs in its own separate thread or processor core. Unlike concurrency, parallelism requires multiple threads or cores to execute tasks simultaneously.
 
 **Concurrency vs. Parallelism in JavaScript:**
@@ -235,7 +235,7 @@ JavaScript does not natively support parallelism due to its single-threaded natu
 
 To achieve parallelism in JavaScript, you would need to use Web Workers (in the browser) or worker threads (in Node.js). These features allow you to create separate threads to run computationally intensive tasks in parallel, taking advantage of multi-core processors.
 
-**Web Workers:**
+### **Web Workers:**
 Web Workers are a browser feature that allows you to create separate threads to perform CPU-intensive tasks off the main thread. Web Workers can't access the DOM directly, but they can communicate with the main thread through message passing.
 
 Example using a Web Worker:
@@ -261,7 +261,7 @@ self.onmessage = (event) => {
 };
 ```
 
-**Worker Threads in Node.js:**
+### **Worker Threads in Node.js:**
 Node.js provides the `worker_threads` module to create separate threads for parallelism.
 
 Example using worker threads in Node.js:
