@@ -1090,3 +1090,108 @@ console.log(subtract(5, 3)); // Output: 2
 ES6 modules are the preferred approach for modern JavaScript development, as they are natively supported in modern browsers and offer static analysis, tree-shaking, and better tooling support.
 
 In summary, modules in JavaScript provide a way to organize and structure code effectively. The different module systems like Module Pattern, CommonJS, AMD, UMD, and ES6 Modules offer different approaches to handle dependencies and export functionalities based on the specific environment and use case.
+
+## Error handling
+
+Error handling in JavaScript is a crucial aspect of writing robust and reliable code. It involves catching and handling errors that may occur during the execution of JavaScript code to prevent unexpected crashes or undesired behavior. There are various methods for error handling in JavaScript, and I'll explain them with examples:
+
+### **1. try...catch:**
+The `try...catch` statement allows you to catch and handle errors within a specific block of code. When an error occurs inside the `try` block, the control jumps to the corresponding `catch` block, where you can handle the error gracefully.
+
+Example:
+
+```javascript
+function divide(a, b) {
+  try {
+    if (b === 0) {
+      throw new Error("Division by zero is not allowed.");
+    }
+    return a / b;
+  } catch (error) {
+    console.error("Error caught:", error.message);
+    // You can handle the error or log it for debugging purposes.
+    return null;
+  }
+}
+
+console.log(divide(10, 2)); // Output: 5
+console.log(divide(10, 0)); // Output: Error caught: Division by zero is not allowed. null
+```
+
+### **2. throw:**
+The `throw` statement is used to manually throw an error. It is commonly used inside functions to indicate that something went wrong, and the function was unable to complete its task.
+
+Example:
+
+```javascript
+function greet(name) {
+  if (typeof name !== "string") {
+    throw new TypeError("Name must be a string.");
+  }
+  return `Hello, ${name}!`;
+}
+
+try {
+  console.log(greet("Alice")); // Output: Hello, Alice!
+  console.log(greet(123)); // Throws an error
+} catch (error) {
+  console.error("Error caught:", error.message);
+}
+```
+
+### **3. Error Object:**
+JavaScript provides various built-in error objects such as `Error`, `TypeError`, `SyntaxError`, `ReferenceError`, etc., that can be used to throw specific types of errors.
+
+Example:
+
+```javascript
+function validateEmail(email) {
+  if (typeof email !== "string" || !email.includes("@")) {
+    throw new TypeError("Invalid email format.");
+  }
+  return true;
+}
+
+try {
+  validateEmail("john.doe@example.com"); // Valid email format
+  validateEmail(123); // Throws a TypeError
+} catch (error) {
+  console.error("Error caught:", error.message);
+}
+```
+
+### **4. try...catch...finally:**
+The `finally` block is optional and can be used along with `try...catch` to specify a block of code that will be executed regardless of whether an error occurs or not. It's typically used for cleanup tasks.
+
+Example:
+
+```javascript
+function readFile(filename) {
+  try {
+    // Read the file here
+    console.log(`Reading file: ${filename}`);
+  } catch (error) {
+    console.error("Error caught:", error.message);
+  } finally {
+    console.log("Cleanup: Closing file.");
+    // Cleanup tasks, e.g., close the file or release resources.
+  }
+}
+
+readFile("example.txt");
+```
+
+### **5. Uncaught Errors:**
+If an error occurs outside of a `try...catch` block or if an error thrown inside a function is not caught, it becomes an "uncaught error." Uncaught errors will be displayed in the console, and they can potentially crash the application.
+
+Example:
+
+```javascript
+function throwError() {
+  throw new Error("This is an uncaught error.");
+}
+
+throwError(); // Throws an uncaught error
+```
+
+It's essential to handle errors effectively in JavaScript to ensure that your code remains stable and resilient to unexpected issues. Proper error handling allows you to gracefully handle errors, provide meaningful feedback to users, and prevent application crashes.
