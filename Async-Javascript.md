@@ -2,7 +2,7 @@
 
 Async JavaScript involves dealing with asynchronous operations in JavaScript to avoid blocking the main thread and to ensure smooth execution of code. There are several concepts related to async JavaScript, and here are some of the key ones along with examples:
 
-**1. Callbacks:**
+### **1. Callbacks:**
 Callbacks are functions passed as arguments to other functions. They are commonly used for handling asynchronous operations, such as when making AJAX requests.
 
 Example using `setTimeout`:
@@ -15,7 +15,7 @@ function printMessage() {
 setTimeout(printMessage, 1000); // Calls printMessage after 1 second
 ```
 
-**2. Promises:**
+### **2. Promises:**
 Promises are objects used to handle asynchronous operations. They represent a value that may not be available yet, but will be resolved (fulfilled) or rejected at some point in the future.
 
 Example using a Promise with `setTimeout`:
@@ -32,7 +32,7 @@ delay(1000).then(() => {
 });
 ```
 
-**3. `async` and `await`:**
+### **3. `async` and `await`:**
 The `async` keyword is used to declare an asynchronous function, and the `await` keyword is used inside an async function to pause its execution until the Promise is resolved or rejected.
 
 Example using `async` and `await` with a Promise:
@@ -52,7 +52,7 @@ async function delayedMessage() {
 delayedMessage();
 ```
 
-**4. Fetch API:**
+### **4. Fetch API:**
 The Fetch API is used for making HTTP requests. It returns a Promise, allowing you to handle the response using `then()` and `catch()`.
 
 Example using Fetch API:
@@ -64,7 +64,7 @@ fetch("https://api.example.com/data")
   .catch((error) => console.error("Error fetching data:", error));
 ```
 
-**5. Error Handling:**
+### **5. Error Handling:**
 When dealing with async operations, proper error handling is crucial to handle rejected Promises or errors that may occur during the async execution.
 
 Example using Promise with error handling:
