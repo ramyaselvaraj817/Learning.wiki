@@ -92,14 +92,14 @@ fetchData()
 
 Promises are a fundamental concept in JavaScript used for handling asynchronous operations. They provide a clean and structured way to work with asynchronous code, making it easier to manage and avoid callback hell (nested callbacks). Promises were introduced in ECMAScript 6 (ES6) and have become a standard feature in modern JavaScript.
 
-**1. Promise States:**
+### **1. Promise States:**
 Promises can be in one of three states:
 
 - **Pending:** The initial state when a Promise is created, and it represents that the asynchronous operation is still ongoing.
 - **Fulfilled (Resolved):** The state when the asynchronous operation successfully completes, and the associated value (result) is available. This is typically handled by the `resolve` function inside the Promise.
 - **Rejected:** The state when the asynchronous operation encounters an error or fails, and the associated reason (error) is available. This is typically handled by the `reject` function inside the Promise.
 
-**2. Creating a Promise:**
+### **2. Creating a Promise:**
 A Promise is created using the `Promise` constructor, which takes an executor function as an argument. The executor function is called immediately when the Promise is created and is passed two callback functions: `resolve` and `reject`. Inside the executor function, you can perform your asynchronous operation, and then call `resolve` when the operation is successful, or `reject` when it fails.
 
 ```javascript
@@ -113,7 +113,7 @@ const myPromise = new Promise((resolve, reject) => {
 });
 ```
 
-**3. Handling Promise Resolution:**
+### **3. Handling Promise Resolution:**
 You can handle the resolution of a Promise using the `.then()` method. It takes two optional callback functions as arguments: the first one is called when the Promise is fulfilled, and the second one is called when the Promise is rejected.
 
 ```javascript
@@ -127,7 +127,7 @@ myPromise.then(
 );
 ```
 
-**4. Chaining Promises:**
+### **4. Chaining Promises:**
 Promises can be chained together using `.then()` to perform a sequence of asynchronous operations one after the other.
 
 ```javascript
@@ -141,7 +141,7 @@ fetchDataFromServer()
 **5. Error Handling with `.catch()`:**
 You can use the `.catch()` method at the end of a Promise chain to handle any errors that occur in the chain. If any Promise in the chain is rejected, the control will jump to the nearest `.catch()` block.
 
-**6. `Promise.all()`:**
+### **6. `Promise.all()`:**
 `Promise.all()` is a utility method that takes an array of Promises as input and returns a new Promise that is fulfilled with an array of all resolved values when all the input Promises are fulfilled. If any of the input Promises are rejected, the `Promise.all()` will be rejected with the reason of the first rejected Promise.
 
 ```javascript
@@ -157,7 +157,7 @@ Promise.all([promise1, promise2])
   });
 ```
 
-**7. `Promise.race()`:**
+### **7. `Promise.race()`:**
 `Promise.race()` is a utility method that takes an array of Promises as input and returns a new Promise that is settled (fulfilled or rejected) with the result of the first Promise (either fulfillment or rejection) that is settled in the input array.
 
 ```javascript
@@ -172,6 +172,46 @@ Promise.race([promise1, promise2])
     console.error("The first promise rejected:", error);
   });
 ```
+### Promise.allSettled
+`Promise.allSettled` is a method introduced in ECMAScript 2020 (ES11) to handle multiple Promises simultaneously and get the result of all Promises, regardless of whether they are fulfilled or rejected. It returns a Promise that resolves with an array of objects representing the outcome of each input Promise. The returned objects contain a `status` property (either "fulfilled" or "rejected") and a `value` property (the fulfillment value or the reason for rejection).
+
+**Syntax:**
+```javascript
+Promise.allSettled(iterable);
+```
+
+**Parameters:**
+- `iterable`: An iterable (e.g., an array) containing Promises or other values to be converted to Promises.
+
+**Return Value:**
+- A Promise that resolves with an array of objects representing the outcome of each Promise in the input iterable.
+
+**Example:**
+```javascript
+const promise1 = Promise.resolve("Fulfilled Promise");
+const promise2 = Promise.reject(new Error("Rejected Promise"));
+const promise3 = new Promise((resolve) => setTimeout(() => resolve("Delayed Promise"), 1000));
+
+Promise.allSettled([promise1, promise2, promise3])
+  .then((results) => {
+    console.log(results);
+  });
+```
+
+**Output:**
+```
+[
+  { status: 'fulfilled', value: 'Fulfilled Promise' },
+  { status: 'rejected', reason: Error: Rejected Promise at ... },
+  { status: 'fulfilled', value: 'Delayed Promise' }
+]
+```
+
+In this example, we have three Promises in the input array: `promise1`, `promise2`, and `promise3`. `promise1` is fulfilled, `promise2` is rejected, and `promise3` is fulfilled after a 1-second delay.
+
+`Promise.allSettled` waits for all Promises in the input array to settle (either fulfilled or rejected) and returns an array containing the outcome of each Promise as objects. Each object has two properties: `status` (with a value of "fulfilled" or "rejected") and either `value` (for fulfilled Promises) or `reason` (for rejected Promises).
+
+The main advantage of using `Promise.allSettled` over `Promise.all` is that it doesn't short-circuit on the first rejected Promise. In other words, even if one or more Promises are rejected, `Promise.allSettled` will still wait for all Promises to settle before returning the result. This makes it useful in situations where you need to handle the result of multiple Promises regardless of their individual outcomes.
 
 Promises in JavaScript simplify asynchronous code, making it more readable and manageable. By understanding and effectively using Promises, you can handle complex asynchronous operations with ease and create more robust and efficient JavaScript applications.
 
