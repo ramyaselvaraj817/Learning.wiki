@@ -39,9 +39,9 @@ var twoSum = function(nums, target) {
 var twoSum = function(nums, target) {
     let map = {}
     for( let i=0; i<nums.length; i++){
-        let find = target - nums[i];
+        let complement= target - nums[i];
         if( nums[i] in map) return [map[nums[i]], i]
-        map[find] = i;
+        map[complement] = i;
     }
     return null
 };
