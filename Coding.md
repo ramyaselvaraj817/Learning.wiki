@@ -18,7 +18,7 @@ Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].
 
 ```
 
-###  Brute Force Solution Code Repl
+###  Brute Force Solution Code Repl - Two pointer approach
 
 ```javascript
 var twoSum = function(nums, target) {
