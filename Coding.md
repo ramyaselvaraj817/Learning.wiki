@@ -3,9 +3,84 @@
 ## Question #1 Google Interview Question Two Sum (Easy)
 
 ### Two Sum Leetcode Question
+
+Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
+
+You may assume that each input would have exactly one solution, and you may not use the same element twice.
+
+You can return the answer in any order.
+
+ 
+```javascript
+Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].
+
+```
+
 ###  Brute Force Solution Code Repl
+
+```javascript
+var twoSum = function(nums, target) {
+    for( let i = 0; i<nums.length; i++){
+        let numToFind = target - nums[i];
+        for( let j = i+1; j<nums.length; j++){
+            if( nums[j] === numToFind) return [i, j]
+        }
+    }
+    return null
+};
+
+```
 ###  Optimal Solution Code Repl
 
+```javascript
+
+var twoSum = function(nums, target) {
+    let map = {}
+    for( let i=0; i<nums.length; i++){
+        let find = target - nums[i];
+        if( nums[i] in map) return [map[nums[i]], i]
+        map[find] = i;
+    }
+    return null
+};
+
+
+```
+
+### Explanation:
+
+The programming approach used in the above code is based on the concept of a "complement" and the efficient utilization of a JavaScript object (map) for storing and retrieving information during the iteration of the `nums` array.
+
+Let's break down the programming approach step by step:
+
+1. **Complement Concept:**
+   - The core idea of this approach is to find pairs of numbers in the `nums` array that add up to the given `target`.
+   - For each element `nums[i]` in the array, we calculate its "complement" by subtracting it from the `target`, i.e., `find = target - nums[i]`.
+   - If the `find` value exists in the array (i.e., it is a complement to the current element), we know we have found a pair of numbers that add up to the target.
+
+2. **Using a JavaScript Object (Map):**
+   - The `map` object is used to efficiently store information about the complements and their corresponding indices encountered during the array iteration.
+   - During the loop, we check if the current element `nums[i]` is already a key in the `map`.
+   - If it is, that means we have already seen the complement of the current element earlier in the array. We found a pair, and we return the indices of both elements.
+
+3. **Iterating through the Array:**
+   - The code uses a `for` loop to iterate through the `nums` array, starting from the first element (`i = 0`) and ending at the last element (`i = nums.length - 1`).
+   - For each iteration, the code calculates the `find` value and checks if it already exists in the `map`.
+
+4. **Efficient Storing and Retrieval:**
+   - As it iterates through the array, the code uses the `map` object to efficiently store the information about the complement and its index.
+   - If the `find` value (complement) exists in the `map`, it means we found a matching pair, and we return the indices of the elements forming the sum.
+
+5. **Early Exit (Return):**
+   - The code utilizes the `return` statement inside the loop when a pair is found, allowing it to exit early once a match is discovered.
+   - This ensures that we only continue searching until we find the first valid pair, making the code more efficient.
+
+6. **No Pair Found:**
+   - If the loop finishes without finding a valid pair, the function returns `null` to indicate that there is no such pair of numbers in the array that adds up to the given `target`.
+
+By using the complement concept and leveraging the power of a JavaScript object (map), this approach achieves a time complexity of O(n) – making it an efficient solution to the problem of finding pairs of numbers with a given sum in an array.
 
 ## Question #2 Container With Most Water (Medium)
 ### Container With Most Water Leetcode Question
