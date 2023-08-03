@@ -196,6 +196,99 @@ In summary, the code iterates through the array, calculates the trapped water fo
 
 ### Optimal Solution Code Repl
 
+```javascript
+var trap = function(heights) {
+
+   let left = 0, right = heights.length - 1, totalWater = 0, maxLeft = 0, maxRight = 0;
+  
+  while(left < right) {
+    if(heights[left] <= heights[right]) {
+      if(heights[left] >= maxLeft) { 
+        maxLeft = heights[left]
+      } else { 
+        totalWater += maxLeft - heights[left];
+      }
+      left++;
+    } else {
+      if(heights[right] >= maxRight) {
+          maxRight = heights[right];
+      } else {
+          totalWater += maxRight - heights[right];
+      }  
+      right--;
+    }
+  }
+
+  return totalWater;
+};
+
+```
+
+Overall Concept:
+The code is an implementation of an algorithm to calculate the total amount of trapped rainwater between bars represented by the `heights` array. It uses a two-pointer approach to efficiently find the trapped water without needing nested loops and scans the array from both ends towards the middle.
+
+Step-by-Step Explanation:
+
+1. `var trap = function(heights) {`
+   - This line defines a function named `trap` that takes an array `heights` as its input parameter.
+
+2. `let left = 0, right = heights.length - 1, totalWater = 0, maxLeft = 0, maxRight = 0;`
+   - Initializes several variables to manage the two-pointer approach and keep track of the trapped water:
+     - `left`: A pointer to the leftmost element (index 0) of the `heights` array.
+     - `right`: A pointer to the rightmost element (index `heights.length - 1`) of the `heights` array.
+     - `totalWater`: A variable to keep track of the total trapped water. It starts with a value of 0.
+     - `maxLeft`: A variable to store the maximum height seen on the left side. It starts with a value of 0.
+     - `maxRight`: A variable to store the maximum height seen on the right side. It starts with a value of 0.
+
+3. `while (left < right) {`
+   - This is the beginning of a `while` loop that continues until the `left` pointer is less than the `right` pointer. It means we are moving from both ends of the array towards the middle.
+
+4. `if (heights[left] <= heights[right]) {`
+   - This `if` condition checks if the height at the `left` pointer is less than or equal to the height at the `right` pointer. This condition determines which bar to calculate the trapped water for.
+
+5. `if (heights[left] >= maxLeft) {`
+   - Inside the first `if` block, this `if` condition checks if the current `left` height is greater than or equal to `maxLeft`.
+
+6. `maxLeft = heights[left];`
+   - If the current `left` height is greater than or equal to `maxLeft`, it updates `maxLeft` to the current `left` height. This ensures that `maxLeft` always represents the maximum height seen on the left side so far.
+
+7. `else {`
+   - If the current `left` height is smaller than `maxLeft`, it means water can be trapped at this position. So, the `else` block calculates the trapped water at the `left` bar.
+
+8. `totalWater += maxLeft - heights[left];`
+   - Calculates the trapped water at the `left` bar by adding the difference between `maxLeft` and the current `left` height to the `totalWater`.
+
+9. `left++;`
+   - After calculating the trapped water for the `left` bar, move the `left` pointer one step to the right to consider the next bar.
+
+10. `} else {`
+    - This is the beginning of the `else` block, which handles the case when the height at the `right` pointer is greater than the height at the `left` pointer.
+
+11. `if (heights[right] >= maxRight) {`
+    - Inside the `else` block, this `if` condition checks if the current `right` height is greater than or equal to `maxRight`.
+
+12. `maxRight = heights[right];`
+    - If the current `right` height is greater than or equal to `maxRight`, it updates `maxRight` to the current `right` height. This ensures that `maxRight` always represents the maximum height seen on the right side so far.
+
+13. `else {`
+    - If the current `right` height is smaller than `maxRight`, it means water can be trapped at this position. So, the `else` block calculates the trapped water at the `right` bar.
+
+14. `totalWater += maxRight - heights[right];`
+    - Calculates the trapped water at the `right` bar by adding the difference between `maxRight` and the current `right` height to the `totalWater`.
+
+15. `right--;`
+    - After calculating the trapped water for the `right` bar, move the `right` pointer one step to the left to consider the next bar.
+
+16. `}`
+    - End of the `else` block.
+
+17. `}`
+    - End of the `while` loop. The loop continues until the `left` and `right` pointers cross each other (i.e., `left >= right`).
+
+18. `return totalWater;`
+    - Finally, return the `totalWater`, which contains the calculated amount of trapped rainwater.
+
+In summary, the code efficiently calculates the total amount of trapped rainwater between bars using a two-pointer approach. It keeps track of the maximum heights seen on both sides (left and right) and calculates the trapped water at each step based on the current bar's height and the maximum height seen on the corresponding side. The algorithm moves the pointers towards the middle until they cross each other, ensuring all bars are considered to compute the total trapped water.
 
 Strings
 Question #4 Backspace String Compare (Easy)
