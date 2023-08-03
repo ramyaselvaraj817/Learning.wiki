@@ -83,14 +83,117 @@ Let's break down the programming approach step by step:
 By using the complement concept and leveraging the power of a JavaScript object (map), this approach achieves a time complexity of O(n) – making it an efficient solution to the problem of finding pairs of numbers with a given sum in an array.
 
 ## Question #2 Container With Most Water (Medium)
+
 ### Container With Most Water Leetcode Question
-### Brute Force Solution Code Repl
-### Optimal Solution Code Repl
+
+You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]).
+
+Find two lines that together with the x-axis form a container, such that the container contains the most water.
+
+Return the maximum amount of water a container can store.
+
+```javascript
+Input: height = [1,8,6,2,5,4,8,3,7]
+Output: 49
+Explanation: The above vertical lines are represented by array [1,8,6,2,5,4,8,3,7]. 
+In this case, the max area of water (blue section) the container can contain is 49.
+```
+Implementation to calculate the maxArea containing water using a two-pointer approach.
+
+```javascript
+var maxArea = function(arr) {  
+    let maxArea = 0; // Initialize a variable to store the maximum area containing water.
+    let p1 = 0; // Initialize the first pointer at the beginning of the array.
+    let p2 = arr.length - 1; // Initialize the second pointer at the end of the array.
+
+    // Loop until the two pointers meet or cross each other.
+    while (p1 < p2) {
+
+        // Calculate the area between the two pointers by taking the minimum of the two heights
+        // multiplied by the distance between the pointers.
+        let area = Math.min(arr[p1], arr[p2]) * (p2 - p1);
+        
+        // Update maxArea if the calculated area is greater than the previous maxArea.
+        maxArea = Math.max(area, maxArea)
+
+        // Move the pointer with the smaller height towards the center.
+        // If the height at p1 is less than or equal to the height at p2, move p1 to the right.
+        // Otherwise, move p2 to the left.
+        arr[p1] <= arr[p2] ? p1++ : p2--;
+    }
+
+    // Return the maximum area containing water.
+    return maxArea;   
+};
+```
+
+The code is using a two-pointer approach to find the maximum area containing water in the given array. The `p1` and `p2` pointers start at the two ends of the array and move towards each other while calculating the area at each step. The pointers keep moving towards the center until they meet or cross each other, effectively exploring all possible combinations of heights to find the maximum area.
+
+The algorithm works based on the observation that the maximum area between two lines depends on the shorter line and the distance between the lines. By starting with the widest possible container (i.e., placing the pointers at both ends of the array) and gradually moving the pointers towards each other, the algorithm explores all possible containers and efficiently finds the maximum area containing water.
+
+The time complexity of this algorithm is O(N) because both pointers move towards the center, examining each element at most once. This makes it an efficient solution to the problem of finding the maximum area containing water in a given array.
+
 
 
 ## Question #3 Trapping Rainwater (Hard)
 ### Trapping Rainwater Leetcode Question
 ### Brute Force Solution Code Repl
+
+```javascript
+var trap = function(heights) {
+let maxWater = 0;
+    
+    for( let i=0; i<heights.length; i++){
+        let leftP = i;
+        let rightP = i;
+        let maxL = 0;
+        let maxR = 0;
+
+        while(leftP >= 0 ){
+            maxL = Math.max(maxL, heights[leftP])
+            leftP--;
+        }
+
+        while(rightP < heights.length){
+            maxR = Math.max(maxR, heights[rightP])
+            rightP++;
+        }
+        let trap = Math.min(maxL, maxR) - heights[i]
+
+        if(trap > 0){
+            maxWater += trap;
+
+        }
+    }
+
+    return maxWater;
+};
+
+```
+
+The overall concept of the above code is to find the total amount of rainwater that can be trapped between bars represented by the `heights` array. The bars can be imagined as vertical structures with different heights, and the goal is to calculate the amount of water that can be held between them when it rains.
+
+The code uses a simple algorithm to calculate the trapped water for each bar and then accumulates the total trapped water across all bars. Here's a step-by-step explanation of the concept:
+
+1. Initialize a variable `maxWater` to keep track of the total trapped water. It starts with a value of 0.
+
+2. Iterate through each element (bar) of the `heights` array using a `for` loop.
+
+3. For each element (bar), consider it as a potential container for trapping water and try to find the maximum heights of bars on its left side (`maxL`) and right side (`maxR`). This is done by using two separate `while` loops and two pointer variables (`leftP` and `rightP`) to scan the array.
+
+4. After finding the maximum heights on the left and right sides of the current element, calculate the amount of water that can be trapped at that element. This is done by finding the minimum of `maxL` and `maxR` and then subtracting the height of the current element from it. This gives the trapped water at the current element.
+
+5. If the calculated trapped water is greater than 0 (meaning there is water trapped at this element), add it to the `maxWater` variable.
+
+6. Move on to the next element and repeat steps 3 to 5 until all elements in the `heights` array are processed.
+
+7. After processing all elements, the `maxWater` variable contains the total amount of trapped water.
+
+8. Finally, return the `maxWater` value as the result of the function.
+
+In summary, the code iterates through the array, calculates the trapped water for each bar based on the maximum heights on its left and right sides, and accumulates the total trapped water across all bars. This algorithm efficiently computes the amount of trapped rainwater between bars and provides the correct answer for the problem of trapping rainwater.
+
+
 ### Optimal Solution Code Repl
 
 
