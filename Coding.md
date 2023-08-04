@@ -290,11 +290,96 @@ Step-by-Step Explanation:
 
 In summary, the code efficiently calculates the total amount of trapped rainwater between bars using a two-pointer approach. It keeps track of the maximum heights seen on both sides (left and right) and calculates the trapped water at each step based on the current bar's height and the maximum height seen on the corresponding side. The algorithm moves the pointers towards the middle until they cross each other, ensuring all bars are considered to compute the total trapped water.
 
-Strings
-Question #4 Backspace String Compare (Easy)
-● Typed Out Strings Leetcode Question
-● Brute Force Solution Code Repl
-● Optimal Solution Code Repl
+## Strings
+## Question #4 Backspace String Compare (Easy)
+### Typed Out Strings Leetcode Question
+
+Given two strings s and t, return true if they are equal when both are typed into empty text editors. '#' means a backspace character.
+
+Note that after backspacing an empty text, the text will continue empty.
+
+### Brute Force Solution Code Repl
+
+```javascript
+Example 1:
+
+Input: s = "ab#c", t = "ad#c"
+Output: true
+Explanation: Both s and t become "ac".
+
+
+   var backspaceCompare = function(s, t) {
+    let loop =  function(str){
+        let myarr = []
+        for( let i=0; i<str.length; i++){
+            (str[i]!== '#')? myarr.push(str[i]) :  myarr.pop()
+        }
+        return myarr;
+    }
+
+    let sArr = loop(s);
+    let tArr = loop(t);
+
+    let sStr = (sArr.toString()).toLowerCase();
+    let tStr = (tArr.toString()).toLowerCase();
+
+    if(sStr === tStr){
+        return true
+    } else{
+        return false
+    }
+}
+```
+
+## Optimal Solution Code Repl
+
+```javascript
+
+
+var backspaceCompare = function(S, T) {
+    let p1 = S.length - 1, p2 = T.length - 1;
+    
+    while(p1 >= 0 || p2 >= 0) {
+        if(S[p1] === "#" || T[p2] === "#") {
+            if(S[p1] === "#") {
+                let backCount = 2;
+                
+                while(backCount > 0) {
+                    p1--;
+                    backCount--;
+                    
+                    if(S[p1] === "#") {
+                        backCount += 2;
+                    }
+                }
+            }
+            
+            if(T[p2] === "#") {
+                let backCount = 2;
+                
+                while(backCount > 0) {
+                    p2--;
+                    backCount--;
+                    
+                    if(T[p2] === "#") {
+                        backCount += 2;
+                    }
+                }
+            }
+        } else {
+            if(S[p1] !== T[p2]) {
+                return false;
+            } else {
+                p1--;
+                p2--;
+            }
+        }
+    }
+    
+    return true;
+};
+
+```
 Question #5 Longest Substring Without Repeating Characters (Medium)
 ● Longest Substring Without Repeating Characters Leetcode Question
 ● Brute Force Solution Code Repl
