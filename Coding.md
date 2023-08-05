@@ -171,124 +171,51 @@ let maxWater = 0;
 
 ```
 
-The overall concept of the above code is to find the total amount of rainwater that can be trapped between bars represented by the `heights` array. The bars can be imagined as vertical structures with different heights, and the goal is to calculate the amount of water that can be held between them when it rains.
-
-The code uses a simple algorithm to calculate the trapped water for each bar and then accumulates the total trapped water across all bars. Here's a step-by-step explanation of the concept:
-
-1. Initialize a variable `maxWater` to keep track of the total trapped water. It starts with a value of 0.
-
-2. Iterate through each element (bar) of the `heights` array using a `for` loop.
-
-3. For each element (bar), consider it as a potential container for trapping water and try to find the maximum heights of bars on its left side (`maxL`) and right side (`maxR`). This is done by using two separate `while` loops and two pointer variables (`leftP` and `rightP`) to scan the array.
-
-4. After finding the maximum heights on the left and right sides of the current element, calculate the amount of water that can be trapped at that element. This is done by finding the minimum of `maxL` and `maxR` and then subtracting the height of the current element from it. This gives the trapped water at the current element.
-
-5. If the calculated trapped water is greater than 0 (meaning there is water trapped at this element), add it to the `maxWater` variable.
-
-6. Move on to the next element and repeat steps 3 to 5 until all elements in the `heights` array are processed.
-
-7. After processing all elements, the `maxWater` variable contains the total amount of trapped water.
-
-8. Finally, return the `maxWater` value as the result of the function.
-
-In summary, the code iterates through the array, calculates the trapped water for each bar based on the maximum heights on its left and right sides, and accumulates the total trapped water across all bars. This algorithm efficiently computes the amount of trapped rainwater between bars and provides the correct answer for the problem of trapping rainwater.
-
-
 ### Optimal Solution Code Repl
 
+Certainly! Below is the JavaScript code with comments explaining each part:
+
 ```javascript
+// This function calculates the total amount of water that can be trapped between bars represented by `heights`.
 var trap = function(heights) {
-
-   let left = 0, right = heights.length - 1, totalWater = 0, maxLeft = 0, maxRight = 0;
-  
-  while(left < right) {
-    if(heights[left] <= heights[right]) {
-      if(heights[left] >= maxLeft) { 
-        maxLeft = heights[left]
-      } else { 
-        totalWater += maxLeft - heights[left];
-      }
-      left++;
-    } else {
-      if(heights[right] >= maxRight) {
-          maxRight = heights[right];
-      } else {
-          totalWater += maxRight - heights[right];
-      }  
-      right--;
+    // Initialize two pointers `left` and `right` to the start and end of the array, respectively.
+    let left = 0, right = heights.length - 1;
+    
+    // Initialize `totalWater` to keep track of the total water trapped, and `maxLeft` and `maxRight` to keep track of the maximum height of bars to the left and right of the current pointer.
+    let totalWater = 0, maxLeft = 0, maxRight = 0;
+    
+    // Start a while loop to iterate through the array from both ends towards the center.
+    while (left < right) {
+        // If the height of the bar at the left pointer is less than or equal to the height of the bar at the right pointer.
+        if (heights[left] <= heights[right]) {
+            // Check if the height of the bar at the left pointer is greater than or equal to the current maximum height to the left (`maxLeft`).
+            if (heights[left] >= maxLeft) { 
+                maxLeft = heights[left]; // Update the `maxLeft` with the new maximum height.
+            } else { 
+                // If the height of the bar at the left pointer is less than the current maximum height to the left, add the trapped water between the bar and `maxLeft` to the `totalWater`.
+                totalWater += maxLeft - heights[left];
+            }
+            left++; // Move the left pointer one step to the right.
+        } else {
+            // If the height of the bar at the right pointer is less than the height of the bar at the left pointer.
+            // Check if the height of the bar at the right pointer is greater than or equal to the current maximum height to the right (`maxRight`).
+            if (heights[right] >= maxRight) {
+                maxRight = heights[right]; // Update the `maxRight` with the new maximum height.
+            } else {
+                // If the height of the bar at the right pointer is less than the current maximum height to the right, add the trapped water between the bar and `maxRight` to the `totalWater`.
+                totalWater += maxRight - heights[right];
+            }
+            right--; // Move the right pointer one step to the left.
+        }
     }
-  }
 
-  return totalWater;
+    // After the while loop finishes, return the `totalWater` representing the total amount of trapped water.
+    return totalWater;
 };
-
 ```
 
-Overall Concept:
-The code is an implementation of an algorithm to calculate the total amount of trapped rainwater between bars represented by the `heights` array. It uses a two-pointer approach to efficiently find the trapped water without needing nested loops and scans the array from both ends towards the middle.
+This function uses a two-pointer approach to efficiently calculate the amount of trapped water between bars. The algorithm moves the pointers from both ends of the array towards the center while keeping track of the maximum bar heights to the left and right of each pointer. This allows the algorithm to efficiently calculate the trapped water at each position and add it to the `totalWater`. The time complexity of this algorithm is O(n), where n is the number of elements in the `heights` array.
 
-Step-by-Step Explanation:
-
-1. `var trap = function(heights) {`
-   - This line defines a function named `trap` that takes an array `heights` as its input parameter.
-
-2. `let left = 0, right = heights.length - 1, totalWater = 0, maxLeft = 0, maxRight = 0;`
-   - Initializes several variables to manage the two-pointer approach and keep track of the trapped water:
-     - `left`: A pointer to the leftmost element (index 0) of the `heights` array.
-     - `right`: A pointer to the rightmost element (index `heights.length - 1`) of the `heights` array.
-     - `totalWater`: A variable to keep track of the total trapped water. It starts with a value of 0.
-     - `maxLeft`: A variable to store the maximum height seen on the left side. It starts with a value of 0.
-     - `maxRight`: A variable to store the maximum height seen on the right side. It starts with a value of 0.
-
-3. `while (left < right) {`
-   - This is the beginning of a `while` loop that continues until the `left` pointer is less than the `right` pointer. It means we are moving from both ends of the array towards the middle.
-
-4. `if (heights[left] <= heights[right]) {`
-   - This `if` condition checks if the height at the `left` pointer is less than or equal to the height at the `right` pointer. This condition determines which bar to calculate the trapped water for.
-
-5. `if (heights[left] >= maxLeft) {`
-   - Inside the first `if` block, this `if` condition checks if the current `left` height is greater than or equal to `maxLeft`.
-
-6. `maxLeft = heights[left];`
-   - If the current `left` height is greater than or equal to `maxLeft`, it updates `maxLeft` to the current `left` height. This ensures that `maxLeft` always represents the maximum height seen on the left side so far.
-
-7. `else {`
-   - If the current `left` height is smaller than `maxLeft`, it means water can be trapped at this position. So, the `else` block calculates the trapped water at the `left` bar.
-
-8. `totalWater += maxLeft - heights[left];`
-   - Calculates the trapped water at the `left` bar by adding the difference between `maxLeft` and the current `left` height to the `totalWater`.
-
-9. `left++;`
-   - After calculating the trapped water for the `left` bar, move the `left` pointer one step to the right to consider the next bar.
-
-10. `} else {`
-    - This is the beginning of the `else` block, which handles the case when the height at the `right` pointer is greater than the height at the `left` pointer.
-
-11. `if (heights[right] >= maxRight) {`
-    - Inside the `else` block, this `if` condition checks if the current `right` height is greater than or equal to `maxRight`.
-
-12. `maxRight = heights[right];`
-    - If the current `right` height is greater than or equal to `maxRight`, it updates `maxRight` to the current `right` height. This ensures that `maxRight` always represents the maximum height seen on the right side so far.
-
-13. `else {`
-    - If the current `right` height is smaller than `maxRight`, it means water can be trapped at this position. So, the `else` block calculates the trapped water at the `right` bar.
-
-14. `totalWater += maxRight - heights[right];`
-    - Calculates the trapped water at the `right` bar by adding the difference between `maxRight` and the current `right` height to the `totalWater`.
-
-15. `right--;`
-    - After calculating the trapped water for the `right` bar, move the `right` pointer one step to the left to consider the next bar.
-
-16. `}`
-    - End of the `else` block.
-
-17. `}`
-    - End of the `while` loop. The loop continues until the `left` and `right` pointers cross each other (i.e., `left >= right`).
-
-18. `return totalWater;`
-    - Finally, return the `totalWater`, which contains the calculated amount of trapped rainwater.
-
-In summary, the code efficiently calculates the total amount of trapped rainwater between bars using a two-pointer approach. It keeps track of the maximum heights seen on both sides (left and right) and calculates the trapped water at each step based on the current bar's height and the maximum height seen on the corresponding side. The algorithm moves the pointers towards the middle until they cross each other, ensuring all bars are considered to compute the total trapped water.
 
 ## Strings
 ## Question #4 Backspace String Compare (Easy)
@@ -333,57 +260,112 @@ Explanation: Both s and t become "ac".
 
 ## Optimal Solution Code Repl
 
+
 ```javascript
-
-
+// This function compares two strings `S` and `T` after handling backspace characters ('#').
 var backspaceCompare = function(S, T) {
+    // Initialize two pointers `p1` and `p2` to point to the last characters in the input strings.
     let p1 = S.length - 1, p2 = T.length - 1;
     
-    while(p1 >= 0 || p2 >= 0) {
-        if(S[p1] === "#" || T[p2] === "#") {
-            if(S[p1] === "#") {
-                let backCount = 2;
+    // Start a while loop to iterate through both strings from right to left until either of the strings is fully processed.
+    while (p1 >= 0 || p2 >= 0) {
+        // Check if either of the current characters is a backspace ('#').
+        if (S[p1] === "#" || T[p2] === "#") {
+            // Handle backspace characters for string `S`.
+            if (S[p1] === "#") {
+                let backCount = 2; // `backCount` keeps track of how many characters to skip (1 backspace + 1 character before the backspace).
                 
-                while(backCount > 0) {
+                // Continue moving the pointer `p1` back and handling backspace characters until `backCount` becomes zero.
+                while (backCount > 0) {
                     p1--;
                     backCount--;
                     
-                    if(S[p1] === "#") {
+                    // If the current character is also a backspace, increment `backCount` by 2 to skip two backspaces.
+                    if (S[p1] === "#") {
                         backCount += 2;
                     }
                 }
             }
             
-            if(T[p2] === "#") {
-                let backCount = 2;
+            // Handle backspace characters for string `T`.
+            if (T[p2] === "#") {
+                let backCount = 2; // `backCount` keeps track of how many characters to skip (1 backspace + 1 character before the backspace).
                 
-                while(backCount > 0) {
+                // Continue moving the pointer `p2` back and handling backspace characters until `backCount` becomes zero.
+                while (backCount > 0) {
                     p2--;
                     backCount--;
                     
-                    if(T[p2] === "#") {
+                    // If the current character is also a backspace, increment `backCount` by 2 to skip two backspaces.
+                    if (T[p2] === "#") {
                         backCount += 2;
                     }
                 }
             }
         } else {
-            if(S[p1] !== T[p2]) {
+            // If neither of the characters is a backspace, check if the current characters at both pointers `p1` and `p2` are different.
+            // If they are different, the strings are not equal, so return `false`.
+            if (S[p1] !== T[p2]) {
                 return false;
             } else {
+                // If the current characters are the same, move both pointers `p1` and `p2` one step back.
                 p1--;
                 p2--;
             }
         }
     }
     
+    // If the while loop finishes without returning `false`, it means the strings are equal after handling backspaces, so return `true`.
     return true;
 };
-
 ```
-Question #5 Longest Substring Without Repeating Characters (Medium)
-● Longest Substring Without Repeating Characters Leetcode Question
-● Brute Force Solution Code Repl
-● Optimal Solution Code Repl
+
+The function uses two pointers (`p1` and `p2`) to compare characters in both strings from right to left. It handles backspace characters ('#') by skipping the appropriate characters in the respective strings and then checks if the strings are equal after backspace processing. If they are equal, the function returns `true`; otherwise, it returns `false`. The time complexity of this algorithm is O(n), where n is the total number of characters in both strings.
+
+## Question #5 Longest Substring Without Repeating Characters (Medium)
+
+### Optimal Solution Code Repl
+
+Sure, here's the JavaScript code with comments explaining each part:
+
+```javascript
+// This function calculates the length of the longest substring without repeating characters in a given string.
+var lengthOfLongestSubstring = function(str) {
+    // If the input string has a length of 1 or less, there can't be any repeating characters, so return the length of the string.
+    if (str.length <= 1) return str.length;
+    
+    // Initialize variables for left boundary of the current substring, length of the longest substring found so far, and a map to store the most recent index of each character.
+    let left = 0;             // Left boundary of the current substring
+    let longest = 0;          // Length of the longest substring found so far
+    let seen = {};            // A map to store the most recent index of each character
+
+    // Loop through the string using the 'right' index.
+    for (let right = 0; right < str.length; right++) {
+        let curr = str[right];       // Get the current character at index 'right'
+        let prevSeen = seen[curr];   // Check if the current character has been seen before (index of its last occurrence)
+
+        // If the current character is repeating within the current substring (i.e., its previous occurrence is within the 'left' and 'right' boundaries),
+        // update the 'left' boundary to be just after the last occurrence of the character. This ensures the new substring doesn't contain any repeating characters.
+        if (prevSeen >= left) {
+            left = prevSeen + 1;
+        }
+
+        // Update the 'seen' map with the current index of the character.
+        seen[curr] = right;
+
+        // Update the 'longest' variable with the maximum length between the current 'longest' value and the length of the current substring.
+        // (right - left) + 1 gives the length of the current substring without repeating characters.
+        longest = Math.max(longest, (right - left) + 1);
+    }
+
+    // After the loop finishes, return the length of the longest substring without repeating characters.
+    return longest;
+};
+```
+
+This function efficiently finds the length of the longest substring with no repeating characters using the sliding window approach and a map to keep track of the most recent index of each character seen in the string. The algorithm runs in linear time complexity O(n) since it only iterates through the input string once, making it an efficient solution.
+
+
 Palindromes
 Question #6a Valid Palindrome(Easy)
 ● Valid Palindrome Leetcode Question
