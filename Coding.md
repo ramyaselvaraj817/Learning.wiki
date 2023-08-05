@@ -1,6 +1,6 @@
 ## Arrays
 
-## Question #1 Google Interview Question Two Sum (Easy)
+## 1. Google Interview Question Two Sum (Easy)
 
 ### Two Sum Leetcode Question - https://leetcode.com/problems/two-sum/
 
@@ -63,7 +63,7 @@ The function uses a hash map (`map`) to store the elements of the `nums` array a
 
 >  Space Complexity: O(n)
 
-## Question #2 Container With Most Water (Medium) 
+## 2. Container With Most Water (Medium) 
 
 ### https://leetcode.com/problems/container-with-most-water/
 
@@ -120,7 +120,7 @@ The time complexity of this algorithm is O(N) because both pointers move towards
 > Space Complexity: O(1)
 
 
-## Question #3 Trapping Rainwater (Hard)
+## 3. Trapping Rainwater (Hard)
 
 ### https://leetcode.com/problems/trapping-rain-water/
 ### Brute Force Solution Code Repl
@@ -205,7 +205,7 @@ This function uses a two-pointer approach to efficiently calculate the amount of
 > Space Complexity: O(1)
 
 ## Strings
-## Question #4 Backspace String Compare (Easy) 
+## 4. Backspace String Compare (Easy) 
 ### https://leetcode.com/problems/backspace-string-compare/
 
 Given two strings s and t, return true if they are equal when both are typed into empty text editors. '#' means a backspace character.
@@ -313,7 +313,7 @@ The function uses two pointers (`p1` and `p2`) to compare characters in both str
 
 > Space Complexity: O(1)
 
-## Question #5 Longest Substring Without Repeating Characters (Medium)
+## 5. Longest Substring Without Repeating Characters (Medium)
 
 ### https://leetcode.com/problems/longest-substring-without-repeating-characters/
 
@@ -359,12 +359,48 @@ var lengthOfLongestSubstring = function(str) {
 This function efficiently finds the length of the longest substring with no repeating characters using the sliding window approach and a map to keep track of the most recent index of each character seen in the string. The algorithm runs in linear time complexity O(n) since it only iterates through the input string once, making it an efficient solution.
 
 
-Palindromes
-Question #6a Valid Palindrome(Easy)
-● Valid Palindrome Leetcode Question
-● Solution #1 - Two Pointers From The Center Solution
-● Solution #2 - Two Pointers From The Outside Solution
-● Solution #3 - Compare Against Reverse Solution
+## Palindromes
+### 6. Valid Palindrome(Easy)
+### https://leetcode.com/problems/valid-palindrome/description/
+
+Sure! Here's the JavaScript code with comments explaining each part:
+
+```javascript
+// This function checks if a given string `s` is a palindrome (reads the same forwards and backwards).
+var isPalindrome = function(s) {
+    // Remove non-alphanumeric characters and convert the string to lowercase.
+    s = s.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+
+    // Initialize two pointers `left` and `right` at the start and end of the cleaned string.
+    let left = 0;
+    let right = s.length - 1;
+
+    // Start a for loop to iterate through the cleaned string.
+    for (let i = 0; i <= s.length - 1; i++) {
+        // Compare the characters at `left` and `right` pointers.
+        if (s[left] !== s[right]) {
+            // If the characters are not equal, it means the string is not a palindrome, so return false.
+            return false;
+        } else if (s[left] === s[right]) {
+            // If the characters are equal, move the `left` pointer one step to the right and the `right` pointer one step to the left.
+            left += 1;
+            right -= 1;
+        }
+    }
+
+    // If the for loop finishes without returning false, it means the string is a palindrome, so return true.
+    return true;
+};
+```
+
+The function checks if the input string is a palindrome by first removing all non-alphanumeric characters and converting it to lowercase. Then, it uses two pointers (`left` and `right`) to traverse the cleaned string from both ends towards the center. If the characters at the two pointers are not equal, the function returns `false`, indicating that the string is not a palindrome. If the characters are equal, the pointers move towards the center of the string. The function returns `true` if the entire loop finishes without finding any mismatch, indicating that the string is a palindrome.
+
+The time complexity of this implementation is O(n), where n is the number of characters in the cleaned string after removing non-alphanumeric characters. The space complexity is also O(n) since we create a new cleaned string with non-alphanumeric characters removed.
+
+> Time complexity - O(n)
+
+> Space complexity -  O(n)
+
 Question #6b Almost Palindrome (Easy)
 ● Almost Palindrome Leetcode Question
 ● Final Code Solution Rep l
