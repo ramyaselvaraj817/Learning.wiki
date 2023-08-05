@@ -2,13 +2,9 @@
 
 ## Question #1 Google Interview Question Two Sum (Easy)
 
-### Two Sum Leetcode Question
+### Two Sum Leetcode Question - https://leetcode.com/problems/two-sum/
 
 Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
-
-You may assume that each input would have exactly one solution, and you may not use the same element twice.
-
-You can return the answer in any order.
 
  
 ```javascript
@@ -35,56 +31,42 @@ var twoSum = function(nums, target) {
 ###  Optimal Solution Code Repl
 
 ```javascript
-
+// This function finds two numbers in the `nums` array that add up to the `target`.
 var twoSum = function(nums, target) {
-    let map = {}
-    for( let i=0; i<nums.length; i++){
-        let complement= target - nums[i];
-        if( nums[i] in map) return [map[nums[i]], i]
+    // Create an empty object `map` to store the elements of the array and their corresponding indices.
+    let map = {};
+
+    // Start a `for` loop to iterate through the elements of the `nums` array.
+    for (let i = 0; i < nums.length; i++) {
+        // Calculate the `complement`, which is the number that, when added to the current element at index `i`, will result in the `target`.
+        let complement = target - nums[i];
+
+        // Check if the `complement` is present in the `map`.
+        if (nums[i] in map) {
+            // If the `complement` is found in the `map`, it means we have found two numbers that add up to the `target`.
+            // Return an array containing the indices of the two numbers.
+            return [map[nums[i]], i];
+        }
+
+        // If the `complement` is not found in the `map`, add the current element `nums[i]` to the `map` with its index `i`.
         map[complement] = i;
     }
-    return null
+
+    // If no two numbers that add up to the `target` are found, return `null`.
+    return null;
 };
-
-
 ```
 
-### Explanation:
+The function uses a hash map (`map`) to store the elements of the `nums` array along with their corresponding indices. It iterates through the array, calculating the complement for each element, which is the value that, when added to the current element, gives the `target`. If the complement is found in the `map`, it means we have found the two numbers whose sum is equal to the `target`, and the function returns their indices. If no such pair is found, the function returns `null`. The time complexity of this algorithm is O(n), where n is the number of elements in the `nums` array, as it iterates through the array once to find the result.
 
-The programming approach used in the above code is based on the concept of a "complement" and the efficient utilization of a JavaScript object (map) for storing and retrieving information during the iteration of the `nums` array.
+>  Time Complexity: O(n)
 
-Let's break down the programming approach step by step:
+>  Space Complexity: O(n)
 
-1. **Complement Concept:**
-   - The core idea of this approach is to find pairs of numbers in the `nums` array that add up to the given `target`.
-   - For each element `nums[i]` in the array, we calculate its "complement" by subtracting it from the `target`, i.e., `find = target - nums[i]`.
-   - If the `find` value exists in the array (i.e., it is a complement to the current element), we know we have found a pair of numbers that add up to the target.
+## Question #2 Container With Most Water (Medium) 
 
-2. **Using a JavaScript Object (Map):**
-   - The `map` object is used to efficiently store information about the complements and their corresponding indices encountered during the array iteration.
-   - During the loop, we check if the current element `nums[i]` is already a key in the `map`.
-   - If it is, that means we have already seen the complement of the current element earlier in the array. We found a pair, and we return the indices of both elements.
+### https://leetcode.com/problems/container-with-most-water/
 
-3. **Iterating through the Array:**
-   - The code uses a `for` loop to iterate through the `nums` array, starting from the first element (`i = 0`) and ending at the last element (`i = nums.length - 1`).
-   - For each iteration, the code calculates the `find` value and checks if it already exists in the `map`.
-
-4. **Efficient Storing and Retrieval:**
-   - As it iterates through the array, the code uses the `map` object to efficiently store the information about the complement and its index.
-   - If the `find` value (complement) exists in the `map`, it means we found a matching pair, and we return the indices of the elements forming the sum.
-
-5. **Early Exit (Return):**
-   - The code utilizes the `return` statement inside the loop when a pair is found, allowing it to exit early once a match is discovered.
-   - This ensures that we only continue searching until we find the first valid pair, making the code more efficient.
-
-6. **No Pair Found:**
-   - If the loop finishes without finding a valid pair, the function returns `null` to indicate that there is no such pair of numbers in the array that adds up to the given `target`.
-
-By using the complement concept and leveraging the power of a JavaScript object (map), this approach achieves a time complexity of O(n) – making it an efficient solution to the problem of finding pairs of numbers with a given sum in an array.
-
-## Question #2 Container With Most Water (Medium)
-
-### Container With Most Water Leetcode Question
 
 You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]).
 
@@ -133,10 +115,14 @@ The algorithm works based on the observation that the maximum area between two l
 
 The time complexity of this algorithm is O(N) because both pointers move towards the center, examining each element at most once. This makes it an efficient solution to the problem of finding the maximum area containing water in a given array.
 
+> Time Complexity: O(n)
+
+> Space Complexity: O(1)
 
 
 ## Question #3 Trapping Rainwater (Hard)
-### Trapping Rainwater Leetcode Question
+
+### https://leetcode.com/problems/trapping-rain-water/
 ### Brute Force Solution Code Repl
 
 ```javascript
@@ -172,8 +158,6 @@ let maxWater = 0;
 ```
 
 ### Optimal Solution Code Repl
-
-Certainly! Below is the JavaScript code with comments explaining each part:
 
 ```javascript
 // This function calculates the total amount of water that can be trapped between bars represented by `heights`.
@@ -216,10 +200,13 @@ var trap = function(heights) {
 
 This function uses a two-pointer approach to efficiently calculate the amount of trapped water between bars. The algorithm moves the pointers from both ends of the array towards the center while keeping track of the maximum bar heights to the left and right of each pointer. This allows the algorithm to efficiently calculate the trapped water at each position and add it to the `totalWater`. The time complexity of this algorithm is O(n), where n is the number of elements in the `heights` array.
 
+> Time Complexity: O(n)
+
+> Space Complexity: O(1)
 
 ## Strings
-## Question #4 Backspace String Compare (Easy)
-### Typed Out Strings Leetcode Question
+## Question #4 Backspace String Compare (Easy) 
+### https://leetcode.com/problems/backspace-string-compare/
 
 Given two strings s and t, return true if they are equal when both are typed into empty text editors. '#' means a backspace character.
 
@@ -322,7 +309,13 @@ var backspaceCompare = function(S, T) {
 
 The function uses two pointers (`p1` and `p2`) to compare characters in both strings from right to left. It handles backspace characters ('#') by skipping the appropriate characters in the respective strings and then checks if the strings are equal after backspace processing. If they are equal, the function returns `true`; otherwise, it returns `false`. The time complexity of this algorithm is O(n), where n is the total number of characters in both strings.
 
+> Time Complexity: O(n)
+
+> Space Complexity: O(1)
+
 ## Question #5 Longest Substring Without Repeating Characters (Medium)
+
+### https://leetcode.com/problems/longest-substring-without-repeating-characters/
 
 ### Optimal Solution Code Repl
 
