@@ -401,8 +401,56 @@ The time complexity of this implementation is O(n), where n is the number of cha
 
 > Space complexity -  O(n)
 
-Question #6b Almost Palindrome (Easy)
-● Almost Palindrome Leetcode Question
+## 7. Almost Palindrome (Easy)
+
+### https://leetcode.com/problems/valid-palindrome-ii/
+
+### Given a string s, return true if the s can be palindrome after deleting at most one character from it.
+
+```javascript
+// This function checks if a substring of the string `s` from index `left` to index `right` is a valid palindrome.
+let subValidPalindrome = function(s, left, right) {
+    // Continue looping while the `left` pointer is less than the `right` pointer.
+    while (left < right) {
+        // If the characters at `left` and `right` pointers are not equal, the substring is not a valid palindrome, so return false.
+        if (s[left] !== s[right]) {
+            return false;
+        }
+        
+        // Move the `left` pointer one step to the right and the `right` pointer one step to the left.
+        left++;
+        right--;
+    }
+    
+    // If the while loop completes without returning false, the substring is a valid palindrome, so return true.
+    return true;
+};
+
+// This function checks if a given string `s` is a valid palindrome after removing at most one character.
+var validPalindrome = function(s) {
+    let left = 0;                    // Initialize the `left` pointer at the beginning of the string.
+    let right = s.length - 1;        // Initialize the `right` pointer at the end of the string.
+
+    while (left < right) {
+        if (s[left] !== s[right]) {
+            // If the characters at `left` and `right` pointers are not equal,
+            // check if removing a character from the left or right side makes the rest of the string a valid palindrome.
+            return subValidPalindrome(s, left + 1, right) || 
+                   subValidPalindrome(s, left, right - 1);
+        }
+        
+        // Move the `left` pointer one step to the right and the `right` pointer one step to the left.
+        left++;
+        right--;
+    }
+    
+    // If the while loop completes without returning false, the entire string is a valid palindrome, so return true.
+    return true;
+};
+```
+
+The `validPalindrome` function uses a two-pointer approach to check if a given string is a valid palindrome after removing at most one character. It iterates through the string from both ends towards the center. If it encounters a mismatching character, it checks whether removing a character from the left or right side would result in a valid palindrome by calling the `subValidPalindrome` function. The `subValidPalindrome` function is responsible for checking if a substring of the string is a valid palindrome. The overall time complexity of this approach is O(n), where n is the length of the input string. The space complexity is O(1) since the algorithm uses a constant amount of extra space.
+
 ● Final Code Solution Rep l
 Linked Lists
 Basic Algorithm - Reverse Linked List
