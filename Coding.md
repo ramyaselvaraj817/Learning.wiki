@@ -451,10 +451,54 @@ var validPalindrome = function(s) {
 
 The `validPalindrome` function uses a two-pointer approach to check if a given string is a valid palindrome after removing at most one character. It iterates through the string from both ends towards the center. If it encounters a mismatching character, it checks whether removing a character from the left or right side would result in a valid palindrome by calling the `subValidPalindrome` function. The `subValidPalindrome` function is responsible for checking if a substring of the string is a valid palindrome. The overall time complexity of this approach is O(n), where n is the length of the input string. The space complexity is O(1) since the algorithm uses a constant amount of extra space.
 
-● Final Code Solution Rep l
-Linked Lists
-Basic Algorithm - Reverse Linked List
-● Code Solution Repl
+## Linked Lists
+### Basic Algorithm - Reverse Linked List
+
+### https://leetcode.com/problems/reverse-linked-list/description/
+
+Given the head of a singly linked list, reverse the list, and return the reversed list.
+
+This JavaScript code defines a function called `reverseList` that takes a singly linked list as input and reverses the order of its nodes. I'll explain the code step by step with comments:
+
+```javascript
+var reverseList = function(head) {
+    // Initialize two pointers, `prev` and `current`, to reverse the list.
+    let prev = null; // This will eventually become the new head of the reversed list.
+    let current = head; // This starts at the original head of the list.
+
+    // Traverse the list while the current node is not null.
+    while(current) {
+        // Save a reference to the next node before changing pointers.
+        let next = current.next; // Store the next node in the original list.
+
+        // Reverse the direction of the current node's next pointer.
+        current.next = prev; // Change the next pointer to the previous node.
+
+        // Move `prev` and `current` pointers one step forward.
+        prev = current; // Move `prev` to the current node.
+        current = next; // Move `current` to the next node in the original list.
+    }
+
+    // Once the traversal is complete, `prev` will be the new head of the reversed list.
+    return prev;
+};
+```
+
+Here's how the code works:
+
+1. It starts by initializing two pointers, `prev` and `current`, to manage the reversal process. `prev` is initially set to `null` because the last node of the reversed list will not have a "next" node, and `current` is set to the original head of the list.
+
+2. The code enters a `while` loop that iterates through the list as long as the `current` pointer is not `null`. Inside the loop:
+
+   - It saves a reference to the next node (`next`) that comes after the `current` node in the original list.
+   - Then, it updates the `next` pointer of the `current` node to point to the previous node (`prev`), effectively reversing the direction of the pointer.
+   - After that, it advances the `prev` pointer to the `current` node and the `current` pointer to the next node (`next`).
+
+3. The loop continues until the entire list has been traversed and reversed.
+
+4. Once the traversal is complete, the `prev` pointer will be pointing to the new head of the reversed list (which was the last node in the original list), so the function returns `prev`.
+
+The result of calling this function with the head of a linked list will be the head of the reversed linked list. The function reverses the direction of the pointers in the list nodes, effectively reversing the order of the nodes.
 Question #7 M, N Reversals (Medium)
 ● M, N Reversals Leetcode Question
 ● Code Solution Repl
