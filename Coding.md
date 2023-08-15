@@ -358,6 +358,9 @@ var lengthOfLongestSubstring = function(str) {
 
 This function efficiently finds the length of the longest substring with no repeating characters using the sliding window approach and a map to keep track of the most recent index of each character seen in the string. The algorithm runs in linear time complexity O(n) since it only iterates through the input string once, making it an efficient solution.
 
+ > The time complexity of the function is O(n), where n is the length of the input string
+
+>  The space complexity of O(min(n, m)), where n is the length of the input string and m is the size of the character set (e.g., for ASCII characters, m is 256). In most practical cases, the space complexity is effectively O(m) since the character set size is typically constant.
 
 ## Palindromes
 ### 6. Valid Palindrome(Easy)
@@ -452,7 +455,7 @@ var validPalindrome = function(s) {
 The `validPalindrome` function uses a two-pointer approach to check if a given string is a valid palindrome after removing at most one character. It iterates through the string from both ends towards the center. If it encounters a mismatching character, it checks whether removing a character from the left or right side would result in a valid palindrome by calling the `subValidPalindrome` function. The `subValidPalindrome` function is responsible for checking if a substring of the string is a valid palindrome. The overall time complexity of this approach is O(n), where n is the length of the input string. The space complexity is O(1) since the algorithm uses a constant amount of extra space.
 
 ## Linked Lists
-### Basic Algorithm - Reverse Linked List
+### 8. Basic Algorithm - Reverse Linked List
 
 ### https://leetcode.com/problems/reverse-linked-list/description/
 
@@ -499,9 +502,63 @@ Here's how the code works:
 4. Once the traversal is complete, the `prev` pointer will be pointing to the new head of the reversed list (which was the last node in the original list), so the function returns `prev`.
 
 The result of calling this function with the head of a linked list will be the head of the reversed linked list. The function reverses the direction of the pointers in the list nodes, effectively reversing the order of the nodes.
-Question #7 M, N Reversals (Medium)
-● M, N Reversals Leetcode Question
-● Code Solution Repl
+
+> Time Complexity: O(n)
+
+> Space Complexity: O(1)
+
+### 9. M, N Reversals (Medium)
+
+### https://leetcode.com/problems/reverse-linked-list-ii/
+
+This JavaScript code defines a function `reverseBetween` that reverses a portion of a linked list between positions `m` and `n`. The goal is to reverse the sublist within the main linked list while maintaining the rest of the elements in their original order.
+
+Here's a step-by-step explanation of the code with comments:
+
+```javascript
+var reverseBetween = function(head, m, n) {
+  // Initialize variables to keep track of current position and current node.
+  let currentPos = 1, currentNode = head;
+  // Initialize a pointer to the starting node of the sublist to be reversed.
+  let start = head;
+
+  // Traverse the list until we reach position 'm'.
+  while(currentPos < m) {
+    start = currentNode;  // Update the 'start' pointer to the current node.
+    currentNode = currentNode.next; // Move to the next node.
+    currentPos++;
+  }
+
+  // Initialize variables to create the reversed sublist.
+  let newList = null, tail = currentNode;
+
+  // Reverse the sublist between positions 'm' and 'n'.
+  while(currentPos >= m && currentPos <= n) {
+    const next = currentNode.next; // Store the next node.
+    currentNode.next = newList;   // Update the 'next' pointer of the current node.
+    newList = currentNode;        // Move the 'newList' pointer to the current node.
+    currentNode = next;           // Move to the next node.
+    currentPos++;
+  }
+
+  // Connect the reversed sublist back to the main list.
+  start.next = newList; // Update the 'next' pointer of the node before the sublist.
+  tail.next = currentNode; // Connect the end of the reversed sublist to the node after position 'n'.
+
+  // Return the updated head of the linked list.
+  if(m > 1) {
+    return head; // If the sublist starts from a position other than the head, return the original head.
+  } else {
+    return newList; // If the sublist starts from the head, return the new head of the reversed sublist.
+  }
+};
+```
+
+
+> time complexity of the code is O(n), where n is the number of nodes in the linked list.
+
+> the space complexity is O(1), or constant.
+
 Doubly Linked Lists
 Question #8 Merge Multi-Level Doubly Linked List (Medium)
 ● Merge Multi-Level Doubly Linked List Leetcode Question
