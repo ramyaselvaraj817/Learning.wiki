@@ -285,3 +285,11 @@ var chunk = function(arr, size) {
 };
 
 ```
+
+### 17. [Array Prototype Last](https://leetcode.com/problems/array-prototype-last/)
+
+```javascript
+Array.prototype.last = function() {
+  return this.length===0? -1 : this[this.length - 1];
+};
+```
