@@ -258,4 +258,30 @@ This implementation of `promiseAll` creates and returns a new promise that behav
 
 Please note that while this implementation mimics the behavior of `Promise.all`, it doesn't have all the optimizations and features of the native `Promise.all` method, which is highly optimized and widely used in production environments. This custom implementation serves as a demonstration of how you can achieve similar functionality without directly using `Promise.all`.
 
+### 15. [Is Object Empty](https://leetcode.com/problems/is-object-empty/)
 
+```javascript
+
+var isEmpty = function(obj) {
+    for (const _ in obj) return false;
+    return true
+};
+
+```
+
+### 16. [Chunk Array](https://leetcode.com/problems/chunk-array/)
+
+```javascript
+
+var chunk = function(arr, size) {
+    let chunkedArr = [];
+    let index = 0;
+
+    while(index < arr.length){
+        chunkedArr.push(arr.slice(index, index+size));
+        index+=size;
+    }
+    return chunkedArr;
+};
+
+```
