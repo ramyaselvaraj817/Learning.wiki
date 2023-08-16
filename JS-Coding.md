@@ -324,7 +324,7 @@ function customSort(arr, fn) {
 
 ```
 
-20. [Join Two Arrays by ID](https://leetcode.com/problems/join-two-arrays-by-id/)
+### 20. [Join Two Arrays by ID](https://leetcode.com/problems/join-two-arrays-by-id/)
 
 ```javascript
 function mergeArrays(arr1, arr2) {
