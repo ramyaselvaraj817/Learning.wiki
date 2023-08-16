@@ -293,3 +293,67 @@ Array.prototype.last = function() {
   return this.length===0? -1 : this[this.length - 1];
 };
 ```
+
+### 18. [Group By](https://leetcode.com/problems/group-by/)
+
+```javascript
+Array.prototype.groupBy = function(fn) {
+    return this.reduce((result, item) => {
+        const key = fn(item);
+        
+        if (!result[key]) {
+            result[key] = [];
+        }
+        
+        result[key].push(item);
+        
+        return result;
+    }, {});
+};
+
+```
+
+### 19. [Sort By](https://leetcode.com/problems/sort-by/)
+
+```javascript
+function customSort(arr, fn) {
+    const sortedArr = [...arr];  // Create a copy of the original array
+    sortedArr.sort((a, b) => fn(a) - fn(b));  // Sort the copy based on fn output
+    return sortedArr;
+}
+
+```
+
+20. [Join Two Arrays by ID](https://leetcode.com/problems/join-two-arrays-by-id/)
+
+```javascript
+function mergeArrays(arr1, arr2) {
+    const idSet = new Set(); // To store unique ids
+    const resultMap = {};    // To store merged objects based on ids
+
+    // Process arr1
+    for (const obj of arr1) {
+        const id = obj.id;
+        idSet.add(id);
+        resultMap[id] = { ...obj };
+    }
+
+    // Process arr2 and merge with arr1 if necessary
+    for (const obj of arr2) {
+        const id = obj.id;
+        idSet.add(id);
+        if (resultMap[id]) {
+            resultMap[id] = { ...resultMap[id], ...obj };
+        } else {
+            resultMap[id] = { ...obj };
+        }
+    }
+
+    // Convert resultMap to array and sort by id
+    const joinedArray = Object.values(resultMap).sort((a, b) => a.id - b.id);
+
+    return joinedArray;
+}
+
+```
+
