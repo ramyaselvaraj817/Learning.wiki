@@ -328,3 +328,82 @@ function ExampleComponent() {
 In this example, `handleClick` is memoized using `useCallback`, ensuring that it only changes when `count` changes. This way, the effect depending on `handleClick` will only re-run when necessary.
 
 Remember that optimizing with `useCallback` and `useEffect` should be done when there is a performance concern, as it might add some complexity to your code. Always consider the trade-offs between optimization and code readability/maintainability.
+
+# Cleanup in useEffect
+
+Certainly! Here are examples of different scenarios where using a cleanup function in the `useEffect` hook is beneficial:
+
+1. **Subscriptions and Event Listeners:**
+   If you're subscribing to external data sources or attaching event listeners, you should include a cleanup function to unsubscribe or remove the listeners when the component is unmounted.
+
+   ```jsx
+   useEffect(() => {
+     const subscription = externalDataSource.subscribe(updateData);
+     window.addEventListener('resize', handleResize);
+
+     return () => {
+       subscription.unsubscribe();
+       window.removeEventListener('resize', handleResize);
+     };
+   }, []);
+   ```
+
+2. **Data Fetching and Cleanup:**
+   If you're fetching data from an API or external source and need to cancel the fetch or release resources when the component unmounts, a cleanup function can be useful.
+
+   ```jsx
+   useEffect(() => {
+     const controller = new AbortController();
+
+     fetchData(controller.signal)
+       .then(data => setData(data))
+       .catch(error => console.error(error));
+
+     return () => {
+       controller.abort();
+     };
+   }, []);
+   ```
+
+3. **Animations and Timers:**
+   If you're using animations or timers that need to be stopped or cleared to prevent them from continuing after the component is unmounted, include a cleanup function.
+
+   ```jsx
+   useEffect(() => {
+     const animationId = startAnimation();
+     const timerId = setTimeout(() => {}, 1000);
+
+     return () => {
+       cancelAnimationFrame(animationId);
+       clearTimeout(timerId);
+     };
+   }, []);
+   ```
+
+4. **Dependency Cleanup:**
+   When the effect's dependencies change and the effect is re-run, the previous cleanup function will be executed before the new effect. This can be useful for cleaning up resources associated with the previous run.
+
+   ```jsx
+   useEffect(() => {
+     const subscription = subscribeToDependency(dependency);
+     
+     return () => {
+       subscription.unsubscribe();
+     };
+   }, [dependency]);
+   ```
+
+5. **Clean Up on Component Unmount:**
+   When the dependency array is empty, the effect runs only when the component mounts, and its cleanup function will be executed when the component unmounts.
+
+   ```jsx
+   useEffect(() => {
+     // Component setup code
+
+     return () => {
+       // Component cleanup code
+     };
+   }, []);
+   ```
+
+Remember that cleanup functions in `useEffect` help maintain proper memory management and prevent unintended behaviors. It's important to consider the specific needs of your use case and determine whether cleanup is necessary to ensure a well-behaved component.
