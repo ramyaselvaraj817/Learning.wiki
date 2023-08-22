@@ -286,3 +286,45 @@ Without using `useCallback` in the parent component, the `handleIncrement` funct
      ```
 
    Explanation: In the example above, the `useDebugValue` hook is used within a custom hook. When the hook is inspected in React DevTools, it will display either 'Positive' or 'Negative' based on the value. This can be helpful for providing additional debugging information for custom hooks.
+
+# Purpose of using `useCallback` hook in combination with the `useEffect`
+
+In React, the `useCallback` hook is often used in combination with the `useEffect` hook to optimize the performance of your components, particularly when dealing with function references. 
+
+`useEffect` is used to perform side effects in a functional component, such as data fetching, DOM manipulation, or subscriptions. It takes two arguments: a function that contains the code for the side effect, and an array of dependencies that determines when the effect should be re-run. If any value in the dependency array changes between renders, the effect will be re-executed.
+
+`useCallback` is used to memoize functions, which means it returns a memoized version of the callback function that only changes if one of the dependencies has changed. This can be useful to prevent unnecessary re-renders of child components that receive callback functions as props.
+
+The main purpose of using `useCallback` in conjunction with `useEffect` is to prevent unnecessary re-creation of function references inside the effect. If you pass a callback function to the dependency array of `useEffect`, and this callback is created anew in every render, it might cause the effect to run more often than necessary, impacting performance.
+
+Here's a common scenario where `useCallback` and `useEffect` are used together:
+
+```jsx
+import React, { useState, useEffect, useCallback } from 'react';
+
+function ExampleComponent() {
+  const [count, setCount] = useState(0);
+
+  const handleClick = useCallback(() => {
+    // Do something with count
+    console.log("Button clicked with count:", count);
+  }, [count]);
+
+  useEffect(() => {
+    // Effect code that depends on handleClick
+    // This effect will only re-run if handleClick changes
+    console.log("Effect running");
+  }, [handleClick]);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}
+```
+
+In this example, `handleClick` is memoized using `useCallback`, ensuring that it only changes when `count` changes. This way, the effect depending on `handleClick` will only re-run when necessary.
+
+Remember that optimizing with `useCallback` and `useEffect` should be done when there is a performance concern, as it might add some complexity to your code. Always consider the trade-offs between optimization and code readability/maintainability.
