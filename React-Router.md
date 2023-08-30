@@ -97,3 +97,76 @@ function MyComponent() {
 ```
 
 React Router provides many other features, such as nested routes, route guards, and query parameters. By mastering React Router, you can create a smooth and interactive user experience in your React applications, with seamless navigation and URL handling.
+
+
+##  URL parameters 
+URL parameters are placeholders in your URL that capture specific values as part of the URL path. These parameters are often used to identify a specific resource or page within your application.
+
+Here's an in-depth explanation of how React Router handles URL parameters in functional components, along with a code example:
+
+1. **Defining Routes with Parameters:**
+
+   To define routes with parameters, you use a colon (`:`) followed by the parameter name in the route path. For example:
+
+   ```jsx
+   import { BrowserRouter as Router, Route } from 'react-router-dom';
+   import UserProfile from './UserProfile';
+
+   const App = () => {
+     return (
+       <Router>
+         <Route path="/user/:username" component={UserProfile} />
+       </Router>
+     );
+   };
+
+   export default App;
+   ```
+
+2. **Accessing URL Parameters:**
+
+   In the receiving component, you can access the URL parameters using the `useParams` hook from the `react-router-dom` package:
+
+   ```jsx
+   import React from 'react';
+   import { useParams } from 'react-router-dom';
+
+   const UserProfile = () => {
+     const { username } = useParams();
+
+     return (
+       <div>
+         <h2>User Profile: {username}</h2>
+         {/* Fetch user data using the username */}
+       </div>
+     );
+   };
+
+   export default UserProfile;
+   ```
+
+   In this example, the `useParams` hook provides an object with key-value pairs for each parameter specified in the route. In this case, the parameter is `username`, so we destructure it from the returned object.
+
+3. **Navigating with Parameters:**
+
+   To navigate to a route with parameters, you can use the `Link` component from React Router:
+
+   ```jsx
+   import React from 'react';
+   import { Link } from 'react-router-dom';
+
+   const UsersList = () => {
+     return (
+       <ul>
+         <li><Link to="/user/john">John</Link></li>
+         <li><Link to="/user/susan">Susan</Link></li>
+       </ul>
+     );
+   };
+
+   export default UsersList;
+   ```
+
+   Here, clicking on the links will navigate to the `UserProfile` component with the respective username as a parameter.
+
+React Router automatically parses the URL and matches it with the defined routes. When a route with parameters is matched, React Router provides the parameter values to the component using the `useParams` hook. This allows you to dynamically render components based on the URL and use the parameter values for data fetching, rendering, or any other logic you need.
