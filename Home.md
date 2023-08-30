@@ -21,13 +21,10 @@
 > *  [useState](https://github.com/ramyaselvaraj817/interview/wiki/useState)
 *  [Custom Hooks](https://github.com/ramyaselvaraj817/interview/wiki/Custom-Hooks)
 *  [React Async Operations](https://github.com/ramyaselvaraj817/interview/wiki/React-Asynchronous-Operations)
-*  [PWA](https://github.com/ramyaselvaraj817/interview/wiki/Progressive-Web-Apps-(PWAs))
 *  [React Context API](https://github.com/ramyaselvaraj817/interview/wiki/React-Context-API)
 *  [React Native](https://github.com/ramyaselvaraj817/interview/wiki/React-Native)
 *  [React Performance Optimization](https://github.com/ramyaselvaraj817/interview/wiki/React-Performance-Optimization)
-*  [Webpack](https://github.com/ramyaselvaraj817/interview/wiki/Webpack-or-Parcel)
-*  [UI Libraries](https://github.com/ramyaselvaraj817/interview/wiki/UI-Libraries-and-Component-Libraries)
-*  [Server Side Rendering](https://github.com/ramyaselvaraj817/interview/wiki/Server-side-rendering)
+* [Redux-Q-A](https://github.com/ramyaselvaraj817/interview/wiki/Redux-Q-A) 
 *  [Redux / Mobx](https://github.com/ramyaselvaraj817/interview/wiki/Redux-&-MobX)
 *  [React Testing](https://github.com/ramyaselvaraj817/interview/wiki/React-Testing)
 *  [React-State-Management](https://github.com/ramyaselvaraj817/interview/wiki/React-State-Management)
@@ -35,7 +32,7 @@
 *  [React-Performance-Optimization](https://github.com/ramyaselvaraj817/interview/wiki/React-Performance-Optimization)
 *  [React-Context-API](https://github.com/ramyaselvaraj817/interview/wiki/React-Context-API)
 * [React-Design-Patterns](https://github.com/ramyaselvaraj817/interview/wiki/React-Design-Patterns)
-* [CSS In JS](https://github.com/ramyaselvaraj817/interview/wiki/CSS%E2%80%90in%E2%80%90JS)
+
 
 # JavaScript
 
@@ -48,6 +45,13 @@
 * [Async-Javascript](https://github.com/ramyaselvaraj817/interview/wiki/Async-Javascript)
 * [Big O](https://github.com/ramyaselvaraj817/interview/wiki/Big-O)
 * [Coding](https://github.com/ramyaselvaraj817/interview/wiki/Coding)
+
+# Others
+* [Progressive-Web-Apps](https://github.com/ramyaselvaraj817/interview/wiki/Progressive-Web-Apps-(PWAs))
+* [Webpack](https://github.com/ramyaselvaraj817/interview/wiki/Webpack-or-Parcel)
+*  [UI Libraries](https://github.com/ramyaselvaraj817/interview/wiki/UI-Libraries-and-Component-Libraries)
+*  [Server Side Rendering](https://github.com/ramyaselvaraj817/interview/wiki/Server-side-rendering)
+* [CSS In JS](https://github.com/ramyaselvaraj817/interview/wiki/CSS%E2%80%90in%E2%80%90JS)
 
 
 
