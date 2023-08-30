@@ -440,8 +440,8 @@ That's it! With this flow, your `PostsComponent` will fetch data using Redux Thu
 
 In a nutshell, Redux Thunk allows you to dispatch asynchronous actions, giving you the power to perform complex tasks like API calls while still maintaining the predictability and structure of Redux.
 
-
-Explain REDUX
+## INTERVIEW ANSWER
+### Explain REDUX
 
 Certainly! Let's integrate connecting components to the flow of Redux using the example of a todo list app:
 
