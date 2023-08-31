@@ -53,6 +53,7 @@
 *  [Server Side Rendering](https://github.com/ramyaselvaraj817/interview/wiki/Server-side-rendering)
 * [CSS In JS](https://github.com/ramyaselvaraj817/interview/wiki/CSS%E2%80%90in%E2%80%90JS)
 * [GRAPHQL](https://github.com/ramyaselvaraj817/interview/wiki/GRAPHQL)
+* [REST](https://github.com/ramyaselvaraj817/interview/wiki/REST)
 
 
 
