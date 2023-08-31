@@ -61,7 +61,7 @@ here are some of the basic terminologies in Redux along with their definitions:
 These terminologies form the foundation of Redux and its ecosystem. Demonstrating your understanding of these terms during an interview will showcase your knowledge of Redux.
 
 
-Here's a basic example of using Redux with React:
+## Here's a basic example of using Redux with React:
 
 1. **Installation:**
 You need to install the required packages. Run the following command in your project directory:
@@ -139,6 +139,65 @@ const mapDispatchToProps = {
 
 export default connect(mapStateToProps, mapDispatchToProps)(Counter);
 ```
+There are a few ways to connect Redux to React:
+
+1. **Using `connect` Function (Legacy Approach):**
+   This is the older approach before the introduction of hooks. You use the `connect` function from the `react-redux` library to connect your React components to the Redux store. It provides data from the store as props to your components and also allows your components to dispatch actions.
+
+   ```jsx
+   import React from 'react';
+   import { connect } from 'react-redux';
+
+   const Counter = ({ count, increment, decrement }) => {
+     return (
+       <div>
+         <p>Count: {count}</p>
+         <button onClick={increment}>Increment</button>
+         <button onClick={decrement}>Decrement</button>
+       </div>
+     );
+   };
+
+   const mapStateToProps = (state) => {
+     return {
+       count: state.count,
+     };
+   };
+
+   const mapDispatchToProps = (dispatch) => {
+     return {
+       increment: () => dispatch({ type: 'INCREMENT' }),
+       decrement: () => dispatch({ type: 'DECREMENT' }),
+     };
+   };
+
+   export default connect(mapStateToProps, mapDispatchToProps)(Counter);
+   ```
+
+2. **Using the `useSelector` and `useDispatch` Hooks:**
+   With the introduction of hooks, you can use the `useSelector` hook to access the Redux store's state and the `useDispatch` hook to get the dispatch function directly in your functional components.
+
+   ```jsx
+   import React from 'react';
+   import { useSelector, useDispatch } from 'react-redux';
+
+   const Counter = () => {
+     const count = useSelector(state => state.count);
+     const dispatch = useDispatch();
+
+     return (
+       <div>
+         <p>Count: {count}</p>
+         <button onClick={() => dispatch({ type: 'INCREMENT' })}>Increment</button>
+         <button onClick={() => dispatch({ type: 'DECREMENT' })}>Decrement</button>
+       </div>
+     );
+   };
+
+   export default Counter;
+   ```
+
+Using hooks is the recommended approach for connecting Redux to React components in modern applications, as it promotes a more concise and cleaner code structure. However, both methods achieve the same goal of integrating Redux with your React application.
 
 5. **Rendering in React:**
 Use the `Counter` component in your app.
@@ -282,8 +341,6 @@ With these changes, you've implemented the same counter example using Redux Tool
 > * A Redux store runs the root reducer whenever an action is dispatched
 
 # REDUX THUNK
-
-Absolutely, I'll break down the use of Redux Thunk step by step with a simple example:
 
 **What is Redux Thunk?**
 
