@@ -255,4 +255,76 @@ User Data: {
 }
 ```
 
-This is a basic example of how to perform a GraphQL query on the front-end using Apollo Client. Depending on your application, you can integrate this approach into your UI components and manage the retrieved data accordingly.
+# Q/A
+Sure, here's a list of possible interview questions related to GraphQL along with brief answers to each:
+
+### 1. What is GraphQL?
+
+**Answer:** GraphQL is a query language and runtime for APIs that allows clients to request exactly the data they need and nothing more, eliminating over-fetching and under-fetching issues commonly found in REST APIs.
+
+### 2. How does GraphQL differ from REST?
+
+**Answer:** GraphQL differs from REST in several ways:
+- Single Endpoint: GraphQL has a single endpoint, while REST typically has multiple endpoints for different resources.
+- Flexibility: Clients shape their queries, avoiding over-fetching or under-fetching.
+- Strongly Typed: GraphQL has a defined schema that enforces data structure and type consistency.
+- Real-time: GraphQL supports real-time data with subscriptions.
+
+### 3. What is a GraphQL schema?
+
+**Answer:** A GraphQL schema is a contract between the client and the server, defining the types of data that can be queried and their relationships. It includes object types, scalar types, queries, mutations, and subscriptions.
+
+### 4. What are the main building blocks of a GraphQL schema?
+
+**Answer:** The main building blocks are:
+- Scalar Types: Basic data types like String, Int, Float, Boolean, and ID.
+- Object Types: Custom data structures with fields that represent data.
+- Queries: Entry points for retrieving data.
+- Mutations: Entry points for modifying data.
+- Subscriptions: Entry points for real-time updates.
+
+### 5. How are queries, mutations, and subscriptions structured in GraphQL?
+
+**Answer:** Queries, mutations, and subscriptions are structured similarly:
+- Queries start with the keyword `query`.
+- Mutations start with the keyword `mutation`.
+- Subscriptions start with the keyword `subscription`.
+
+### 6. What is a resolver in GraphQL?
+
+**Answer:** A resolver is a function that retrieves data for a specific field in a GraphQL query. It's responsible for fetching the requested data from the data source and returning it to the client.
+
+### 7. How do you prevent malicious or overly complex queries in GraphQL?
+
+**Answer:** You can prevent malicious queries by implementing query complexity analysis and depth limits. These measures ensure that queries don't consume excessive server resources or perform unintended actions.
+
+### 8. What is introspection in GraphQL?
+
+**Answer:** Introspection allows clients to query the schema itself to discover the types, fields, and relationships available in the API. It enables self-documentation of the API.
+
+### 9. How do you handle authentication and authorization in GraphQL?
+
+**Answer:** Authentication is handled similarly to any other web application. Authorization can be implemented in resolvers, ensuring that users have the necessary permissions to access certain data or perform mutations.
+
+### 10. What are some common caching strategies in GraphQL?
+
+**Answer:** Caching strategies include:
+- Field-level caching: Caching individual fields of a query.
+- Query-level caching: Caching entire queries and their responses.
+- DataLoader: A library for batching and caching data fetching to avoid the N+1 query problem.
+
+### 11. How do you handle pagination in GraphQL?
+
+**Answer:** Pagination is often handled using arguments in queries. Common arguments include `first`, `last`, `before`, and `after`. The server then returns a connection type that includes information about the requested data and pagination cursors.
+
+### 12. What is a fragment in GraphQL?
+
+**Answer:** A fragment is a reusable piece of a query that defines a subset of fields on a specific type. Fragments make queries more organized and reduce repetition.
+
+### 13. How does GraphQL handle versioning?
+
+**Answer:** GraphQL avoids versioning by allowing the schema to evolve over time without breaking existing clients. Deprecated fields or types can be marked, and new fields can be introduced.
+
+### 14. What are some popular GraphQL server and client libraries?
+
+**Answer:** Popular server libraries include Apollo Server, Express GraphQL, and GraphQL Yoga. Popular client libraries include Apollo Client and Relay.
