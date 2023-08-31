@@ -54,6 +54,8 @@
 * [CSS In JS](https://github.com/ramyaselvaraj817/interview/wiki/CSS%E2%80%90in%E2%80%90JS)
 * [GRAPHQL](https://github.com/ramyaselvaraj817/interview/wiki/GRAPHQL)
 * [REST](https://github.com/ramyaselvaraj817/interview/wiki/REST)
+* [SASS / SCSS](https://github.com/ramyaselvaraj817/interview/wiki/SASS---SCSS)
+* [CSS Preprocessor / Postprocessor](https://github.com/ramyaselvaraj817/interview/wiki/CSS-PreProcessor-and-CSS-PostProcessor)
 
 
 
