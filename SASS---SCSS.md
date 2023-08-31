@@ -334,3 +334,87 @@ Sass (Syntactically Awesome Style Sheets) and SCSS (Sassy CSS) are two different
    - This flexibility allows developers to choose the syntax that fits their comfort level.
 
 In summary, while Sass and SCSS have different syntaxes, they offer the same set of features and capabilities. Your choice between them should be based on your personal preference, your team's familiarity, and the readability of the code you find most appealing.
+
+# Q/A
+
+Certainly! Here are some common interview questions related to Sass/SCSS, along with answers:
+
+**1. What is Sass/SCSS?**
+**Answer:** Sass (Syntactically Awesome Style Sheets) and SCSS (Sassy CSS) are CSS preprocessor languages that extend the capabilities of regular CSS by adding features like variables, nesting, mixins, and more. They help improve the maintainability and organization of CSS code.
+
+**2. What are the key differences between Sass and SCSS?**
+**Answer:** The main difference lies in the syntax:
+- Sass uses indentation and omits braces and semicolons.
+- SCSS closely resembles regular CSS with curly braces and semicolons.
+
+**3. How do you declare a variable in SCSS?**
+**Answer:** Variables in SCSS start with the `$` symbol.
+
+```scss
+$primary-color: #007bff;
+```
+
+**4. How can you nest selectors in SCSS?**
+**Answer:** You can nest selectors to create a hierarchy, making the code more organized.
+
+```scss
+.nav {
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+}
+```
+
+**5. Explain the concept of mixins in SCSS.**
+**Answer:** Mixins allow you to define reusable sets of CSS properties. They are invoked using the `@include` directive.
+
+```scss
+@mixin button-styles {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+}
+
+.button {
+  @include button-styles;
+}
+```
+
+**6. What is the difference between `@extend` and `@include` in SCSS?**
+**Answer:** `@extend` is used to share a set of properties from one selector to another, creating a relationship in the compiled CSS. `@include` is used to include the styles of a mixin.
+
+**7. How can you perform calculations in SCSS?**
+**Answer:** SCSS supports arithmetic operations using mathematical operators.
+
+```scss
+$base-font-size: 16px;
+
+body {
+  font-size: $base-font-size * 1.2;
+}
+```
+
+**8. What is the purpose of using `&` in SCSS?**
+**Answer:** The `&` symbol refers to the parent selector and is useful for creating pseudo-selectors or modifier classes within nested structures.
+
+```scss
+.button {
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+```
+
+**9. How can you import styles from another SCSS file?**
+**Answer:** Use the `@import` directive to import styles from another SCSS file.
+
+```scss
+@import 'variables';
+@import 'buttons';
+```
+
+**10. What is the use of the `@mixin` and `@function` directives?**
+**Answer:** `@mixin` defines a reusable set of CSS properties, while `@function` defines a reusable piece of code that computes a value.
+
+These interview questions and answers cover a range of topics related to Sass and SCSS. Make sure to understand these concepts thoroughly, and practice writing Sass/SCSS code to showcase your skills during interviews.
