@@ -58,4 +58,9 @@
 * [CSS Preprocessor / Postprocessor](https://github.com/ramyaselvaraj817/interview/wiki/CSS-PreProcessor-and-CSS-PostProcessor)
 
 
+# Foundational
+
+* [Computer-science-foundational-concepts](https://github.com/ramyaselvaraj817/interview/wiki/Computer-science-foundational-concepts)
+
+
 
