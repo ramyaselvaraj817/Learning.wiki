@@ -263,3 +263,126 @@ person.set('age', 25);
 console.log(person.get('name')); // Output: 'Alice'
 ```
 
+Certainly! Let's dive into the details of Sets and Maps in JavaScript, along with coding examples.
+
+### Sets in JavaScript:
+
+A Set is a built-in data structure in JavaScript that represents a collection of unique values. It can store various data types, including primitives and objects. Sets are designed for efficient membership testing (checking if a value exists in the set) and do not allow duplicate values.
+
+**Methods and Operations:**
+
+Sets come with various methods for adding, deleting, and checking the presence of elements:
+
+- `add(value)`: Adds a new value to the Set.
+- `delete(value)`: Removes a value from the Set.
+- `has(value)`: Checks if a value exists in the Set.
+- `clear()`: Removes all values from the Set.
+- `size`: Returns the number of unique values in the Set.
+
+```javascript
+const colors = new Set();
+colors.add('red');
+colors.add('green');
+colors.add('blue');
+
+console.log(colors.has('red')); // Output: true
+console.log(colors.size); // Output: 3
+
+colors.delete('green');
+console.log(colors); // Output: Set { 'red', 'blue' }
+
+colors.clear();
+console.log(colors); // Output: Set {}
+```
+
+**Iterating Through a Set:**
+
+You can iterate through a Set using methods like `forEach`, `for...of`, or the spread operator (`...`):
+
+```javascript
+const fruits = new Set(['apple', 'banana', 'cherry']);
+
+// Using forEach
+fruits.forEach((fruit) => {
+  console.log(fruit);
+});
+
+// Using for...of
+for (const fruit of fruits) {
+  console.log(fruit);
+}
+```
+
+### Maps in JavaScript:
+
+A Map is another built-in data structure in JavaScript that allows you to store key-value pairs. Unlike objects, which only allow string or symbol keys, Maps can use any data type as keys and preserve the order of insertion. Maps are commonly used for associating values with unique identifiers.
+
+**Methods and Operations:**
+
+Maps provide methods for adding, deleting, retrieving, and checking the presence of key-value pairs:
+
+- `set(key, value)`: Sets a key-value pair in the Map.
+- `get(key)`: Retrieves the value associated with a key.
+- `has(key)`: Checks if a key exists in the Map.
+- `delete(key)`: Removes a key-value pair from the Map.
+- `clear()`: Removes all key-value pairs from the Map.
+- `size`: Returns the number of key-value pairs in the Map.
+
+```javascript
+const student = new Map();
+student.set('name', 'Bob');
+student.set('age', 22);
+
+console.log(student.get('name')); // Output: 'Bob'
+console.log(student.has('age')); // Output: true
+console.log(student.size); // Output: 2
+
+student.delete('name');
+console.log(student); // Output: Map { 'age' => 22 }
+
+student.clear();
+console.log(student); // Output: Map {}
+```
+
+**Iterating Through a Map:**
+
+You can iterate through a Map using methods like `forEach` or `for...of`:
+
+```javascript
+const countryInfo = new Map([
+  ['name', 'USA'],
+  ['population', 331],
+  ['capital', 'Washington, D.C.'],
+]);
+
+// Using forEach
+countryInfo.forEach((value, key) => {
+  console.log(`${key}: ${value}`);
+});
+
+// Using for...of
+for (const [key, value] of countryInfo) {
+  console.log(`${key}: ${value}`);
+}
+```
+
+
+Sure, here's a comparison of Sets and Maps in a table format:
+
+| Feature                    | Sets                                      | Maps                                     |
+|----------------------------|-------------------------------------------|------------------------------------------|
+| Data Structure Type        | Set                                       | Map                                      |
+| Primary Use               | Storing unique values                     | Storing key-value pairs                  |
+| Key Type                  | Values can be of any data type           | Keys can be of any data type             |
+| Handling Duplicates       | Automatically removes duplicates         | Allows duplicate values with unique keys |
+| Order of Elements         | No guaranteed order of elements           | Preserves insertion order                |
+| Size (Number of Elements) | `size` property                            | `size` property                           |
+| Adding Elements           | `add(value)`                              | `set(key, value)`                         |
+| Removing Elements         | `delete(value)`                           | `delete(key)`                             |
+| Checking Existence        | `has(value)`                              | `has(key)`                                |
+| Clearing All Elements     | `clear()`                                 | `clear()`                                 |
+| Iteration                 | `forEach(callback)`, `for...of`, Spread Operator | `forEach(callback)`, `for...of`, Entries |
+| Typical Use Cases         | Removing duplicates, maintaining unique collections | Associating data with unique identifiers |
+| Example                   | ```javascript const colors = new Set(); colors.add('red'); colors.add('green'); colors.add('blue'); ``` | ```javascript const person = new Map(); person.set('name', 'Alice'); person.set('age', 25); ``` |
+
+Remember that the choice between Sets and Maps depends on the specific requirements of your application. Sets are useful for managing collections of unique values, while Maps are suitable for associating values with unique keys.
