@@ -206,7 +206,7 @@ console.log(sortedArray); // Output: [11, 12, 22, 25, 34, 64, 90]
 
 These are three basic sorting algorithms in JavaScript. While they are educational and useful for small datasets, for larger datasets, more efficient algorithms like Merge Sort, Quick Sort, or built-in methods like `Array.prototype.sort()` are typically preferred due to their better time complexity.
 
-## Searching Algorithms
+# Searching Algorithms
 
 Here's a table that lists common searching algorithms along with their average and worst-case time complexities (in Big O notation) and space complexities:
 
@@ -309,3 +309,82 @@ if (result !== -1) {
 ```
 
 Binary Search is particularly efficient for large sorted lists as it reduces the search space logarithmically, resulting in faster search times compared to Linear Search. However, it requires the list to be sorted initially, which is a limitation in some cases.
+
+# Graph Algorithms
+
+Graph algorithms are essential for solving problems involving networks, relationships, and connectivity. Here's a table that lists common graph algorithms along with their time and space complexities:
+
+| Graph Algorithm        | Time Complexity        | Space Complexity |
+|------------------------|------------------------|------------------|
+| Breadth-First Search   | O(V + E)               | O(V)             |
+| Depth-First Search     | O(V + E)               | O(V)             |
+| Dijkstra's Algorithm   | O((V + E) * log(V))    | O(V)             |
+| Bellman-Ford Algorithm | O(V * E)               | O(V)             |
+| Kruskal's Algorithm    | O(E * log(E))          | O(V + E)         |
+| Prim's Algorithm       | O(V^2) (with adjacency matrix) or O(E + V log V) (with priority queue) | O(V) or O(E + V) |
+| Topological Sort       | O(V + E)               | O(V)             |
+| Floyd-Warshall Algorithm | O(V^3)               | O(V^2)           |
+
+- **V** represents the number of vertices in the graph.
+- **E** represents the number of edges in the graph.
+- Time complexities may vary depending on the specific implementation and data structures used (e.g., adjacency lists vs. adjacency matrices).
+- Space complexities are typically related to data structures used for traversal and storage of information during the algorithm's execution.
+
+These complexities provide a general understanding of the efficiency of these graph algorithms. However, real-world performance may vary based on factors such as the graph's size, density, and the specific use case.
+
+Here's a brief summary of how these algorithms work:
+
+## - **Breadth-First Search (BFS)** ( Queue )
+ explores neighbors of a node before visiting their children, ensuring that it visits nodes in order of their distance from the source.
+
+## - **Depth-First Search (DFS)**  ( Recursion / Stack ) 
+explores as far as possible along one branch before backtracking. This can be implemented either recursively or using a stack.
+
+## - **Dijkstra's Algorithm** ( min heap )
+finds the shortest path in weighted graphs by iteratively selecting the node with the smallest known distance and updating distances to its neighbors. It uses a priority queue to efficiently choose nodes.
+
+### 1. Breadth-First Search (BFS):
+
+Breadth-First Search is a graph traversal algorithm used to explore or search through a graph or tree data structure. It starts from a source vertex and systematically explores all the vertices in the graph in breadth-first order, level by level.
+
+**Key Concepts:**
+- BFS is often used to find the shortest path in an unweighted graph because it explores nodes in order of their distance from the source.
+- It uses a queue data structure to keep track of nodes to visit next.
+- BFS is typically implemented using iterative techniques (queue-based) rather than recursion.
+
+**Use Cases:**
+- Shortest path finding in unweighted graphs.
+- Detecting connected components in a graph.
+- Solving puzzles like the 15-puzzle or the Rubik's Cube.
+
+### 2. Depth-First Search (DFS):
+
+Depth-First Search is another graph traversal algorithm used to explore or search through a graph or tree data structure. It explores as far as possible along one branch before backtracking. DFS can be implemented using either recursion or a stack data structure.
+
+**Key Concepts:**
+- DFS explores as deeply as possible along each branch before moving to the next branch.
+- It can be used for tasks such as topological sorting, cycle detection, and finding connected components.
+- Recursive DFS visits nodes depth-first, while iterative DFS uses a stack to mimic the same behavior.
+
+**Use Cases:**
+- Topological sorting of directed acyclic graphs.
+- Detecting cycles in graphs.
+- Solving problems related to graph connectivity.
+
+### 3. Dijkstra's Algorithm:
+
+Dijkstra's Algorithm is used to find the shortest path in a weighted graph, where each edge has a non-negative weight. It maintains a set of vertices whose shortest distance from the source is known and gradually improves these distances until the shortest paths are determined.
+
+**Key Concepts:**
+- Dijkstra's Algorithm is greedy in nature, always choosing the node with the smallest known distance.
+- It uses a priority queue (min-heap) to efficiently select the node with the shortest distance.
+- The algorithm updates distances from the source node to all other nodes in the graph.
+
+**Use Cases:**
+- Finding the shortest path between two locations on a map, considering road lengths as weights.
+- Network routing to determine the most efficient path for data transmission.
+- Optimizing resource allocation in computer networks.
+
+
+
+Each of these algorithms has its strengths and is suited to different types of problems and graph structures. The choice of which algorithm to use depends on the specific requirements of the task at hand.
