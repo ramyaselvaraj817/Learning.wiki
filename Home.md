@@ -63,6 +63,6 @@
 * [Computer-science-foundational-concepts](https://github.com/ramyaselvaraj817/interview/wiki/Computer-science-foundational-concepts)
 * [Data-Structures-definition](https://github.com/ramyaselvaraj817/interview/wiki/Data-Structures-definition)
 * [Algorithms](https://github.com/ramyaselvaraj817/interview/wiki/Algorithms)
-[Design-Patterns](https://github.com/ramyaselvaraj817/interview/wiki/Design-Pattern)
+* [Design-Patterns](https://github.com/ramyaselvaraj817/interview/wiki/Design-Pattern)
 
 
