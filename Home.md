@@ -70,3 +70,5 @@
 
 * [Typescript](https://github.com/ramyaselvaraj817/interview/wiki/Typescript)
 * [HTML](https://github.com/ramyaselvaraj817/interview/wiki/HTML)
+* [Interview - front end](https://github.com/ramyaselvaraj817/interview/wiki/Interview-Front-end-developer)
+* [CSS](https://github.com/ramyaselvaraj817/interview/wiki/CSS)
