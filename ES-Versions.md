@@ -3,6 +3,11 @@ As a programming language, JavaScript is widely used in web development for crea
 
 The ECMAScript standard is developed and maintained by Ecma International, a Swiss-based standards organization, and it is officially designated as ECMA-262. This standard serves as the foundation of JavaScript, and its versions directly influence the development and evolution of the language. In this article, we'll provide an overview of the ECMAScript evolution, offering insights into some of the key updates in each version.
 
+ECMASCRIPT DEFINITION
+
+ECMAScript is a standard for scripting languages, including JavaScript, JScript, and ActionScript. It is also best known as a JavaScript standard 
+ECMAScript provides the rules, details, and guidelines that a scripting language must observe to be considered ECMAScript compliant.
+
 ## Features introduced
 
 1. ECMAScript 6 (ES6) - Released in 2015:
