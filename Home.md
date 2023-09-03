@@ -66,4 +66,6 @@
 * [Algorithms](https://github.com/ramyaselvaraj817/interview/wiki/Algorithms)
 * [Design-Patterns](https://github.com/ramyaselvaraj817/interview/wiki/Design-Pattern)
 
+# Other frameworks and languages
 
+* [Typescript](https://github.com/ramyaselvaraj817/interview/wiki/Typescript)
