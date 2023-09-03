@@ -1,4 +1,19 @@
-For a JavaScript developer, understanding and applying design patterns can significantly improve the quality and maintainability of your code. Here's a list of must-know design patterns for JavaScript developers:
+For a JavaScript developer, understanding and applying design patterns can significantly improve the quality and maintainability of your code.
+
+
+## SOLID Principles:
+
+1. **S - Single Responsibility Principle (SRP)**: A class should have only one reason to change, meaning it should have only one responsibility or concern.
+
+2. **O - Open-Closed Principle (OCP)**: Software entities should be open for extension but closed for modification, allowing new features to be added without altering existing code.
+
+3. **L - Liskov Substitution Principle (LSP)**: Subtypes (derived classes) must be substitutable for their base types (parent classes) without affecting the program's correctness.
+
+4. **I - Interface Segregation Principle (ISP)**: Clients should not be forced to depend on interfaces they don't use, and interfaces should be small and specific to their clients' needs.
+
+5. **D - Dependency Inversion Principle (DIP)**: High-level modules should not depend on low-level modules, and both should depend on abstractions, promoting flexibility and easy replacement of dependencies.
+
+ Here's a list of must-know design patterns for JavaScript developers:
 
 ## **1. Singleton Pattern:**
    - Ensures that a class has only one instance and provides a global point of access to that instance. It's commonly used for managing shared resources.
