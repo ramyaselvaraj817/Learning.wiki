@@ -3,6 +3,8 @@ For a JavaScript developer, understanding and applying design patterns can signi
 
 ## SOLID Principles:
 
+SOLID is an acronym that represents a set of five design principles aimed at creating more maintainable and robust software systems.
+
 1. **S - Single Responsibility Principle (SRP)**: A class should have only one reason to change, meaning it should have only one responsibility or concern.
 
 2. **O - Open-Closed Principle (OCP)**: Software entities should be open for extension but closed for modification, allowing new features to be added without altering existing code.
