@@ -69,3 +69,4 @@
 # Other frameworks and languages
 
 * [Typescript](https://github.com/ramyaselvaraj817/interview/wiki/Typescript)
+* [HTML](https://github.com/ramyaselvaraj817/interview/wiki/HTML)
