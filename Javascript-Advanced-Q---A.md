@@ -1078,3 +1078,31 @@ const debouncedSearch = debounce((query) => {
 ```
 
 These strategies and techniques can significantly improve JavaScript performance and user experience by optimizing resource loading, reducing unnecessary computations, and managing the rate of function execution. Implementing them wisely can lead to faster, more efficient web applications.
+
+### Throttling and debouncing
+
+Throttling and debouncing are two different techniques used to control the rate at which a function is executed, particularly in scenarios where rapid or frequent function calls can lead to performance issues or undesired behavior. While they both address the problem of function execution timing, they have distinct differences in how they achieve this control:
+
+**Throttling:**
+- Throttling ensures that a function is executed at a regular interval, allowing it to run at most once every `n` milliseconds.
+- It ensures that there is a minimum time interval between function calls, even if the event that triggers the function is fired more frequently.
+- Throttling guarantees that the function will execute regularly, like a metronome ticking at a constant rate.
+
+**Debouncing:**
+- Debouncing delays the execution of a function until after a certain period of inactivity (no function calls) has passed.
+- It prevents a function from being executed multiple times in quick succession. Instead, it waits for a pause in the event triggering.
+- Debouncing guarantees that the function will execute only when there is a significant gap between function calls, like waiting for a user to finish typing before performing a search.
+
+**Example: Throttling vs. Debouncing**
+
+Suppose you have an input field where a function should be triggered when the user types. Here's how each technique would behave:
+
+- **Throttling:** If you apply throttling with a 300ms delay, the function will execute every 300ms, regardless of how fast the user types. If the user types quickly, the function might be called multiple times within that 300ms interval, but it won't execute more frequently than once every 300ms.
+
+- **Debouncing:** If you apply debouncing with a 300ms delay, the function will wait for a 300ms pause in typing before executing. If the user types continuously, the function will not execute until they stop typing for at least 300ms. It effectively delays the execution until there's an extended period of inactivity.
+
+**Use Cases:**
+- Use throttling when you want to ensure that a function is called at regular intervals or to limit the rate of function execution (e.g., handling scroll events).
+- Use debouncing when you want to delay a function's execution until a user has finished a series of actions (e.g., typing in a search input, resizing a window).
+
+In summary, throttling controls the rate of function execution by allowing it at regular intervals, while debouncing delays execution until there's a pause in activity. The choice between the two depends on the specific requirements of your application and the behavior you want to achieve.
