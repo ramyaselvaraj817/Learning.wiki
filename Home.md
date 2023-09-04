@@ -69,6 +69,8 @@
 # Interview Q/A
 
 * [Javascript-Interview-Q-A](https://github.com/ramyaselvaraj817/interview/wiki/Javascript-Interview-Q-A)
+* [Javascript-Advanced-Q/A](https://github.com/ramyaselvaraj817/interview/wiki/Javascript-Advanced-Q---A)
+* [Javascript-Coding-Q-A](https://github.com/ramyaselvaraj817/interview/wiki/Javascript-Coding-Q-A)
 * [Typescript](https://github.com/ramyaselvaraj817/interview/wiki/Typescript)
 * [HTML](https://github.com/ramyaselvaraj817/interview/wiki/HTML)
 * [Interview - front end](https://github.com/ramyaselvaraj817/interview/wiki/Interview-Front-end-developer)
