@@ -35,6 +35,49 @@
 25. What are the useContext and useReducer hooks, and when are they used?
 26. Explain the useRef hook and its use cases.
 27. What is the useCallback hook, and how does it optimize performance?
+
+useCallback is a hook in React used for optimizing performance by memoizing functions. When you memoize a function, you ensure that the function reference remains the same between renders unless its dependencies change. This can prevent unnecessary re-renders of components and is particularly useful for improving the performance of your React application.
+
+ `useCallback` alone won't prevent unnecessary re-renders of child components. To prevent unnecessary re-renders when passing callback functions as props to child components, you should use both `useCallback` and `React.memo`. Here's an updated example:
+
+```jsx
+import React, { useState, useCallback } from 'react';
+
+const ChildComponent = React.memo(({ onClick }) => {
+  console.log('ChildComponent re-rendered');
+  return <button onClick={onClick}>Click Me</button>;
+});
+
+const ParentComponent = () => {
+  const [count, setCount] = useState(0);
+
+  // Using useCallback: The callback function is memoized.
+  const handleClickWithCallback = useCallback(() => {
+    console.log('Button clicked (with useCallback)');
+    setCount(count + 1);
+  }, [count]);
+
+  return (
+    <div>
+      <h1>Parent Component</h1>
+      <p>Count: {count}</p>
+      <ChildComponent onClick={handleClickWithCallback} />
+    </div>
+  );
+};
+
+export default ParentComponent;
+```
+
+In this updated example:
+
+- We've wrapped `ChildComponent` with `React.memo`, which ensures that the child component only re-renders when its props change.
+
+- We use `useCallback` to memoize the `handleClickWithCallback` function. This function is passed as a prop to `ChildComponent`, and the memoization ensures it remains stable unless `count` changes.
+
+This combination of `React.memo` and `useCallback` helps prevent unnecessary re-renders of `ChildComponent` when the parent component re-renders due to changes in `count`. It is an effective way to optimize performance when passing callback functions as props to child components.
+
+
 28. How can you optimize rendering with the useMemo hook?
 
 **React Routing and Navigation:**
