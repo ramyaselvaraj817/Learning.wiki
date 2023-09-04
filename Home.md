@@ -66,8 +66,9 @@
 * [Algorithms](https://github.com/ramyaselvaraj817/interview/wiki/Algorithms)
 * [Design-Patterns](https://github.com/ramyaselvaraj817/interview/wiki/Design-Pattern)
 
-# Other frameworks and languages
+# Interview Q/A
 
+* [Javascript-Interview-Q-A](https://github.com/ramyaselvaraj817/interview/wiki/Javascript-Interview-Q-A)
 * [Typescript](https://github.com/ramyaselvaraj817/interview/wiki/Typescript)
 * [HTML](https://github.com/ramyaselvaraj817/interview/wiki/HTML)
 * [Interview - front end](https://github.com/ramyaselvaraj817/interview/wiki/Interview-Front-end-developer)
