@@ -1,4 +1,3 @@
-Here's a list of JavaScript interview questions for a senior front-end developer:
 
 # **Basic JavaScript Concepts:**
 
