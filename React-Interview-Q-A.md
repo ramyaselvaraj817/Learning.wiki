@@ -108,6 +108,44 @@ This combination of `React.memo` and `useCallback` helps prevent unnecessary re-
 **Advanced React Topics:**
 
 48. Explain the concept of lazy loading and code splitting in React.
+
+**Lazy Loading:**
+
+```jsx
+// Lazy Loading Example
+
+import React, { useState, lazy, Suspense } from 'react';
+
+const LazyComponent = lazy(() => import('./LazyComponent'));
+
+function App() {
+  const [showLazyComponent, setShowLazyComponent] = useState(false);
+
+  const loadLazyComponent = () => {
+    setShowLazyComponent(true);
+  };
+
+  return (
+    <div>
+      <h1>React Lazy Loading Example</h1>
+      <button onClick={loadLazyComponent}>Load Lazy Component</button>
+      {showLazyComponent ? (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      ) : null}
+    </div>
+  );
+}
+
+export default App;
+```
+
+In this example, we also use `React.lazy()` with dynamic imports to lazily load the `LazyComponent`. The `Suspense` component is used for fallback rendering while the component is being loaded.
+
+To summarize, both code splitting and lazy loading are techniques that involve loading parts of your application on-demand using dynamic imports. React's `React.lazy()` and the `import()` function facilitate both of these approaches. In practice, code splitting is often used to achieve lazy loading of components, and this is why they are sometimes used interchangeably in React applications.
+
+
 49. What are React Portals, and how would you use them in a React application?
 50. Describe the use of error boundaries in React for handling errors gracefully.
 51. How can you implement server-side rendering (SSR) in a React application, and what are the benefits?
