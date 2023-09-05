@@ -10,6 +10,35 @@ Optum serves customers through three businesses: Optum Health, Optum Insight and
 
 Location : North Carolina
 
+Project Components
+
+Creating a user-friendly UI for displaying medical documents and providing auditors access to relevant medical records for insurance claims involves designing a secure and efficient system. Here's a list of React components and other elements that you may need to build such a UI:
+
+1. **React Components**:
+
+   - **Document Viewer**: A component to display medical documents, supporting various formats such as PDF, images, and text. Consider using libraries like `react-pdf`, `react-image-gallery`, or custom components.
+
+   - **Search and Filter**: Components for searching and filtering medical records based on various criteria like patient name, date, diagnosis, etc.
+
+   - **Pagination**: If there are many records, pagination components allow users to navigate through multiple pages of records.
+
+   - **Document Upload**: A component for uploading new medical documents to the system.
+
+   - **User Authentication**: Components for user login and authentication to ensure that only authorized auditors can access the records.
+
+   - **User Profile**: A user profile component to manage auditor details, preferences, and permissions.
+
+   - **Access Control**: Components for managing access control lists (ACLs) or permissions to define which auditors can access specific records.
+
+   - **Document Metadata**: Components to display additional metadata about each medical document, such as the patient's name, date of service, and diagnosis.
+
+   - **Comments and Notes**: Components to add and view comments or notes related to each medical document, allowing auditors to leave comments or annotations.
+
+   - **Audit Trails**: Display a history of actions taken on each medical document, including who accessed it and when.
+
+   - **Notifications**: Components to display notifications or alerts to auditors regarding important updates or changes to documents.
+
+   - **Dashboard**: If necessary, a dashboard summarizing key information related to insurance claims, document access, and progress.
 
 ### ORACLE
 
