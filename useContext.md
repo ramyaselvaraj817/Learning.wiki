@@ -1,4 +1,3 @@
-# useContext
 
 useContext is a React Hook that allows functional components to access the context created by a Context.Provider component. It simplifies the process of consuming context values in functional components without needing to use a Context.Consumer component.
 
