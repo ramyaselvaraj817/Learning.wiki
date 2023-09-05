@@ -1,23 +1,22 @@
-Certainly! Here's a list of HTML interview questions for a senior front-end developer:
 
-**HTML Basics:**
+## **HTML Basics:**
 
-1. **What is HTML, and what does it stand for?**
+### 1. **What is HTML, and what does it stand for?**
    - HTML stands for HyperText Markup Language, and it is the standard markup language for creating web pages.
 
-2. **What are HTML tags?**
+### 2. **What are HTML tags?**
    - HTML tags are the building blocks of an HTML document. They define the structure and content of a web page.
 
-3. **Explain the difference between HTML and XHTML.**
+### 3. **Explain the difference between HTML and XHTML.**
    - XHTML is a stricter and more XML-compliant version of HTML. It enforces well-formedness rules, such as closing tags and lowercase tag names.
 
-4. **What is the purpose of HTML5?**
+### 4. **What is the purpose of HTML5?**
    - HTML5 introduced new elements and features for better multimedia support, improved structure, and enhanced accessibility on the web.
 
-5. **What is the `DOCTYPE` declaration in HTML?**
+### 5. **What is the `DOCTYPE` declaration in HTML?**
    - The `DOCTYPE` declaration defines the document type and version of HTML being used, ensuring proper rendering by browsers.
 
-**HTML Elements:**
+## **HTML Elements:**
 
 6. **Explain the purpose of the `<meta>` tag in HTML.**
    - The `<meta>` tag is used to provide metadata about the document, such as character encoding and viewport settings.
