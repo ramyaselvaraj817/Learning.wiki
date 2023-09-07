@@ -1,3 +1,5 @@
+## 1. Work Experience
+
 ### OPTUM INSIGHTS: Healthcare and Technology space
 
 1. user-friendly UI for browsing and displaying medical documents stored within Optum Insight's storage service
@@ -71,4 +73,36 @@ The "JET Cookbook" is a resource provided by Oracle Corporation to help develope
 * Implemented the multi-screen interface, including login for the Cognitive Solution application.
 * Built a NodeJS app for monitoring Watson APIs.
 
+## 2. Describe your recent project experience
 
+
+### detail only if needed 
+As you know I worked for Optum Insights recently and they handle medical records and data. One of the key services is to offer solution to bills and claim management. our design team designed a portal for users to track medical records that are relevant to claims, view medical history.
+
+**Company intro**
+* As you know I worked for Optum Insights recently and they handle medical records and data. our design team designed a portal for our client to track records that are relevant to claims, and medical history.
+
+**Project overview**
+* Our Project consists of front end, backend team and we worked closely with product team to deliver the solution
+* I'm part of the front end team, we're responsible for building front end web interfaces usign React, Redux consuming the api backend team provide us
+* since much of the work happen parallel,  we first create a wiki which has api design of our component and share across team to first agree upon. 
+* we initially test the sample data from api using  postman. 
+* our api services are written in NodeJS we use Jenkins for scheduling automated build jobs. 
+* Everyone on our team can pick up a diverse range of ticket that would touch upon many layers of services which is good for us to get that exposure.
+* I touched portions of our application including working on NodeJs, Jenkins but i spent most of my time working on React. 
+
+**React**
+* One area of my work which is particularly challenging which was improving performance optimization which includes using 
+* React profiling tools - Review the component tree and minimize unnecessary renders by using React.memo or PureComponent to prevent re-rendering when props and state haven't changed.
+* lazy loading and code splitting using React's Suspense and React.lazy which reduces the initial bundle size and speeds up the initial load time.
+* chrome dev tools - to identify and address memory leaks and inefficient memory usage.
+* used webpack-bundle-analyzer -to visualize the size of your bundles and identify which modules contribute the most to the bundle size
+* Documented performance best practices
+
+**deploy and delivery**
+* we do bi weekly deploy
+* each team had a product manager who would work closely with the engineering manager who would create sprints.
+* we had daily standups, weekly product sync that my manager is a part of
+* we groom tickets every two weeks
+* then we have retrospective at the end of the sprint
+* our project is about to release beta in few days
