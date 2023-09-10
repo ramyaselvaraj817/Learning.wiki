@@ -159,4 +159,57 @@
 
 >   The scope chain refers to the hierarchy of scopes that JavaScript uses to look up variables. When a variable is accessed, the JavaScript engine searches for it first in the current scope, and if not found, it goes up the scope chain until it reaches the global scope.
 
+24. **AJAX**
 
+**AJAX (Asynchronous JavaScript and XML)** is a web development technique that enables web pages to update and exchange data with a web server in the background without requiring a full page reload. It makes web applications more responsive and interactive.
+
+Here are simple examples of how to make AJAX requests using different JavaScript libraries and methods:
+
+1. **XMLHttpRequest (XHR) Example**:
+   
+   ```javascript
+   var xhr = new XMLHttpRequest();
+   xhr.open('GET', 'https://api.example.com/data', true);
+   xhr.onreadystatechange = function() {
+     if (xhr.readyState === 4 && xhr.status === 200) {
+       var responseData = JSON.parse(xhr.responseText);
+       console.log(responseData);
+     }
+   };
+   xhr.send();
+   ```
+   In this example, we use the `XMLHttpRequest` object to make an asynchronous GET request to a web server, and when the request completes successfully, we parse the JSON response and log it.
+
+2. **Fetch API Example**:
+
+   ```javascript
+   fetch('https://api.example.com/data')
+     .then(response => {
+       if (!response.ok) {
+         throw new Error('Network response was not ok');
+       }
+       return response.json();
+     })
+     .then(data => {
+       console.log(data);
+     })
+     .catch(error => {
+       console.error('Fetch error:', error);
+     });
+   ```
+   Here, we use the modern `fetch` API, which returns a promise for making HTTP requests. It handles the request and response using promise-based syntax.
+
+3. **Axios Example**:
+
+   ```javascript
+   axios.get('https://api.example.com/data')
+     .then(response => {
+       console.log(response.data);
+     })
+     .catch(error => {
+       console.error('Axios error:', error);
+     });
+   ```
+   Axios is a popular JavaScript library for making HTTP requests. It provides a simple and elegant API for performing AJAX operations and automatically converts JSON responses.
+
+In all these examples, the goal is the same: to make an asynchronous request to a server, handle the response when it arrives, and update the webpage without requiring a full page reload. The choice of method/library (XHR, Fetch API, or Axios) depends on your preference and the requirements of your project.
