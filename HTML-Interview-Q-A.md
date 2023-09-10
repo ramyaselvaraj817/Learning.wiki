@@ -437,3 +437,19 @@ scales to the device's width), `initial-scale` (sets the initial zoom level), an
 
 15. **Compare and contrast using HTML imports with standard `<link>` elements for including external resources (stylesheets, scripts) in HTML documents. What are the advantages and disadvantages of each approach?**
     - HTML imports were intended for encapsulating web components but have limited browser support. `<link>` elements are widely supported for including resources. The choice depends on browser support and specific use cases.
+
+### 16. Here's a table comparing `cookie`, `sessionStorage`, and `localStorage` in web development:
+
+| Feature                 | Cookie                                     | sessionStorage                   | localStorage                    |
+|-------------------------|--------------------------------------------|-----------------------------------|----------------------------------|
+| **Storage Limit**       | Typically limited to 4KB per cookie.      | Typically limited to 5-10MB.     | Typically limited to 5-10MB.     |
+| **Data Persistence**    | Can set an expiration time.               | Persists only for the duration of the page session (until the tab/browser is closed). | Persists indefinitely unless cleared programmatically or by the user. |
+| **Data Sent to Server** | Sent with every HTTP request, including images, scripts, and CSS. | Not sent to the server with every request. | Not sent to the server with every request. |
+| **Accessibility**       | Can be accessed both on the client and server-side (in server-side code). | Accessible only on the client-side (JavaScript). | Accessible only on the client-side (JavaScript). |
+| **Scope**               | Available across all pages on the same domain. | Available only to the current page's session. | Available across all pages on the same domain. |
+| **Usage**               | Often used for storing small amounts of data like user preferences, user identification tokens, and tracking information. | Used for temporarily storing data that should be available during a single page session (e.g., form data, temporary UI state). | Used for storing larger amounts of data that need to persist beyond a single page session (e.g., user preferences, cached data). |
+| **Security**            | Cookies can be vulnerable to security issues like Cross-Site Scripting (XSS) and Cross-Site Request Forgery (CSRF) attacks. | Relatively more secure since data is not sent with every request and is limited to the session. | Relatively more secure since data is not sent with every request and is long-lasting. |
+| **API**                 | Accessed and manipulated using the `document.cookie` API in JavaScript. | Accessed and manipulated using the `sessionStorage` object in JavaScript. | Accessed and manipulated using the `localStorage` object in JavaScript. |
+| **Clearing Data**       | Can be cleared both programmatically and by the user. | Cleared automatically when the session ends (e.g., when the tab is closed). Can also be cleared programmatically. | Can be cleared both programmatically and by the user. |
+
+It's important to choose the appropriate storage mechanism based on your specific requirements. Cookies are suitable for small pieces of data that need to be sent with every HTTP request, while `sessionStorage` and `localStorage` are better suited for client-side data storage, with the main difference being the data's lifespan.
