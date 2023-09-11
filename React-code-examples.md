@@ -261,48 +261,898 @@ When a button is clicked, the `counterReducer` function is called with the curre
 
 ## 6. useCallback
 
+`useCallback` is a React Hook that's used to memoize functions, especially when passing them as props to child components or when they are dependencies for other hooks. It helps optimize performance by preventing unnecessary re-creations of function instances.
+
+ While `useCallback` is used to memoize functions to prevent unnecessary re-creations, if you also want to optimize the rendering of child components, you can use `React.memo` in conjunction with `useCallback`. `React.memo` is a higher-order component (HOC) that memoizes a functional component, preventing it from re-rendering unless its props change.
+
+Here's an updated example with both `useCallback` and `React.memo` for better optimization:
+
+**ParentComponent.js:**
+
+```jsx
+import React, { useState, useCallback } from 'react';
+import ChildComponent from './ChildComponent';
+
+function ParentComponent() {
+  const [count, setCount] = useState(0);
+
+  const handleClick = useCallback(() => {
+    setCount(count + 1);
+  }, [count]);
+
+  return (
+    <div>
+      <h1>Parent Component</h1>
+      <p>Count: {count}</p>
+      <button onClick={handleClick}>Increment</button>
+      <ChildComponent onClick={handleClick} />
+    </div>
+  );
+}
+
+export default ParentComponent;
+```
+
+**ChildComponent.js:**
+
+```jsx
+import React from 'react';
+
+const ChildComponent = React.memo(({ onClick }) => {
+  return (
+    <div>
+      <h2>Child Component</h2>
+      <button onClick={onClick}>Increment from Child</button>
+    </div>
+  );
+});
+
+export default ChildComponent;
+```
+
+In this updated example:
+
+1. `ChildComponent` is wrapped with `React.memo`. This memoizes the component so that it won't re-render unless its props change. This is especially useful when you want to optimize the rendering of child components.
+
+2. The `onClick` prop is passed to `ChildComponent`, and when the "Increment from Child" button is clicked, it calls the `onClick` prop, which is the memoized `handleClick` function from the parent component.
+
+By using both `useCallback` in the parent component and `React.memo` in the child component, you optimize performance by avoiding unnecessary re-renders of the child component when its props haven't changed. This combination is particularly effective in scenarios where you have a large number of child components or complex rendering logic.
+
+### how useCallback Memoizes
+
+`useCallback` is a React Hook that memoizes functions, and it plays a crucial role in preventing unnecessary re-creations of function instances, especially when used in conjunction with child components. To understand how `useCallback` accomplishes this, let's break down the process step by step:
+
+1. **The Problem of Function Re-Creation:**
+
+   In a typical React component, functions declared inside the component are created anew on every render. Consider this example:
+
+   ```jsx
+   import React, { useState } from 'react';
+
+   function ParentComponent() {
+     const [count, setCount] = useState(0);
+
+     // This function is re-created on every render
+     const handleClick = () => {
+       setCount(count + 1);
+     };
+
+     return (
+       <div>
+         <h1>Parent Component</h1>
+         <p>Count: {count}</p>
+         <button onClick={handleClick}>Increment</button>
+       </div>
+     );
+   }
+   ```
+
+   In this example, the `handleClick` function is re-created every time `ParentComponent` renders, even if `count` hasn't changed. This is because JavaScript creates a new function instance each time the component is re-rendered.
+
+2. **The Role of `useCallback`:**
+
+   `useCallback` is used to memoize functions, which means it remembers the function instance between renders unless its dependencies change. It takes two arguments:
+
+   - The first argument is the function you want to memoize.
+   - The second argument is an array of dependencies. If any of these dependencies change between renders, the function is re-created; otherwise, it's reused.
+
+   Here's how `useCallback` can be used to prevent unnecessary function re-creation:
+
+   ```jsx
+   import React, { useState, useCallback } from 'react';
+
+   function ParentComponent() {
+     const [count, setCount] = useState(0);
+
+     // Memoize the function using useCallback
+     const handleClick = useCallback(() => {
+       setCount(count + 1);
+     }, [count]); // The dependency array includes 'count'
+
+     return (
+       <div>
+         <h1>Parent Component</h1>
+         <p>Count: {count}</p>
+         <button onClick={handleClick}>Increment</button>
+       </div>
+     );
+   }
+   ```
+
+   In this updated example, `handleClick` is wrapped in `useCallback`, and the dependency array `[count]` is provided. Now, `handleClick` will only be recreated if `count` changes. If `count` remains the same between renders, the same function instance is reused.
+
+3. **Child Components and `useCallback`:**
+
+   When you pass a memoized function like `handleClick` to child components, you're ensuring that the child components receive the same function instance across renders, as long as the dependencies haven't changed.
+
+   This is important because if you didn't use `useCallback`, every time the parent component re-renders, it would create a new `handleClick` function, and if you passed this new function to child components, it would cause those child components to re-render unnecessarily, even if the function logic hasn't changed.
+
+   By using `useCallback`, you optimize the performance of your application by preventing these unnecessary re-renders in child components. The child components don't re-render unless the actual dependencies (in this case, `count`) change, allowing for more efficient updates.
+
 ## 7. useMemo
+
+`useMemo` is a React Hook that is used to memoize the result of a computation. Memoization is an optimization technique where you store the result of a function call and return the cached result when the same inputs occur again. This can help prevent unnecessary re-computation of values, especially when the computation is expensive or when you want to optimize the performance of your React components.
+
+The `useMemo` hook takes two arguments:
+
+1. A function that computes the memoized value.
+2. An array of dependencies.
+
+The function is executed during the rendering phase, and its result is cached. The cached result is returned whenever the component re-renders as long as none of the dependencies in the dependency array have changed. If any of the dependencies have changed since the last render, the function is re-executed, and the new result is cached.
+
+Here's the basic syntax of `useMemo`:
+
+```jsx
+const memoizedValue = useMemo(() => {
+  // computation or value to be memoized
+}, [dependency1, dependency2, ...]);
+```
+
+- `memoizedValue`: The computed and memoized value.
+- `() => {...}`: The function that computes the memoized value.
+- `[dependency1, dependency2, ...]`: An array of dependencies that trigger the recomputation of the memoized value if any of these dependencies change.
+
+example of `useMemo` where we calculate the square of a number and memoize the result:
+
+```jsx
+import React, { useState, useMemo } from 'react';
+
+function App() {
+  const [number, setNumber] = useState(1);
+
+  // Calculate the square of the number using useMemo
+  const squaredNumber = useMemo(() => {
+    console.log(`Calculating square of ${number}...`); // Log when the computation happens
+    return number * number;
+  }, [number]); // The dependency array specifies when the value should be recomputed
+
+  const handleNumberChange = (e) => {
+    const newNumber = parseInt(e.target.value, 10);
+    setNumber(newNumber);
+  };
+
+  return (
+    <div>
+      <h1>useMemo Example</h1>
+      <label>
+        Enter a number:
+        <input type="number" value={number} onChange={handleNumberChange} />
+      </label>
+      <p>Square of {number} is: {squaredNumber}</p>
+    </div>
+  );
+}
+
+export default App;
+```
 
 ## 8. Create a class component with state and lifecycle methods.
 
+Here's an example of a class component in React that includes state and lifecycle methods:
+
+```jsx
+import React, { Component } from 'react';
+
+class ClassComponent extends Component {
+  constructor(props) {
+    super(props);
+
+    // Initialize state
+    this.state = {
+      count: 0,
+    };
+  }
+
+  // Lifecycle method: componentDidMount
+  componentDidMount() {
+    console.log('Component is mounted.');
+  }
+
+  // Lifecycle method: componentDidUpdate
+  componentDidUpdate(prevProps, prevState) {
+    console.log('Component updated.');
+    console.log('Previous state:', prevState);
+    console.log('Current state:', this.state);
+  }
+
+  // Lifecycle method: componentWillUnmount
+  componentWillUnmount() {
+    console.log('Component will unmount.');
+  }
+
+  // Custom method to increment the count
+  incrementCount = () => {
+    this.setState((prevState) => ({
+      count: prevState.count + 1,
+    }));
+  };
+
+  render() {
+    return (
+      <div>
+        <h1>Class Component with State and Lifecycle Methods</h1>
+        <p>Count: {this.state.count}</p>
+        <button onClick={this.incrementCount}>Increment</button>
+      </div>
+    );
+  }
+}
+
+export default ClassComponent;
+```
+
+In this class component:
+
+- We create a class `ClassComponent` that extends `Component`, the base class for class components in React.
+
+- In the constructor, we initialize the component's state with an initial count of 0.
+
+- We implement several lifecycle methods:
+  - `componentDidMount`: Called after the component has been mounted (i.e., added to the DOM).
+  - `componentDidUpdate`: Called after the component has been updated (i.e., after a state change or prop change).
+  - `componentWillUnmount`: Called before the component is unmounted (i.e., removed from the DOM).
+
+- We define a custom method `incrementCount` that updates the `count` state when a button is clicked.
+
+- In the `render` method, we display the current count and a button to increment it.
+
+This class component demonstrates the use of state, lifecycle methods, and a custom method to manage and display state within a React component.
+
 ## 9. Props and State:
 
-Explain the difference between props and state.
-Build a component that receives props and updates its state based on user interactions.
+**Props and State in React:**
+
+Props and state are fundamental concepts in React for managing data and communication between components. They serve different purposes:
+
+1. **Props (Properties):**
+
+   - **Props are read-only:** They are used to pass data from parent components (or the parent component's state) to child components. Props are immutable, meaning they cannot be modified by the child component that receives them.
+
+   - **Props are external:** They allow data to flow from top-down (from parent to child). They help in making components reusable and composable since child components can receive data from their parent components.
+
+   - **Props are used for configuration:** You pass props to a component to configure its behavior or to provide data that it needs to display.
+
+2. **State:**
+
+   - **State is mutable:** State is used to manage and store data that can change over time within a component. Unlike props, components can modify their own state using the `setState` method.
+
+   - **State is internal:** It is local to the component where it is defined. Other components cannot directly access or modify another component's state.
+
+   - **State is used for interactivity:** You use state to manage the internal state of a component. For example, you might use state to track form input, toggle a menu, or manage a counter.
+
+**Building a Component that Receives Props and Updates State:**
+Certainly! Here's an example of a functional component in React that receives props and updates its state based on user interactions:
+
+```jsx
+import React, { useState } from 'react';
+
+function FunctionalComponent({ someProp }) {
+  // Initialize state
+  const [count, setCount] = useState(0);
+
+  // Custom function to increment the count in state
+  const incrementCount = () => {
+    setCount(count + 1);
+  };
+
+  return (
+    <div>
+      <h1>FunctionalComponent</h1>
+      <p>Received Prop: {someProp}</p>
+      <p>Current Count: {count}</p>
+      <button onClick={incrementCount}>Increment Count</button>
+    </div>
+  );
+}
+
+export default FunctionalComponent;
+```
 
 ## 10. Component Communication:
 
 Implement parent-child communication using props.
-Demonstrate how to use context for global state management.
+
+In React, parent-child communication using props is a fundamental way to pass data from a parent component to a child component. Here's an example of how you can achieve parent-child communication using props in functional components:
+
+**ParentComponent.js:**
+
+```jsx
+import React, { useState } from 'react';
+import ChildComponent from './ChildComponent';
+
+function ParentComponent() {
+  const [message, setMessage] = useState('Hello from Parent!');
+
+  const handleMessageChange = () => {
+    setMessage('Updated message from Parent!');
+  };
+
+  return (
+    <div>
+      <h1>Parent Component</h1>
+      <p>Message: {message}</p>
+      <button onClick={handleMessageChange}>Change Message</button>
+      <ChildComponent message={message} />
+    </div>
+  );
+}
+
+export default ParentComponent;
+```
+
+**ChildComponent.js:**
+
+```jsx
+import React from 'react';
+
+function ChildComponent({ message }) {
+  return (
+    <div>
+      <h2>Child Component</h2>
+      <p>Received Message: {message}</p>
+    </div>
+  );
+}
+
+export default ChildComponent;
+```
+
 
 ## 11. Hooks:
 
 Convert a class component to a functional component using hooks.
-Use the useState and useEffect hooks to manage state and side effects.
+
+Sure, let's convert a class component to a functional component using hooks. Here's an example:
+
+**Class Component (Before Conversion):**
+
+```jsx
+import React, { Component } from 'react';
+
+class CounterClassComponent extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      count: 0,
+    };
+  }
+
+  incrementCount = () => {
+    this.setState((prevState) => ({
+      count: prevState.count + 1,
+    }));
+  };
+
+  render() {
+    return (
+      <div>
+        <h1>Counter (Class Component)</h1>
+        <p>Count: {this.state.count}</p>
+        <button onClick={this.incrementCount}>Increment</button>
+      </div>
+    );
+  }
+}
+
+export default CounterClassComponent;
+```
+
+**Functional Component with Hooks (After Conversion):**
+
+```jsx
+import React, { useState } from 'react';
+
+function CounterFunctionalComponent() {
+  // Initialize state using the useState hook
+  const [count, setCount] = useState(0);
+
+  // Define a function to increment the count
+  const incrementCount = () => {
+    setCount((prevCount) => prevCount + 1);
+  };
+
+  return (
+    <div>
+      <h1>Counter (Functional Component with Hooks)</h1>
+      <p>Count: {count}</p>
+      <button onClick={incrementCount}>Increment</button>
+    </div>
+  );
+}
+
+export default CounterFunctionalComponent;
+```
 
 ## 12. Conditional Rendering:
 
-Render a component conditionally based on a boolean value or user authentication.
+You can conditionally render a functional component in React based on a boolean value or user authentication by using a simple JavaScript conditional statement within your JSX. Here's an example:
+
+```jsx
+import React from 'react';
+
+function AuthenticatedComponent() {
+  return <p>Welcome, authenticated user!</p>;
+}
+
+function UnauthenticatedComponent() {
+  return <p>Please log in to access this content.</p>;
+}
+
+function App() {
+  const isAuthenticated = true; // Replace with your authentication logic
+
+  return (
+    <div>
+      <h1>Conditional Rendering Example</h1>
+      {isAuthenticated ? <AuthenticatedComponent /> : <UnauthenticatedComponent />}
+    </div>
+  );
+}
+
+export default App;
+```
 
 ## 13. Mapping and Lists:
 
-Render a list of items using map and unique keys.
-Add delete functionality to remove items from a list.
+### Render a list of items using map and unique keys.
+### Add delete functionality to remove items from a list.
+
+You can render a list of items using the `map` function and unique keys in a functional component in React. To add delete functionality to remove items from the list, you can create a delete button for each item and implement an event handler to handle the item removal. Here's an example:
+
+```jsx
+import React, { useState } from 'react';
+
+function ItemList() {
+  const [items, setItems] = useState([
+    { id: 1, text: 'Item 1' },
+    { id: 2, text: 'Item 2' },
+    { id: 3, text: 'Item 3' },
+  ]);
+
+  const handleDelete = (itemId) => {
+    // Filter out the item with the given itemId
+    const updatedItems = items.filter((item) => item.id !== itemId);
+    setItems(updatedItems);
+  };
+
+  return (
+    <div>
+      <h1>Item List</h1>
+      <ul>
+        {items.map((item) => (
+          <li key={item.id}>
+            {item.text}
+            <button onClick={() => handleDelete(item.id)}>Delete</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default ItemList;
+```
 
 ## 14. Forms and Controlled Components:
 
-Create a controlled form component that updates state as the user types.
-Validate form input and show error messages.
+### Create a controlled form component that updates state as the user types.
+
+You can create a controlled functional form component in React that updates its state as the user types by using the `useState` hook to manage the form input's value and the `onChange` event handler to update the state. Here's an example:
+
+```jsx
+import React, { useState } from 'react';
+
+function ControlledForm() {
+  // Initialize state for the form input
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+  });
+
+  // Event handler to update form data
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  return (
+    <div>
+      <h1>Controlled Form</h1>
+      <form>
+        <div>
+          <label htmlFor="firstName">First Name:</label>
+          <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            value={formData.firstName}
+            onChange={handleInputChange}
+          />
+        </div>
+        <div>
+          <label htmlFor="lastName">Last Name:</label>
+          <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            value={formData.lastName}
+            onChange={handleInputChange}
+          />
+        </div>
+      </form>
+      <div>
+        <p>First Name: {formData.firstName}</p>
+        <p>Last Name: {formData.lastName}</p>
+      </div>
+    </div>
+  );
+}
+
+export default ControlledForm;
+```
+
+### Validate form input and show error messages.
+
+To validate form input in a functional component and display error messages, you can add validation logic to your `handleInputChange` function and conditionally render error messages based on the validation results. Here's an example of how to do that:
+
+```jsx
+import React, { useState } from 'react';
+
+function ControlledFormWithValidation() {
+  // Initialize state for the form input and error messages
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+  });
+
+  const [errors, setErrors] = useState({
+    firstName: '',
+    lastName: '',
+  });
+
+  // Event handler to update form data and validate
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+
+    // Validation logic (you can customize this as needed)
+    if (name === 'firstName') {
+      if (value.length < 2) {
+        setErrors({
+          ...errors,
+          firstName: 'First name must be at least 2 characters long.',
+        });
+      } else {
+        setErrors({
+          ...errors,
+          firstName: '',
+        });
+      }
+    } else if (name === 'lastName') {
+      if (value.length < 2) {
+        setErrors({
+          ...errors,
+          lastName: 'Last name must be at least 2 characters long.',
+        });
+      } else {
+        setErrors({
+          ...errors,
+          lastName: '',
+        });
+      }
+    }
+  };
+
+  return (
+    <div>
+      <h1>Controlled Form with Validation</h1>
+      <form>
+        <div>
+          <label htmlFor="firstName">First Name:</label>
+          <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            value={formData.firstName}
+            onChange={handleInputChange}
+          />
+          {errors.firstName && <p className="error">{errors.firstName}</p>}
+        </div>
+        <div>
+          <label htmlFor="lastName">Last Name:</label>
+          <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            value={formData.lastName}
+            onChange={handleInputChange}
+          />
+          {errors.lastName && <p className="error">{errors.lastName}</p>}
+        </div>
+      </form>
+    </div>
+  );
+}
+
+export default ControlledFormWithValidation;
+```
+
+
 
 ## 15. Event Handling:
 
-Handle events like clicks, input changes, and form submissions.
-Demonstrate event delegation and event bubbling.
+### Handle events like clicks, input changes, and form submissions.
+
+In React, you can handle various events like clicks, input changes, and form submissions by defining event handlers. Here are examples for each of these event types:
+
+1. **Click Events:**
+
+   To handle click events, you can use the `onClick` attribute on an HTML element like a button or a link. Here's an example of handling a click event:
+
+   ```jsx
+   import React from 'react';
+
+   function ClickEventExample() {
+     const handleClick = () => {
+       alert('Button clicked!');
+     };
+
+     return (
+       <div>
+         <h1>Click Event Example</h1>
+         <button onClick={handleClick}>Click me</button>
+       </div>
+     );
+   }
+
+   export default ClickEventExample;
+   ```
+
+   In this example, when the "Click me" button is clicked, the `handleClick` function is executed, and an alert is shown.
+
+2. **Input Change Events:**
+
+   To handle input changes, you can use the `onChange` attribute on an input element. Here's an example:
+
+   ```jsx
+   import React, { useState } from 'react';
+
+   function InputChangeExample() {
+     const [inputValue, setInputValue] = useState('');
+
+     const handleInputChange = (event) => {
+       setInputValue(event.target.value);
+     };
+
+     return (
+       <div>
+         <h1>Input Change Event Example</h1>
+         <input
+           type="text"
+           value={inputValue}
+           onChange={handleInputChange}
+           placeholder="Type something..."
+         />
+         <p>You typed: {inputValue}</p>
+       </div>
+     );
+   }
+
+   export default InputChangeExample;
+   ```
+
+   In this example, as the user types into the input field, the `handleInputChange` function updates the `inputValue` state, and the typed text is displayed.
+
+3. **Form Submission Events:**
+
+   To handle form submissions, you can use the `onSubmit` attribute on a `<form>` element. Here's an example:
+
+   ```jsx
+   import React, { useState } from 'react';
+
+   function FormSubmitExample() {
+     const [formData, setFormData] = useState({
+       username: '',
+       email: '',
+     });
+
+     const handleSubmit = (event) => {
+       event.preventDefault();
+       // Perform form submission logic (e.g., send data to the server)
+       console.log('Form submitted with data:', formData);
+     };
+
+     const handleInputChange = (event) => {
+       const { name, value } = event.target;
+       setFormData({
+         ...formData,
+         [name]: value,
+       });
+     };
+
+     return (
+       <div>
+         <h1>Form Submission Event Example</h1>
+         <form onSubmit={handleSubmit}>
+           <label htmlFor="username">Username:</label>
+           <input
+             type="text"
+             id="username"
+             name="username"
+             value={formData.username}
+             onChange={handleInputChange}
+           />
+           <label htmlFor="email">Email:</label>
+           <input
+             type="email"
+             id="email"
+             name="email"
+             value={formData.email}
+             onChange={handleInputChange}
+           />
+           <button type="submit">Submit</button>
+         </form>
+       </div>
+     );
+   }
+
+   export default FormSubmitExample;
+   ```
+
+   In this example, when the form is submitted, the `handleSubmit` function is called, and we prevent the default form submission behavior using `event.preventDefault()`. The form data is then logged to the console, but you can replace that with your submission logic.
+
+These examples demonstrate how to handle click events, input change events, and form submission events in React components. You can customize the event handlers to perform specific actions based on your application's requirements.
+
+### Demonstrate event delegation and event bubbling.
+
+Event delegation and event bubbling are concepts that are not specific to React but are part of the DOM event handling mechanism. React utilizes these concepts as well because it's built on top of the DOM. Let's look at how event delegation and event bubbling work in a React context.
+
+**Event Bubbling:**
+
+Event bubbling is a mechanism in which an event triggered on a nested DOM element will propagate up the DOM tree, triggering the same event on its ancestors. In React, you can handle bubbling events by defining event handlers on parent components and allowing the events to propagate up to them. Here's an example:
+
+```jsx
+import React from 'react';
+
+function ParentComponent() {
+  const handleParentClick = () => {
+    alert('Parent Component Clicked');
+  };
+
+  return (
+    <div onClick={handleParentClick} style={{ border: '1px solid #ccc', padding: '20px' }}>
+      <h1>Parent Component</h1>
+      <ChildComponent />
+    </div>
+  );
+}
+
+function ChildComponent() {
+  const handleChildClick = () => {
+    alert('Child Component Clicked');
+  };
+
+  return (
+    <div onClick={handleChildClick} style={{ border: '1px solid #aaa', padding: '10px' }}>
+      <h2>Child Component</h2>
+      <button>Click Me (Child)</button>
+    </div>
+  );
+}
+
+export default ParentComponent;
+```
+
+
+**Event Delegation:**
+
+Event delegation is a technique where you attach a single event listener to a common ancestor element of multiple child elements instead of attaching individual event listeners to each child element. In React, this can be achieved by handling events in a parent component and using the `event.target` property to determine which child element was the actual target of the event. Here's an example:
+
+
+```jsx
+import React from 'react';
+
+function ParentComponent() {
+  const handleButtonClick = (event) => {
+    if (event.target.tagName === 'BUTTON') {
+      alert('Button clicked: ' + event.target.textContent);
+    }
+  };
+
+  return (
+    <div onClick={handleButtonClick}>
+      <h1>Parent Component</h1>
+      <button>Click Me 1</button>
+      <button>Click Me 2</button>
+    </div>
+  );
+}
+
+export default ParentComponent;
+```
 
 ## 16. Routing:
 
-Set up routing using a library like React Router.
-Create a multi-page application with navigation.
+### Set up routing using a library like React Router.
+
+Setting up routing in a React application can be done using libraries like React Router. React Router allows you to define multiple "routes" in your application, each corresponding to a different URL or route, and it handles rendering the appropriate components for each route. Here's an example of setting up routing using React Router:
+
+First, you need to install React Router if you haven't already. You can do this using npm or yarn:
+
+```bash
+npm install react-router-dom
+# or
+yarn add react-router-dom
+```
+
+Now, let's create a basic example with three routes: a home page, an about page, and a contact page.
+
+**App.js:**
+
+```jsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import HomePage from './HomePage';
+import AboutPage from './AboutPage';
+import ContactPage from './ContactPage';
+
+function App() {
+  return (
+    <Router>
+      <div>
+        <nav>
+          <ul>
+            <li>
+              <Link to="/">Home</Link>
+            </li>
+            <li>
+              <Link to="/about">About</Link>
+            </li>
+            <li>
+              <Link to="/contact">Contact</Link>
+            </li>
+          </ul>
+        </nav>
+
+        <hr />
+         <Routes>
+            <Route exact path="/" element={<HomePage/>}></Route>
+            <Route path="/Parent" element={<AboutPage/>}></Route>
+            <Route path="/Controlled" element={<ContactPage/>}></Route>
+          </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
+```
 
 ## 17. Redux or State Management:
 
@@ -377,3 +1227,5 @@ Use context API middleware for global state management.
 ## 31. Animation and Transitions:
 
 Implement animations and transitions in React components using libraries like React Spring or CSS transitions.
+
+## 32. React versions - React 18
