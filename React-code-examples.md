@@ -1552,6 +1552,159 @@ return(
 
 Implement actions, reducers, and selectors.
 
+## Thunk 
+Using Redux Thunk with Redux Toolkit allows you to handle asynchronous actions in your Redux store. Here's a simple step-by-step example of using Redux Toolkit with Thunk:
+
+**Step 1: Set Up Your React Application**
+
+Create a new React application using Create React App or your preferred setup method:
+
+```bash
+npx create-react-app redux-toolkit-thunk-example
+cd redux-toolkit-thunk-example
+```
+
+**Step 2: Install Dependencies**
+
+Install Redux Toolkit, React Redux, and Redux Thunk:
+
+```bash
+npm install @reduxjs/toolkit react-redux redux-thunk
+```
+
+**Step 3: Create Redux Slice**
+
+In Redux Toolkit, let's create a slice to manage a list of items. We'll also define a Thunk action for fetching data asynchronously.
+
+**src/itemsSlice.js:**
+
+```javascript
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+
+// Async Thunk action for fetching items
+export const fetchItems = createAsyncThunk('items/fetchItems', async () => {
+  // Simulate an API call
+  const response = await fetch('https://jsonplaceholder.typicode.com/todos');
+  const data = await response.json();
+  return data;
+});
+
+const itemsSlice = createSlice({
+  name: 'items',
+  initialState: {
+    items: [],
+    loading: false,
+    error: null,
+  },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchItems.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchItems.fulfilled, (state, action) => {
+        state.loading = false;
+        state.items = action.payload;
+      })
+      .addCase(fetchItems.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
+  },
+});
+
+export default itemsSlice.reducer;
+```
+
+**Step 4: Create the Redux Store**
+
+Configure your Redux store, including middleware for Redux Thunk:
+
+**src/store.js:**
+
+```javascript
+import { configureStore } from '@reduxjs/toolkit';
+import itemsReducer from './itemsSlice';
+import thunk from 'redux-thunk';
+
+const store = configureStore({
+  reducer: {
+    items: itemsReducer,
+  },
+  middleware: [thunk],
+});
+
+export default store;
+```
+
+**Step 5: Create Your React Component**
+
+Create a React component that uses the Redux store to fetch and display items.
+
+**src/App.js:**
+
+```javascript
+import React, { useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { fetchItems } from './itemsSlice';
+
+function App() {
+  const items = useSelector((state) => state.items.items);
+  const loading = useSelector((state) => state.items.loading);
+  const error = useSelector((state) => state.items.error);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchItems());
+  }, [dispatch]);
+
+  return (
+    <div className="App">
+      {loading ? (
+        <p>Loading...</p>
+      ) : error ? (
+        <p>Error: {error}</p>
+      ) : (
+        <ul>
+          {items.map((item) => (
+            <li key={item.id}>{item.title}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export default App;
+```
+
+**Step 6: Connect Your App to the Redux Store**
+
+Wrap your application with the `Provider` component from `react-redux` to make the Redux store available to your components.
+
+**src/index.js:**
+
+```javascript
+import React from 'react';
+import ReactDOM from 'react-dom';
+import { Provider } from 'react-redux';
+import store from './store';
+import App from './App';
+
+ReactDOM.render(
+  <Provider store={store}>
+    <App />
+  </Provider>,
+  document.getElementById('root')
+);
+```
+
+**Step 7: Run Your Application**
+
+Start your application using `npm start` or `yarn start`. You should see a simple app that fetches and displays a list of items from a mock API using Redux Toolkit and Redux Thunk.
+
+
 ## 18. Higher-Order Components (HOCs):
 
 Create a higher-order component for reusable logic.
