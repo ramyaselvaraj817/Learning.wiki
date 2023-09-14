@@ -106,3 +106,42 @@ As you know I worked for Optum Insights recently and they handle medical records
 * we groom tickets every two weeks
 * then we have retrospective at the end of the sprint
 * our project is about to release beta in few days
+
+Certainly, here's how you could present your experience as a Senior Front End Developer with 7.5 years of experience in JavaScript and TypeScript, including 4 years of working with React, Redux, useCallback, useMemo, hooks, and recent experience working on a user-friendly UI project for displaying medical documents to an interviewer:
+
+---
+
+**Interviewer**: Can you please tell me about your experience as a Senior Front End Developer?
+
+**You**: Absolutely. With 7.5 years of experience in JavaScript and TypeScript, I've been fortunate to work on various challenging projects. For the past 4 years, my focus has been on React, Redux, and utilizing advanced concepts like `useCallback`, `useMemo`, and React hooks.
+
+**Interviewer**: That's impressive! Could you share more about a recent project you've worked on?
+
+**You**: Certainly. Recently, I was part of a team that developed a user-friendly UI for a medical document management system. This project was critical for healthcare professionals who needed to access and review medical documents efficiently and securely.
+
+**Interviewer**: What were your responsibilities on that project?
+
+**You**: My responsibilities included designing and implementing the front-end architecture using React. We aimed for a responsive and intuitive user interface to ensure ease of use for healthcare providers. I made extensive use of `useCallback` and `useMemo` hooks to optimize performance and reduce unnecessary rendering.
+
+**Interviewer**: Can you elaborate on how you used `useCallback` and `useMemo` in this project?
+
+**You**: Certainly. We had dynamic data filters and document search functionalities that required precise user interactions. I used `useCallback` to memoize event handlers, ensuring they were stable across renders. Additionally, `useMemo` played a crucial role in caching filtered document lists, enhancing the application's speed and responsiveness.
+
+**Interviewer**: How did you approach state management for such a complex UI?
+
+**You**: State management was pivotal for this project. We leveraged Redux to maintain a centralized state, ensuring data consistency and traceability. I was responsible for designing Redux stores, defining actions, and creating reducers. This approach simplified data flow and eased collaboration among team members.
+
+**Interviewer**: How did you address accessibility in a project focused on medical documents?
+
+**You**: Accessibility was a top priority. I followed best practices, including semantic HTML elements and ARIA attributes, to make the UI compliant with accessibility standards. Additionally, we conducted extensive accessibility testing and worked closely with a dedicated accessibility specialist to ensure that healthcare professionals could efficiently navigate and interact with medical documents.
+
+**Interviewer**: Impressive work! Have you encountered any challenges during this project?
+
+**You**: One of the significant challenges was optimizing the performance of document rendering, especially for large files. We employed various techniques, such as lazy loading and asynchronous loading, to ensure that medical documents loaded swiftly and efficiently, even on low-bandwidth connections.
+
+**Interviewer**: That's commendable problem-solving. What keeps you motivated to work on such projects?
+
+**You**: Projects like these, which have a direct impact on improving healthcare delivery, are incredibly motivating. The dynamic nature of the front-end landscape, coupled with React's evolving ecosystem, keeps me engaged and passionate about continually enhancing my skills and delivering exceptional user experiences.
+
+---
+
