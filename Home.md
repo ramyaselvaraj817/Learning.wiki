@@ -50,14 +50,15 @@
 # Other technical topics
 * [Progressive-Web-Apps](https://github.com/ramyaselvaraj817/interview/wiki/Progressive-Web-Apps-(PWAs))
 * [Webpack](https://github.com/ramyaselvaraj817/interview/wiki/Webpack-or-Parcel)
-*  [UI Libraries](https://github.com/ramyaselvaraj817/interview/wiki/UI-Libraries-and-Component-Libraries)
-*  [Server Side Rendering](https://github.com/ramyaselvaraj817/interview/wiki/Server-side-rendering)
+* [UI Libraries](https://github.com/ramyaselvaraj817/interview/wiki/UI-Libraries-and-Component-Libraries)
+* [Server Side Rendering](https://github.com/ramyaselvaraj817/interview/wiki/Server-side-rendering)
 * [CSS In JS](https://github.com/ramyaselvaraj817/interview/wiki/CSS%E2%80%90in%E2%80%90JS)
 * [GRAPHQL](https://github.com/ramyaselvaraj817/interview/wiki/GRAPHQL)
 * [REST](https://github.com/ramyaselvaraj817/interview/wiki/REST)
 * [SASS / SCSS](https://github.com/ramyaselvaraj817/interview/wiki/SASS---SCSS)
 * [CSS Preprocessor / Postprocessor](https://github.com/ramyaselvaraj817/interview/wiki/CSS-PreProcessor-and-CSS-PostProcessor)
 * [ES-Versions](https://github.com/ramyaselvaraj817/interview/wiki/ES-Versions)
+* [Security, Authorization, Authentication](https://github.com/ramyaselvaraj817/interview/wiki/Security,-authentication,-authorization)
 
 
 # Foundational
