@@ -2296,6 +2296,86 @@ Both Emotion and styled-components are popular CSS-in-JS libraries with similar 
 
 In summary, both Emotion and styled-components are excellent choices for styling React applications. The choice between them often depends on your specific project requirements and personal preference. Both libraries offer strong performance, component-level styling, theming, and a developer-friendly approach to styling in React.
 
+## Render Nested tree
+
+To render an array of nested objects using recursion in React, you can create a recursive component that renders itself for each nested level. Here's a code example demonstrating how to do this:
+
+```jsx
+import React from 'react';
+
+function NestedList({ items }) {
+  return (
+    <ul>
+      {items.map((item) => (
+        <li key={item.id}>
+          {item.name}
+          {item.children && <NestedList items={item.children} />}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function MyComponent() {
+  // Sample array of nested objects
+  const arrayOfNestedObjects = [
+    {
+      id: 1,
+      name: 'Item 1',
+      children: [
+        {
+          id: 101,
+          name: 'Item 1.1',
+          children: [
+            { id: 10101, name: 'Item 1.1.1' },
+            { id: 10102, name: 'Item 1.1.2' },
+          ],
+        },
+        {
+          id: 102,
+          name: 'Item 1.2',
+          children: [
+            { id: 10201, name: 'Item 1.2.1' },
+            { id: 10202, name: 'Item 1.2.2' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 2,
+      name: 'Item 2',
+      children: [
+        { id: 201, name: 'Item 2.1' },
+        { id: 202, name: 'Item 2.2' },
+      ],
+    },
+  ];
+
+  return (
+    <div>
+      <h2>Nested List of Items</h2>
+      <NestedList items={arrayOfNestedObjects} />
+    </div>
+  );
+}
+
+export default MyComponent;
+```
+
+In this example:
+
+1. We have a `NestedList` component that takes an `items` prop, which is an array of objects. Inside the `NestedList` component, we use `map` to iterate through the items.
+
+2. For each item, we render a list item (`<li>`) with the item's name. If the item has a `children` property (indicating that it's a nested object), we recursively render another `NestedList` component with the nested items.
+
+3. We set unique `key` props for each list item to help React efficiently update and re-render the list.
+
+4. In the `MyComponent`, we pass the `arrayOfNestedObjects` to the top-level `NestedList` component.
+
+The rendered list will display nested items in a hierarchical structure based on the object's `children` property.
+
+This approach allows you to render nested structures of objects using recursion in React. It's useful for rendering tree-like data structures or nested menus, where the depth of nesting can vary.
+
 ## 24. Testing:
 
 Write unit tests for React components using testing libraries like Jest and React Testing Library.
