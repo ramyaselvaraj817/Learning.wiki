@@ -222,3 +222,10 @@ By following these steps, you can implement role-based authorization in a React 
 * UseEffect called twice, why?
 * Authorization - how to authorize a user for a particular screen
 * How do i add headers to every api call -> interceptors
+
+* css 4 boxes at 4 corners
+* use of this in regular function, when we need to use this ( use case for regular fn with this )
+* performance techniques
+* CI / cd jenkins pipeline
+* polyfill for map, reduce, forEach
+* react counter component
