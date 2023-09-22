@@ -99,11 +99,46 @@ Overall, REST's principles and constraints provide a solid foundation for buildi
 
 ### 3. **What is the purpose of HTTP methods (GET, POST, PUT, DELETE) in REST?**
 
-**Answer:** HTTP methods in REST define the actions to be performed on resources:
-- GET: Retrieve data from the server.
-- POST: Create new data on the server.
-- PUT: Update existing data on the server.
-- DELETE: Remove data from the server.
+In REST (Representational State Transfer) architecture, HTTP methods (also known as HTTP verbs) are used to define the actions that can be performed on resources. Each HTTP method has a specific meaning and purpose. Here's a list of common HTTP methods used in RESTful APIs along with their definitions:
+
+1. **GET**:
+   - **Definition**: GET is used to retrieve data from the server, and it should not have any side effects on the server. It is a safe and idempotent operation, meaning it can be repeated with the same result.
+   - **Example**: Retrieving information about a user by accessing `GET /users/{userId}`.
+
+2. **POST**:
+   - **Definition**: POST is used to create new resources on the server. It can also be used to submit data to be processed to create a new resource.
+   - **Example**: Creating a new user by sending a POST request to `POST /users`.
+
+3. **PUT**:
+   - **Definition**: PUT is used to update an existing resource on the server. It replaces the entire resource with the new data provided in the request.
+   - **Example**: Updating user information by sending a PUT request to `PUT /users/{userId}`.
+
+4. **PATCH**:
+   - **Definition**: PATCH is used to partially update an existing resource on the server. It only modifies the fields that are specified in the request, leaving other fields unchanged.
+   - **Example**: Modifying specific attributes of a user by sending a PATCH request to `PATCH /users/{userId}`.
+
+5. **DELETE**:
+   - **Definition**: DELETE is used to request the removal of a resource from the server.
+   - **Example**: Deleting a user by sending a DELETE request to `DELETE /users/{userId}`.
+
+6. **HEAD**:
+   - **Definition**: HEAD is similar to GET but only requests the headers of a resource without retrieving the actual data. It's often used to check resource availability or metadata.
+   - **Example**: Checking if a resource exists without fetching its content using `HEAD /resource`.
+
+7. **OPTIONS**:
+   - **Definition**: OPTIONS is used to retrieve information about the communication options for a resource. It provides information about which HTTP methods and headers are allowed for a resource.
+   - **Example**: Getting the allowed methods and headers for a resource using `OPTIONS /resource`.
+
+8. **CONNECT**:
+   - **Definition**: CONNECT is primarily used for establishing network connections to a resource, often through a proxy server. It is less commonly used in typical RESTful APIs.
+
+9. **TRACE**:
+   - **Definition**: TRACE is used to retrieve a diagnostic trace of the request and response messages for a resource. It's primarily used for debugging purposes.
+
+10. **PATCH**:
+   - **Definition**: PATCH is used to apply partial modifications to a resource. It's often used when you want to make partial updates to a resource without affecting the rest of its data.
+
+These are the standard HTTP methods defined by the HTTP/1.1 specification. RESTful APIs use these methods to perform CRUD (Create, Read, Update, Delete) operations on resources. When designing a REST API, it's essential to use these methods according to their intended purposes for creating a consistent and predictable interface.
 
 ### 4. **How can you send data in a POST request in REST?**
 
