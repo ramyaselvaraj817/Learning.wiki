@@ -33,6 +33,8 @@
 *  [React-Context-API](https://github.com/ramyaselvaraj817/interview/wiki/React-Context-API)
 * [React-Design-Patterns](https://github.com/ramyaselvaraj817/interview/wiki/React-Design-Patterns)
 * [React Code Examples](https://github.com/ramyaselvaraj817/interview/wiki/React-code-examples)
+* [Redux,-Redux-toolkit,-thunk,-saga](https://github.com/ramyaselvaraj817/interview/wiki/Redux,-Redux-toolkit,-thunk,-saga)
+* [React-questions-and-answers](https://github.com/ramyaselvaraj817/interview/wiki/React-questions-and-answers)
 
 
 # JavaScript
