@@ -440,3 +440,76 @@ Here's a recommended approach:
    Wrap your application with the `UserRoleProvider` at a high level to provide the user role to components that need it.
 
 By following this approach, you ensure that user roles are securely managed on the server, reducing the risk of tampering or unauthorized access, while still efficiently using React context for state management within your application.
+
+## INTERCEPTOR
+In a React application, you can use interceptors to globally intercept and handle HTTP requests and responses. Interceptors are commonly used with libraries like Axios to add global request or response behavior to your application. Here's how to use interceptors in a React application with Axios as an example:
+
+1. **Install Axios**:
+
+   If you haven't already, install Axios by running the following command:
+
+   ```bash
+   npm install axios
+   ```
+
+2. **Create an Axios Instance**:
+
+   You can create an Axios instance with default configuration and interceptors to be used throughout your application. This is particularly useful when you want to set up a common base URL or headers for your API requests.
+
+   ```javascript
+   // axios.js (or any other suitable name)
+   import axios from 'axios';
+
+   // Create an Axios instance with custom configuration
+   const instance = axios.create({
+     baseURL: 'https://api.example.com', // Replace with your API base URL
+     timeout: 5000, // Request timeout in milliseconds
+   });
+
+   // Add request interceptor
+   instance.interceptors.request.use(
+     (config) => {
+       // You can modify the request configuration here (e.g., add headers)
+       return config;
+     },
+     (error) => {
+       // Handle request errors here
+       return Promise.reject(error);
+     }
+   );
+
+   // Add response interceptor
+   instance.interceptors.response.use(
+     (response) => {
+       // You can modify the response data here (e.g., transform data)
+       return response;
+     },
+     (error) => {
+       // Handle response errors here
+       return Promise.reject(error);
+     }
+   );
+
+   export default instance;
+   ```
+
+3. **Using the Axios Instance**:
+
+   In your React components or services, import and use the Axios instance you've created. This ensures that all requests made with this instance will have the configured interceptors applied.
+
+   ```javascript
+   import axiosInstance from './axios';
+
+   // Make a GET request using the Axios instance
+   axiosInstance.get('/some-endpoint')
+     .then((response) => {
+       // Handle the successful response here
+     })
+     .catch((error) => {
+       // Handle errors here
+     });
+   ```
+
+By creating a custom Axios instance and adding request and response interceptors, you can centralize the handling of common behaviors such as setting headers, handling authentication tokens, or globally managing errors. This makes your code more maintainable and reusable throughout your React application.
+
+Remember to replace `'https://api.example.com'` with the actual base URL of your API, and customize the interceptors according to your application's needs.
