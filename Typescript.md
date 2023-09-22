@@ -181,6 +181,127 @@ These are some of the core concepts and features of TypeScript. TypeScript helps
 
 ## Basic
 
+### `type` and `interface` are used for defining custom data structures, but they have some differences in their capabilities and intended use cases.
+
+**Type:**
+
+1. **Definition:** The `type` keyword is used to define a custom type in TypeScript.
+
+2. **Primary Use:** `type` is primarily used to define union types, intersection types, and mapped types. It's more versatile when it comes to combining and transforming types.
+
+3. **Composition:** You can create complex types by combining existing types using union (`|`) and intersection (`&`) operators.
+
+   ```typescript
+   type Name = string;
+   type Age = number;
+   type Person = {
+     name: Name;
+     age: Age;
+   };
+   ```
+
+4. **Mapped Types:** You can use `type` to define mapped types, which allow you to create new types based on the properties of an existing type.
+
+   ```typescript
+   type Person = {
+     name: string;
+     age: number;
+   };
+
+   type ReadonlyPerson = {
+     readonly [K in keyof Person]: Person[K];
+   };
+   ```
+
+5. **Extending Types:** You can extend existing types by creating new types based on them.
+
+   ```typescript
+   type Animal = {
+     name: string;
+   };
+
+   type Dog = Animal & {
+     breed: string;
+   };
+   ```
+
+6. **Declaration Merging:** `type` supports declaration merging, which means you can add properties to an existing type.
+
+   ```typescript
+   type Person = {
+     name: string;
+   };
+
+   type Person = {
+     age: number;
+   };
+   ```
+
+**Interface:**
+
+1. **Definition:** The `interface` keyword is used to define a custom structure that represents the shape of an object.
+
+2. **Primary Use:** `interface` is primarily used for defining the shape of objects and classes in TypeScript. It's intended for describing the structure of data.
+
+3. **Object Shape:** It's designed to specify the required and optional properties of an object and their types.
+
+   ```typescript
+   interface Person {
+     name: string;
+     age: number;
+   }
+   ```
+
+4. **Extending Interfaces:** You can extend interfaces to create new interfaces that inherit properties and methods from existing ones.
+
+   ```typescript
+   interface Animal {
+     name: string;
+   }
+
+   interface Dog extends Animal {
+     breed: string;
+   }
+   ```
+
+5. **Implements for Classes:** Interfaces are often used to define the structure that classes must adhere to when implementing them.
+
+   ```typescript
+   interface Shape {
+     area(): number;
+   }
+
+   class Circle implements Shape {
+     // Must implement the 'area' method
+     area() {
+       return Math.PI * this.radius * this.radius;
+     }
+     constructor(private radius: number) {}
+   }
+   ```
+
+6. **Declaration Merging:** Interfaces also support declaration merging, similar to `type`.
+
+   ```typescript
+   interface Person {
+     name: string;
+   }
+
+   interface Person {
+     age: number;
+   }
+   ```
+
+**Key Differences:**
+
+1. **Compatibility:** Interfaces are open for extension and can be implemented by classes. Types, on the other hand, are more flexible and can represent various data structures.
+
+2. **Implements vs. Extends:** Interfaces are typically used for defining the shape of objects and classes that implement them. Types are used to create new types by combining existing types or for more complex type transformations.
+
+3. **Declaration Merging:** Both `type` and `interface` support declaration merging, but `type` is often preferred when defining mapped types and complex union/intersection types.
+
+In practice, choosing between `type` and `interface` depends on your specific use case. If you need to define the shape of objects, use `interface`. If you need more flexibility in defining types, combining types, or creating mapped types, use `type`. In many cases, they can be used interchangeably, and the choice may come down to personal preference or project conventions.
+
 ### 1. **What is TypeScript, and how does it differ from JavaScript?**
 
    TypeScript is a statically typed superset of JavaScript. It extends JavaScript by adding static types, allowing developers to explicitly specify variable types and catch type-related errors during development. JavaScript, on the other hand, is dynamically typed, which means that variable types are determined at runtime. TypeScript code is transpiled into JavaScript, making it compatible with all JavaScript environments.
