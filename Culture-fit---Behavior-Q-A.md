@@ -6,6 +6,7 @@ Ameriprise offers a comprehensive suite of financial services, including financi
 In 2005, it officially adopted the name Ameriprise Financial, Inc.
 
 
+
 ### Optum
 
 Eden Prairie - building 1 tower 1
@@ -273,7 +274,6 @@ One great aspect of my previous job was the company's strong commitment to profe
 
 The highlight of the last five years of my career was leading the front-end development team for a major product launch at my previous company. The project was a complex, high-impact initiative that required close collaboration with cross-functional teams and meticulous attention to detail. What made it a standout moment was the successful delivery of the project on time and within budget, achieving remarkable user satisfaction and exceeding the company's revenue targets. It showcased my ability to lead and deliver under pressure and further solidified my passion for front-end development and project management.
 
-
 ### 1. What are you really good at, but never want to do anymore?
 
 One skill I'm proficient in but would prefer not to do anymore is manual, repetitive testing of web applications. While it's essential for quality assurance, it's a time-consuming process that can be prone to human error. I believe that automated testing tools and practices can handle this more efficiently, allowing me to focus on more strategic and creative aspects of web development.
@@ -334,7 +334,6 @@ In the year since I joined, I've made a significant impact on the business by:
 - Identifying and addressing critical technical debt, improving the maintainability and scalability of the codebase.
 - Contributing to a positive team culture that values open communication, innovation, and a commitment to excellence.
 
-
 ### 1. Tell me about a time you strongly disagreed with your manager. What did you do to convince him or her that you were right? What ultimately happened?
 
 In a previous role, there was a significant disagreement with my manager regarding the choice of a front-end framework for an upcoming project. My manager preferred a framework that was popular at the time but had some limitations that I believed would hinder the project's long-term scalability and maintainability.
@@ -359,7 +358,6 @@ Conversely, the worst boss I've had lacked effective communication, often provid
 One part of my previous company's culture that I hope to bring to my next one is a strong emphasis on continuous learning and professional development. The company actively encouraged employees to attend conferences, workshops, and training sessions and supported self-improvement. This culture of learning not only enhances individual skills but also contributes to the overall growth and innovation of the team and the organization.
 
 Conversely, I hope not to find a culture of excessive bureaucracy and unnecessary red tape in my next company. A culture that hinders creativity, innovation, and the ability to make agile decisions can be detrimental to productivity and employee satisfaction. I value an environment that fosters flexibility and allows teams to respond quickly to changing market conditions and opportunities.
-
 
 ### 1. When was the last time you changed your mind about something important? Why?
 
@@ -396,9 +394,112 @@ To address the situation, I took the following steps:
 
 While it was a challenging time, it also provided an opportunity for personal and professional growth. It reinforced the importance of resilience, teamwork, and maintaining a positive mindset during difficult periods in one's career.
 
-### Dev lifecycle
+### 1. What’s one misconception your coworkers have about you?
 
+One misconception that some of my coworkers may have about me is that I'm solely focused on technical aspects and may not prioritize the human or interpersonal elements of our work as much. While I'm deeply passionate about technology and enjoy solving complex problems, I also highly value effective communication, collaboration, and fostering a positive team environment. I actively work to build strong working relationships with my colleagues and consider teamwork as crucial as technical proficiency in achieving success.
+
+### 2. What are you better at than most anyone else? What’s your superpower, and how will you leverage that to make an impact at this company?
+
+One area where I excel and consider my "superpower" is my ability to bridge the gap between design and development. I have a keen eye for user experience and design principles, and I can effectively communicate with designers to ensure that the user interface not only looks appealing but is also optimized for performance and functionality. This skill allows me to translate design concepts into efficient and user-friendly code, resulting in a seamless and visually pleasing end product.
+
+I plan to leverage this superpower at the company by:
+- Collaborating closely with the design team to ensure that design visions are realized in the final product.
+- Advocating for user-centric design principles and best practices within the development process.
+- Mentoring and coaching other developers in understanding the importance of design in the development process.
+- Contributing to a more cohesive and efficient design-development workflow, ultimately leading to improved product quality and user satisfaction.
+
+### 3. If I were to go and speak to people who don't think very highly of you, what would they say?
+
+If you were to speak to individuals who don't hold a favorable view of me, they might express concerns about my assertiveness in expressing technical opinions or decisions. In some instances, they might perceive my strong commitment to technical excellence as being inflexible or unwilling to consider alternative approaches. However, it's important to note that I am always open to constructive feedback and discussions, and my goal is to collaborate effectively with all team members to achieve our shared objectives. I continually strive to improve my communication and collaboration skills to ensure a positive working relationship with everyone on the team.
+
+### 1. What’s one critical piece of feedback you’ve received that was really difficult to hear? Why was it difficult, and what did you do with that information? What did you learn about yourself?
+
+One critical piece of feedback I received that was challenging to hear was about my time management skills. A manager pointed out that I sometimes struggled to prioritize tasks effectively, leading to occasional missed deadlines and increased stress on projects.
+
+It was difficult to accept this feedback because I had always prided myself on my ability to handle multiple tasks simultaneously. Realizing that I needed to improve my time management skills was a humbling experience. However, I recognized that addressing this issue was essential for my professional growth.
+
+To address this feedback:
+- I sought guidance from colleagues who excelled in time management.
+- I adopted time management techniques such as the Pomodoro method to stay focused and organized.
+- I began using project management tools to track tasks and deadlines more efficiently.
+- I regularly reviewed and adjusted my priorities to ensure I was focusing on high-impact tasks.
+
+Through this process, I learned that acknowledging and working on areas where I could improve is a crucial part of personal and professional development. It also reinforced the importance of seeking feedback and learning from it to become a more effective senior front-end developer.
+
+### 2. Find a way to give the candidate feedback in the interview:
+
+"Candidate, I appreciate your technical knowledge and your ability to provide detailed responses to our questions. However, one area where you might consider improvement is in your ability to provide concise and clear explanations. While depth of knowledge is important, it's also valuable to convey information in a way that is easily understandable to various stakeholders, including those who may not have the same technical background as you. Focusing on simplifying complex concepts and emphasizing the broader context of your work could enhance your communication skills and make you a more effective collaborator in a team setting."
+
+### 1. Why shouldn't we hire you?
+
+You shouldn't hire me if your team is primarily looking for a senior front-end developer who focuses solely on technical tasks without considering the broader project goals and user experience. While technical expertise is essential, I strongly believe that a senior front-end developer should also be actively engaged in understanding the project's objectives, collaborating with cross-functional teams, and advocating for user-centric design. If your team is looking for someone who operates in isolation from the broader project context, I may not be the right fit.
+
+### 2. What should our team be doing differently that could yield a 10x improvement?
+
+One area where your team could potentially achieve a 10x improvement is by embracing a more integrated and iterative design and development process. Often, front-end development and design are seen as separate phases, which can lead to inefficiencies, misunderstandings, and increased rework. By adopting a design and development collaboration framework, such as design systems or component-driven development, your team can streamline workflows, reduce development time, and enhance the overall user experience.
+
+This approach encourages designers and developers to work closely together from the project's inception, ensuring that design decisions are not only aesthetically pleasing but also feasible and performant. It promotes reusability of components, reducing duplication of effort. By implementing continuous design and development feedback loops, your team can identify and address issues early in the process, ultimately leading to faster project delivery and higher-quality outcomes.
+
+### 3. Teach me something (5 minutes max).
+
+Progressive Web Apps (PWAs) are web applications that leverage modern web technologies to provide a fast, reliable, and engaging user experience. They offer several advantages:
+
+1. **Offline Functionality:** PWAs can work offline or in low-network conditions by caching essential resources, ensuring users can access content even without a stable internet connection.
+
+2. **Responsive Design:** PWAs are designed to work seamlessly across various devices and screen sizes, offering a consistent user experience on desktops, tablets, and smartphones.
+
+3. **Fast Loading:** Service workers, a key component of PWAs, enable caching and preloading of assets, resulting in rapid page load times.
+
+4. **Push Notifications:** PWAs can send push notifications to engage users and provide timely updates, similar to native mobile apps.
+
+5. **Secure:** PWAs are served over HTTPS, ensuring data security and user privacy.
+
+6. **Installable:** Users can add PWAs to their home screens, making them easily accessible and providing a native-app-like experience without the need for app store downloads.
+
+To convert a website into a PWA, you need to:
+- Implement a service worker for caching and offline support.
+- Ensure your website is served over HTTPS.
+- Create a web app manifest file to define how the PWA should behave when installed.
+
+By embracing PWAs, companies can enhance user engagement, reduce bounce rates, and improve conversion rates, all while delivering a superior user experience. PWAs offer a versatile and efficient way to reach and retain users, whether they are using a desktop or mobile device.
 Team : 3 dev, 1 ui/ux , engineering manager, scrum master, product manager, dev ops team, 
+
+
+### 1. What can I tell you about working here?
+
+I would appreciate hearing more about the company culture and the team dynamics within the organization. Learning about the team's core values, work methodologies, and the overall work environment would provide valuable insights into what it's like to be part of this company. Additionally, any specific challenges or exciting projects currently underway would be great to know, as they can help me understand how my skills and experience might align with the company's goals and objectives.
+
+### 2. If you were in my shoes, what attributes would you look for in hiring for this role?
+
+In your position, I would look for several key attributes when hiring for a senior front-end developer role:
+
+- **Technical Expertise**: A strong foundation in front-end technologies such as HTML, CSS, JavaScript, and popular frameworks like React or Angular is essential. The candidate should also stay updated with emerging web development trends and best practices.
+
+- **Problem-Solving Skills**: The ability to analyze complex issues, propose effective solutions, and troubleshoot problems is crucial, as senior developers often encounter challenging tasks.
+
+- **Design Collaboration**: An ideal candidate should have experience collaborating closely with designers to ensure that the user interface not only functions well but also looks visually appealing and user-friendly.
+
+- **Team Leadership**: Leadership skills, including the ability to mentor and guide junior team members, make decisions, and contribute to the technical direction of projects, are important for senior roles.
+
+- **Effective Communication**: Strong communication skills are key, both for collaborating within the development team and for explaining technical concepts to non-technical stakeholders.
+
+- **Continuous Learning**: A commitment to staying updated with the latest technologies and best practices is vital, as the web development landscape evolves rapidly.
+
+- **Attention to Detail**: Precision and attention to detail are essential to ensure code quality and maintainability.
+
+- **Problem Prevention**: The ability to anticipate potential issues and implement preventive measures can save time and resources in the long run.
+
+- **User-Centric Mindset**: A focus on delivering the best possible user experience and ensuring that development decisions align with user needs is critical.
+
+### 3. What have I not asked you that I should have?
+
+One additional question you might consider asking is:
+
+"What is your approach to handling tight deadlines and high-pressure situations in front-end development projects, and can you provide an example of a time when you successfully managed such a situation?"
+
+This question can provide insights into how the candidate manages stress, prioritizes tasks, and maintains the quality of work when faced with challenging project timelines. It also allows the candidate to share real-world experiences and demonstrate their problem-solving and time management skills.
+
+### Dev lifecycle
 
 grooming, planning, story points assign, backlog -> todo, 3 week sprint, staging test, test, prod, 
 
