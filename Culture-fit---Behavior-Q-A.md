@@ -76,6 +76,18 @@ Scrum is an Agile framework that includes
 
 ### Q/A
 
+### Conflict with Manager 
+
+1. Conflict Over Project Priorities:
+
+Situation: In my previous role, our team was working on multiple projects simultaneously, and there was a conflict over which project to prioritize.
+
+Task: My task was to find a resolution that balanced the competing project demands and aligned with our team's goals.
+
+Action: I initiated a one-on-one meeting with my manager to discuss the conflict. During the conversation, I presented data on project timelines, resource availability, and potential impacts on client satisfaction.
+
+Result: My manager appreciated the data-driven approach and the effort to find a balanced solution. We jointly decided on a project prioritization strategy that addressed everyone's concerns, resulting in more effective project management.
+
 ### 1. Can you describe your typical web development workflow from receiving project requirements to deployment?
 
 My typical web development workflow follows a structured process:
