@@ -2,7 +2,7 @@
 
 ### OPTUM INSIGHTS: Healthcare and Technology space
 
-1. user-friendly UI for browsing and displaying medical documents stored within Optum Insight's storage service
+1. user-friendly UI ( MediConnect ) for browsing and displaying medical documents stored within Optum Insight's storage service
 2. providing auditors access to medical records that are relevant to insurance claims.
 3. Document Management System, implemented a feature for users to view, upload, and delete documents with permission-based access and authorization.
 
