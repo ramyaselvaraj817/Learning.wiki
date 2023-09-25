@@ -499,6 +499,48 @@ One additional question you might consider asking is:
 
 This question can provide insights into how the candidate manages stress, prioritizes tasks, and maintains the quality of work when faced with challenging project timelines. It also allows the candidate to share real-world experiences and demonstrate their problem-solving and time management skills.
 
+### comparison of Agile and Kanban:
+
+**Agile:**
+
+1. **Framework**: Agile is a broader framework that encompasses various methodologies like Scrum, Kanban, and Extreme Programming (XP). Scrum is one of the most popular implementations of Agile.
+
+2. **Iterations**: Agile typically involves work being organized into time-boxed iterations, often referred to as sprints in Scrum. These iterations usually have fixed durations, such as two weeks, during which a set of tasks is completed.
+
+3. **Planning**: Agile projects involve planning for a set period, with a fixed scope for each iteration. The scope is determined based on priorities set in the backlog.
+
+4. **Roles**: Agile typically defines specific roles, such as Scrum Master, Product Owner, and Development Team, each with its responsibilities and accountabilities.
+
+5. **Work in Progress (WIP) Limits**: Agile, particularly Scrum, doesn't emphasize strict WIP limits. Instead, it encourages the completion of planned work within the sprint.
+
+**Kanban:**
+
+1. **Methodology**: Kanban is a specific methodology and visual management system for workflow optimization. It's focused on improving the flow of work and minimizing waste.
+
+2. **Continuous Flow**: Kanban emphasizes a continuous flow of work without predefined iterations. Work items move through various stages of the workflow as capacity allows.
+
+3. **Planning**: In Kanban, there's no need for fixed planning periods or predefined scope. Work is pulled from the backlog based on demand and capacity.
+
+4. **Roles**: Kanban doesn't prescribe specific roles like Scrum does. Team members often have more flexible roles and are responsible for managing their work.
+
+5. **Work in Progress (WIP) Limits**: WIP limits are a core principle of Kanban. Teams set limits on the number of work items allowed in each stage of the workflow to prevent overloading and improve efficiency.
+
+**Key Differences:**
+
+1. **Time-Boxed vs. Continuous Flow**: Agile relies on time-boxed iterations, while Kanban focuses on continuous flow with no fixed timeframes.
+
+2. **Scope**: Agile plans scope for each iteration, while Kanban doesn't have predefined scope; it adapts based on current priorities.
+
+3. **Roles**: Agile defines specific roles with distinct responsibilities, whereas Kanban teams often have more fluid roles.
+
+4. **Work in Progress (WIP) Limits**: Kanban strictly enforces WIP limits to manage work in progress and maintain flow, while Agile, particularly Scrum, doesn't emphasize WIP limits.
+
+5. **Change Management**: Agile is often seen as more prescriptive and may resist changes to scope within a sprint, whereas Kanban is designed to handle changes more flexibly.
+
+6. **Visual Management**: Kanban relies heavily on visual boards to make workflow transparent, whereas Agile boards are typically less emphasized.
+
+In summary, Agile is a broader framework with various methodologies, including Scrum, which uses iterations and fixed scope. Kanban, on the other hand, is a methodology focused on continuous flow, flexible roles, strict WIP limits, and adaptive planning based on demand and capacity. The choice between Agile and Kanban depends on the specific needs and nature of the project or workflow.
+
 ### Dev lifecycle
 
 grooming, planning, story points assign, backlog -> todo, 3 week sprint, staging test, test, prod, 
