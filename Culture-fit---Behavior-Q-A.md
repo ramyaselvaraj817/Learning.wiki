@@ -560,3 +560,6 @@ grooming, planning, story points assign, backlog -> todo, 3 week sprint, staging
 github, jira, jenkins, staging env, pre-prod, prod -> ramp up release 
 
 ### to ask q/A after interview
+
+* What are the most important qualities and skills you're looking for in an ideal candidate for this position?
+* Can you share the next steps in the interview process and the expected timeline for a decision?
