@@ -227,5 +227,39 @@ By following these steps, you can implement role-based authorization in a React 
 * use of this in regular function, when we need to use this ( use case for regular fn with this )
 * performance techniques
 * CI / cd jenkins pipeline
-* polyfill for map, reduce, forEach
+
+## polyfill for map, reduce, forEach
+
+### Map
+
+```jsx
+Array.prototype.myMap = function(callbackFn) {
+  var arr = [];              
+  for (var i = 0; i < this.length; i++) { 
+     /* call the callback function for every value of this array and       push the returned value into our resulting array
+     */
+    arr.push(callbackFn(this[i], i, this));
+  }
+  return arr;
+}
+
+```
+
+### Filter
+
+```jsx
+
+Array.prototype.myFilter = function(callbackFn) {
+  var arr = [];     
+  for (var i = 0; i < this.length; i++) {
+    if (callbackFn.call(this, this[i], i, this)) {
+      arr.push(this[i]);
+    }
+  }
+  return arr;
+}
+
+```
+
+
 * react counter component
