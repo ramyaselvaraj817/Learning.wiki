@@ -9277,5 +9277,71 @@ In this example:
 
 The critical point to remember is that microtasks (tasks scheduled with promises) are executed before tasks in the message queue (e.g., timer callbacks). This order ensures that promises are resolved and their associated `then` callbacks are executed before other asynchronous tasks.
 
+### Hoisting
+
+Hoisting is a JavaScript behavior that allows variable and function declarations to be moved to the top of their containing scope during the compilation phase, before the code is executed. This means that you can use a variable or function before it's declared in your code. However, there's a subtle difference between variable and function hoisting.
+
+Let's break down hoisting in detail with examples:
+
+**Variable Hoisting:**
+In the case of variables declared with `var`, the declaration (not the initialization) is hoisted to the top of its containing function or global scope.
+
+```javascript
+console.log(x); // undefined (declaration is hoisted)
+var x = 5;      // initialization
+
+// After hoisting:
+// var x;
+// console.log(x);
+// x = 5;
+```
+
+In this example, `var x;` is hoisted to the top of the scope, but the assignment (`x = 5;`) is not. As a result, `x` is `undefined` when we log it.
+
+**Function Hoisting:**
+Function declarations are hoisted in their entirety, including both the function name and its body.
+
+```javascript
+sayHello(); // "Hello, world!"
+
+function sayHello() {
+  console.log("Hello, world!");
+}
+
+// After hoisting:
+// function sayHello() {
+//   console.log("Hello, world!");
+// }
+// sayHello();
+```
+
+In this example, the entire `sayHello` function, including its definition and body, is hoisted to the top of the scope. That's why we can call `sayHello()` before the actual function declaration.
+
+**Variable Hoisting vs. Function Hoisting:**
+There's an important distinction between variable hoisting and function hoisting. In the case of variables (`var`), only the declaration is hoisted, not the initialization, so the variable is initially `undefined`. With functions, both the function name and body are hoisted, allowing you to call the function before its declaration.
+
+**Hoisting in Practice:**
+While hoisting can be helpful, it's generally recommended to declare and initialize your variables at the beginning of your code or function for better code readability and maintainability. For example:
+
+```javascript
+// Preferred approach: Declare and initialize variables at the top.
+var x = 5;
+console.log(x); // 5
+
+// Function declarations can also be placed at the top.
+sayHello(); // "Hello, world!"
+
+function sayHello() {
+  console.log("Hello, world!");
+}
+```
+
+In modern JavaScript (ES6 and later), you can use `let` and `const` instead of `var` for variable declarations. These declarations are also hoisted but have block-level scope, which helps prevent some common pitfalls associated with variable hoisting.
 
 ### web workers / service workers
+### HOC example
+### Context Api
+### Data sharing different methods
+### Core web vitals - CLS, LCP, FID ( Performance )
+### Security
+### code quality - lint, sonarqube
