@@ -8194,7 +8194,7 @@ The specific tools and configurations you choose for your React toolchain can va
 
 ## JS
 
-1. JSON data array with `name` and `age` properties, filter the items based on the age condition, and then display the filtered items in an HTML page using JavaScript. Here's a complete example:
+### 1. JSON data array with `name` and `age` properties, filter the items based on the age condition, and then display the filtered items in an HTML page using JavaScript. Here's a complete example:
 
 **HTML:**
 
@@ -8240,4 +8240,204 @@ filteredData.forEach(item => {
     peopleList.appendChild(listItem);
 });
 ```
+
+### 2. list of some important JavaScript events along with examples for each:
+
+1. **Click Event**:
+   - Occurs when an element is clicked.
+
+   ```html
+   <button id="myButton">Click Me</button>
+   <script>
+     document.getElementById("myButton").addEventListener("click", function() {
+       alert("Button clicked!");
+     });
+   </script>
+   ```
+
+2. **Mouseover and Mouseout Events**:
+   - Occur when the mouse pointer enters or leaves an element.
+
+   ```html
+   <div id="myDiv">Hover over me</div>
+   <script>
+     const div = document.getElementById("myDiv");
+     div.addEventListener("mouseover", function() {
+       div.textContent = "Mouse over";
+     });
+     div.addEventListener("mouseout", function() {
+       div.textContent = "Hover over me";
+     });
+   </script>
+   ```
+
+3. **Keydown and Keypress Events**:
+   - Occur when a keyboard key is pressed down and when a key is pressed (includes character keys).
+
+   ```html
+   <input id="myInput" type="text">
+   <script>
+     document.getElementById("myInput").addEventListener("keydown", function(event) {
+       console.log("Key down:", event.key);
+     });
+     document.getElementById("myInput").addEventListener("keypress", function(event) {
+       console.log("Key press:", event.key);
+     });
+   </script>
+   ```
+
+4. **Submit Event**:
+   - Occurs when a form is submitted.
+
+   ```html
+   <form id="myForm">
+     <input type="text" name="username">
+     <input type="submit" value="Submit">
+   </form>
+   <script>
+     document.getElementById("myForm").addEventListener("submit", function(event) {
+       event.preventDefault(); // Prevents the form from actually submitting
+       alert("Form submitted!");
+     });
+   </script>
+   ```
+
+5. **Change Event**:
+   - Occurs when the value of an input element changes (e.g., select dropdown, checkbox).
+
+   ```html
+   <select id="mySelect">
+     <option value="option1">Option 1</option>
+     <option value="option2">Option 2</option>
+   </select>
+   <script>
+     document.getElementById("mySelect").addEventListener("change", function() {
+       alert("Selection changed to " + this.value);
+     });
+   </script>
+   ```
+
+6. **Load Event**:
+   - Occurs when a resource (e.g., image, script, page) finishes loading.
+
+   ```html
+   <img id="myImage" src="image.jpg">
+   <script>
+     document.getElementById("myImage").addEventListener("load", function() {
+       alert("Image loaded!");
+     });
+   </script>
+   ```
+
+7. **DOMContentLoaded Event**:
+   - Occurs when the HTML document has been completely loaded and parsed (excluding external resources like images).
+
+   ```html
+   <script>
+     document.addEventListener("DOMContentLoaded", function() {
+       alert("DOM content loaded!");
+     });
+   </script>
+   ```
+
+### 3. <input type="text" onfocus="focusFunction()" onblur="blurFunction()">
+
+The onblur attribute fires the moment that the element loses focus.
+
+Onblur is most often used with form validation code (e.g. when the user leaves a form field).
+
+Tip: The onblur attribute is the opposite of the [onfocus](https://www.w3schools.com/tags/ev_onfocus.asp) attribute.
+
+
+### 4. Promise
+
+A Promise is an object in JavaScript used for asynchronous operations. It represents a value that may be available now, in the future, or never. Promises are a way to handle asynchronous code more elegantly and avoid callback hell (also known as the "Pyramid of Doom").
+
+A Promise can be in one of three states:
+
+1. **Pending**: Initial state, neither fulfilled nor rejected.
+2. **Fulfilled (Resolved)**: The operation completed successfully, and a result is available.
+3. **Rejected**: The operation failed, and an error reason is available.
+
+Here's an example of creating and using a Promise:
+
+```javascript
+// Creating a Promise
+const fetchData = () => {
+  return new Promise((resolve, reject) => {
+    // Simulate an asynchronous operation, e.g., fetching data from a server
+    setTimeout(() => {
+      const data = { id: 1, name: 'Example' };
+      if (data) {
+        resolve(data); // Operation succeeded
+      } else {
+        reject('Data not found'); // Operation failed
+      }
+    }, 2000); // Simulated delay of 2 seconds
+  });
+};
+
+// Using the Promise
+fetchData()
+  .then(result => {
+    console.log('Data:', result);
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });
+```
+
+### 5. Prototype
+
+In JavaScript, a prototype is an object that is associated with every function and object by default. Objects in JavaScript are instances of constructor functions, and these objects inherit properties and methods from their constructor's prototype. Understanding prototypes is essential for understanding inheritance and object-oriented programming in JavaScript.
+
+Here are some key points about prototypes in JavaScript:
+
+1. **Prototype Chain**: Each object in JavaScript has a prototype, and this forms a chain of prototypes. When you access a property or method on an object, JavaScript first looks for that property/method on the object itself. If it doesn't find it, it continues searching up the prototype chain until it either finds the property/method or reaches the top of the chain (the `Object.prototype`).
+
+2. **`__proto__` Property**: Each object has a `__proto__` property that points to its prototype. You can access an object's prototype using `object.__proto__`, but it's recommended to use the `Object.getPrototypeOf(object)` method to do so.
+
+3. **`prototype` Property in Functions**: Constructor functions have a `prototype` property. When you create an object using a constructor function with the `new` keyword, the object's `__proto__` property is set to the constructor function's `prototype`. This establishes a link between the object and its constructor's prototype.
+
+Here's a simple example to illustrate prototypes in JavaScript:
+
+```javascript
+// Constructor function
+function Person(name) {
+  this.name = name;
+}
+
+// Adding a method to the prototype
+Person.prototype.sayHello = function() {
+  console.log(`Hello, my name is ${this.name}`);
+};
+
+// Creating instances of the Person constructor
+const person1 = new Person('Alice');
+const person2 = new Person('Bob');
+
+// Accessing the method via prototype
+person1.sayHello(); // Output: Hello, my name is Alice
+person2.sayHello(); // Output: Hello, my name is Bob
+
+// Checking the prototype chain
+console.log(Object.getPrototypeOf(person1) === Person.prototype); // true
+console.log(Object.getPrototypeOf(Person.prototype) === Object.prototype); // true
+```
+
+In this example:
+
+- We define a `Person` constructor function and add a `sayHello` method to its prototype.
+
+- When we create instances of `Person` (e.g., `person1` and `person2`), they inherit the `sayHello` method from the `Person.prototype`.
+
+- We use `Object.getPrototypeOf` to access the prototypes of objects and check the prototype chain.
+
+Prototypes play a crucial role in JavaScript's object-oriented programming model. They enable the sharing of methods and properties among objects, leading to efficient memory usage and code reuse. Understanding how prototypes work is essential for mastering JavaScript's object-oriented features and inheritance patterns.
+
+
+
+
+
+
 
