@@ -190,3 +190,90 @@ Service Workers have incredible potential to transform web applications into ful
     Answer: The Web App Manifest is a JSON file that provides metadata about a PWA, such as its name, icons, start URL, display mode, and theme colors. It is essential for PWAs as it allows browsers to recognize the app as installable and enables a more native-like experience when the user adds the app to their home screen or app drawer.
 
 Remember that interview questions may vary based on the interviewer's preferences and the job position you are applying for. Make sure to prepare thoroughly and understand the concepts behind PWAs and Service Workers to answer questions confidently.
+
+### Service Worker
+
+A Service Worker is a script that runs in the background of a web application, separate from the web page, and can intercept and cache network requests, among other things. It's commonly used for implementing features like offline support and push notifications. Below is a basic example of a Service Worker in JavaScript:
+
+```javascript
+// service-worker.js
+
+// Define a cache name for storing assets
+const cacheName = 'my-cache-v1';
+
+// List of assets to be cached
+const assetsToCache = [
+  '/',
+  '/index.html',
+  '/styles.css',
+  '/app.js',
+  '/images/logo.png',
+];
+
+// Install event: Cache assets
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(cacheName).then((cache) => {
+      return cache.addAll(assetsToCache);
+    })
+  );
+});
+
+// Activate event: Clean up old caches
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames.map((name) => {
+          if (name !== cacheName) {
+            return caches.delete(name);
+          }
+        })
+      );
+    })
+  );
+});
+
+// Fetch event: Serve cached assets or fetch from the network
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then((response) => {
+      return response || fetch(event.request);
+    })
+  );
+});
+```
+
+In this example:
+
+1. We define a Service Worker script (`service-worker.js`) that caches specified assets (HTML, CSS, JavaScript, images) when it's installed.
+
+2. In the `install` event, we open a cache called `my-cache-v1` and add the defined assets to it.
+
+3. In the `activate` event, we remove old caches to ensure that we're only using the latest version of our cache.
+
+4. In the `fetch` event, we intercept network requests and serve assets from the cache if they exist there, or we fetch them from the network if not.
+
+To use this Service Worker in your web application:
+
+1. In your HTML file, register the Service Worker by including the following code:
+
+```html
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(function(registration) {
+        console.log('Service Worker registered with scope:', registration.scope);
+      })
+      .catch(function(error) {
+        console.error('Service Worker registration failed:', error);
+      });
+  }
+</script>
+```
+
+2. Make sure that the Service Worker script (`service-worker.js`) is in the root directory of your web application.
+
+3. When you load your web application, the Service Worker will be registered and start caching assets. It will intercept fetch requests and serve cached assets when available, providing offline support and potentially faster page loads on subsequent visits.
+
+Remember that Service Workers come with considerations related to caching strategies, updating caches, and handling different types of requests. The example provided is a basic introduction, and in real-world scenarios, you may need to implement more advanced features and error handling.
