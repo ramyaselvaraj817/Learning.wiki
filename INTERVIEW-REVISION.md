@@ -8189,3 +8189,55 @@ Here are some of the key components typically found in a React toolchain:
     - For production deployments, you may use tools like Babel plugins and Webpack optimizations to minimize and compress your code, as well as optimize asset loading for better performance.
 
 The specific tools and configurations you choose for your React toolchain can vary based on your project's requirements and your personal preferences. Creating an efficient and productive toolchain can significantly enhance the development experience and the quality of your React applications.
+
+
+
+## JS
+
+1. JSON data array with `name` and `age` properties, filter the items based on the age condition, and then display the filtered items in an HTML page using JavaScript. Here's a complete example:
+
+**HTML:**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter and Display JSON Data</title>
+</head>
+<body>
+    <h1>People Under 26</h1>
+    <ul id="people-list"></ul>
+
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+**JavaScript (`script.js`):**
+
+```javascript
+// Sample JSON data
+const jsonData = [
+    { name: 'Alice', age: 24 },
+    { name: 'Bob', age: 28 },
+    { name: 'Charlie', age: 22 },
+    { name: 'David', age: 30 },
+    { name: 'Eve', age: 25 },
+];
+
+// Filter items with age less than 26
+const filteredData = jsonData.filter(item => item.age < 26);
+
+// Get the UL element to display the filtered data
+const peopleList = document.getElementById('people-list');
+
+// Display the filtered data in the HTML
+filteredData.forEach(item => {
+    const listItem = document.createElement('li');
+    listItem.textContent = `${item.name}, Age: ${item.age}`;
+    peopleList.appendChild(listItem);
+});
+```
+
