@@ -5,6 +5,12 @@ Ameriprise has a long history that dates back to 1894 when it was founded as Inv
 Ameriprise offers a comprehensive suite of financial services, including financial planning, wealth management, retirement planning, investment management, insurance, and estate planning.
 In 2005, it officially adopted the name Ameriprise Financial, Inc.
 
+values
+
+Client focused.
+Integrity always.
+Excellence in all we do.
+Respect for individuals and for the communities where we live and work.
 
 
 ### Optum
