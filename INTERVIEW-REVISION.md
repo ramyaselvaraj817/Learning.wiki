@@ -10091,6 +10091,44 @@ In React, type checking can help catch bugs and ensure that your components rece
 
 Using one or more of these approaches, you can ensure type checking in your React application, improving code quality and reducing runtime errors related to incorrect data types in component props. Choose the method that best fits your project's requirements and development stack.
 
+### Remove duplicates
+
+A simple way to remove duplicates in a string is to loop through the string characters and construct a new string by adding each character only if it hasn't been added before. Here's a basic JavaScript function to achieve this:
+
+```javascript
+function removeDuplicatesFromString(inputString) {
+  let result = '';
+
+  for (let i = 0; i < inputString.length; i++) {
+    if (result.indexOf(inputString[i]) === -1) {
+      result += inputString[i];
+    }
+  }
+
+  return result;
+}
+
+// Example usage:
+const inputString = 'programming';
+const result = removeDuplicatesFromString(inputString);
+console.log(result); // Output: "progamin"
+```
+
+In this code:
+
+1. We initialize an empty string `result` to store the characters from the input string without duplicates.
+
+2. We loop through each character of the input string using a `for` loop.
+
+3. Inside the loop, we check if the current character (`inputString[i]`) is not already present in the `result` string. We use the `indexOf` method to check for the character's presence.
+
+4. If the character is not found in the `result` string (`indexOf` returns -1), we add it to the `result` string.
+
+5. Finally, we return the `result` string, which contains the characters of the input string without duplicates.
+
+This approach removes duplicate characters while preserving the order of characters in the original string.
+
+
 ### web workers / service workers
 ### HOC example
 ### Context Api
