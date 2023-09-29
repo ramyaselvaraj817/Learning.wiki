@@ -396,3 +396,7 @@ These methods provide powerful ways to control the execution context and argumen
 
 
 * react counter component
+* useEffect - updates state and dependency array - how to handle this
+* security issue with onclick event handler
+* newsletters , 
+* click event in javascript
