@@ -10128,6 +10128,37 @@ In this code:
 
 This approach removes duplicate characters while preserving the order of characters in the original string.
 
+### triangle using html, css
+
+Creating a triangle using HTML and CSS can be achieved by using borders of a transparent square container and then hiding one or more of the borders to form a triangle. Here's how to create a simple triangle pointing upwards:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .triangle {
+      width: 0;
+      height: 0;
+      border-left: 50px solid transparent; /* Half of the desired width */
+      border-right: 50px solid transparent; /* Half of the desired width */
+      border-bottom: 100px solid blue; /* Desired height and color */
+    }
+  </style>
+</head>
+<body>
+  <div class="triangle"></div>
+</body>
+</html>
+```
+
+In this example:
+
+- We create a container `div` with the class `triangle`.
+- We set the width and height of the container to 0, creating an invisible square.
+- To create an upward-pointing triangle, we define two transparent borders (left and right) equal to half of the desired width and a solid colored border (bottom) equal to the desired height and color.
+
+You can customize the size and color of the triangle by adjusting the `border` properties' values accordingly.
 
 ### web workers / service workers
 ### HOC example
