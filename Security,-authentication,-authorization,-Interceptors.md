@@ -61,15 +61,32 @@ const Login = () => {
 export default Login;
 ```
 
-In this example:
+```jsx
+// Example fetch call with authorization header
+const token = getAuthToken(); // Function to retrieve the token
+const url = '/api/protected-resource';
 
-1. The `Login` component handles user input for a username and password.
-2. When the "Login" button is clicked, the `handleLogin` function sends a POST request to `/api/login` with the provided credentials.
-3. If the server responds with a successful status code (e.g., 200), it means the authentication was successful, and the authentication token is extracted from the response JSON.
-4. The token is typically stored securely, such as in an HttpOnly cookie or local storage. In this example, it's logged to the console for demonstration purposes.
-5. If the authentication fails (e.g., due to incorrect credentials or other reasons), an error message is logged.
+fetch(url, {
+  method: 'GET',
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+})
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error('Unauthorized');
+    }
+    return response.json();
+  })
+  .then((data) => {
+    // Process the response data
+  })
+  .catch((error) => {
+    // Handle unauthorized access or other errors
+  });
 
-Please note that this is a simplified example. In a real-world application, you would need to implement server-side authentication logic, user management, and token generation on your server. Additionally, consider using libraries like Axios or Redux for handling HTTP requests and state management in a more organized manner.
+
+```
 
 LocalStorage, Cookies, and Session Storage are all client-side storage mechanisms available in web browsers, but they serve different purposes and have varying levels of security. When it comes to storing user roles in a React application for authentication and authorization, the choice depends on your specific use case and security requirements:
 
