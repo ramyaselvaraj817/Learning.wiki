@@ -260,6 +260,139 @@ Array.prototype.myFilter = function(callbackFn) {
 }
 
 ```
+### Reduce
+
+```jsx
+
+Array.prototype.myReduce= function(callbackFn, initialValue) {
+  var accumulator = initialValue;
+for (var i = 0; i < this.length; i++) {
+    if (accumulator !== undefined) {
+      accumulator = callbackFn.call(undefined, accumulator, this[i],   i, this);
+    } else {
+      accumulator = this[i];
+    }
+  }
+  return accumulator;
+}
+
+```
+
+### ForEach
+
+```jsx
+
+Array.prototype.myForEach = function(callbackFn, context) {
+
+  for (var i = 0; i < this.length; i++) { 
+     /* call the callback function for every value of this array with the context provided
+     */
+    callbackFn.call(context, this[i], i, this));
+  }
+}
+
+```
+
+### call, apply, Bind
+
+In JavaScript, `call`, `apply`, and `bind` are three methods that allow you to manipulate the `this` value of a function and pass arguments in different ways. They are often used for function invocation and context manipulation. Here's an in-depth explanation of each method with multiple examples:
+
+**1. `call` Method:**
+
+The `call` method is used to invoke a function with a specified `this` value and individual arguments. It takes the context (the value of `this`) as its first argument and any additional arguments as separate parameters.
+
+```javascript
+function greet(message) {
+  console.log(`${message}, ${this.name}`);
+}
+
+const person = { name: 'John' };
+
+greet.call(person, 'Hello'); // Output: Hello, John
+```
+
+In this example, we use `call` to invoke the `greet` function with the `person` object as the `this` context and pass the message as an argument.
+
+**2. `apply` Method:**
+
+The `apply` method is similar to `call`, but it takes an array-like or iterable object as its second argument, where each element of the array corresponds to an argument of the function.
+
+```javascript
+function introduce(age, occupation) {
+  console.log(`I'm ${this.name}, ${age} years old, and I work as a ${occupation}.`);
+}
+
+const personInfo = [30, 'software engineer'];
+
+introduce.apply(person, personInfo); // Output: I'm John, 30 years old, and I work as a software engineer.
+```
+
+In this example, we use `apply` to pass the `personInfo` array as arguments to the `introduce` function.
+
+**3. `bind` Method:**
+
+The `bind` method is used to create a new function with a fixed `this` value and, optionally, pre-set arguments. It doesn't invoke the function immediately but returns a new function that you can call later.
+
+```javascript
+function sayHello() {
+  console.log(`Hello, ${this.name}`);
+}
+
+const person = { name: 'John' };
+const greet = sayHello.bind(person);
+
+greet(); // Output: Hello, John
+```
+
+In this example, we use `bind` to create a new function `greet` with `person` as the fixed `this` value. When we call `greet()`, it invokes `sayHello` with the `person` context.
+
+**Use Cases and Differences:**
+
+- `call` and `apply` are used for immediate function invocation, with the primary difference being in how arguments are passed.
+
+- `bind` is used for creating a new function with a fixed `this` value and optional pre-set arguments. This is helpful when you want to reuse a function with a specific context.
+
+**Examples:**
+
+Here are more examples to illustrate their usage:
+
+**Using `call` and `apply` with Built-in Functions:**
+
+```javascript
+const numbers = [1, 2, 3, 4, 5];
+
+// Find the maximum value in an array using Math.max
+const max1 = Math.max.call(null, ...numbers); // Using call
+const max2 = Math.max.apply(null, numbers);    // Using apply
+
+console.log(max1); // Output: 5
+console.log(max2); // Output: 5
+```
+
+**Using `bind` for Event Handlers:**
+
+```javascript
+class Button {
+  constructor(label) {
+    this.label = label;
+    this.onClick = this.onClick.bind(this); // Bind the method to the instance
+  }
+
+  onClick() {
+    console.log(`Button "${this.label}" clicked`);
+  }
+}
+
+const button1 = new Button('OK');
+const button2 = new Button('Cancel');
+
+document.getElementById('ok-button').addEventListener('click', button1.onClick);
+document.getElementById('cancel-button').addEventListener('click', button2.onClick);
+```
+
+In this example, we bind the `onClick` method to each instance of the `Button` class to ensure it maintains the correct `this` context when used as an event handler.
+
+These methods provide powerful ways to control the execution context and arguments of functions in JavaScript, enhancing code reusability and flexibility.
 
 
 * react counter component
