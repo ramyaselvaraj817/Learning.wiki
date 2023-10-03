@@ -2386,6 +2386,95 @@ This approach allows you to render nested structures of objects using recursion 
 
 ### React UseFetch hook
 
+### Get post axios, fetch
+
+You can use `async/await` syntax to make your code cleaner and easier to read when dealing with asynchronous operations like HTTP requests using `fetch` and Axios. Here's how you can rewrite the previous code snippets using `async/await`:
+
+**Using `async/await` with Fetch API:**
+
+```javascript
+// GET Request with Fetch and async/await
+async function fetchPost() {
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+    const data = await response.json();
+    console.log('GET Request with Fetch and async/await:', data);
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+// POST Request with Fetch and async/await
+async function postNewData() {
+  const postData = {
+    title: 'foo',
+    body: 'bar',
+    userId: 1
+  };
+
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(postData)
+    });
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+    const data = await response.json();
+    console.log('POST Request with Fetch and async/await:', data);
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+// Call the functions
+fetchPost();
+postNewData();
+```
+
+**Using `async/await` with Axios:**
+
+```javascript
+const axios = require('axios'); // Node.js environment
+
+// GET Request with Axios and async/await
+async function axiosGet() {
+  try {
+    const response = await axios.get('https://jsonplaceholder.typicode.com/posts/1');
+    console.log('GET Request with Axios and async/await:', response.data);
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+// POST Request with Axios and async/await
+async function axiosPost() {
+  const postData = {
+    title: 'foo',
+    body: 'bar',
+    userId: 1
+  };
+
+  try {
+    const response = await axios.post('https://jsonplaceholder.typicode.com/posts', postData);
+    console.log('POST Request with Axios and async/await:', response.data);
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+// Call the functions
+axiosGet();
+axiosPost();
+```
+
+In these examples, we use `async` functions (`fetchPost`, `postNewData`, `axiosGet`, `axiosPost`) to encapsulate the asynchronous operations, and we `await` the results of those operations. This makes the code more readable and easier to understand. Error handling is also done in a more structured way using `try/catch` blocks.
 
 ## 24. Testing:
 
