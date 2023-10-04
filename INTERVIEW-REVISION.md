@@ -4220,6 +4220,13 @@ Certainly! Here's a list of possible interview questions for a senior developer 
 
 **HTML5 Features:**
 
+If you don't provide the `<!DOCTYPE html>` declaration at the beginning of your HTML document, it can lead to a few potential issues and inconsistencies in how your web page is interpreted by web browsers:
+
+###  **Quirks Mode**: 
+Browsers have different rendering modes, often referred to as "quirks mode" and "standards mode." The presence or absence of a doctype declaration determines the rendering mode. Without a doctype declaration, most browsers will enter quirks mode, which emulates the rendering behavior of older browsers.
+
+   - In quirks mode, browsers may interpret certain CSS and HTML features differently, potentially causing layout and rendering inconsistencies.
+
 4. **What are some key features introduced in HTML5 compared to previous HTML versions?**
 
    - HTML5 introduced several significant features and improvements, including:
