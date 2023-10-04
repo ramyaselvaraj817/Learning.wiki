@@ -394,6 +394,173 @@ In this example, we bind the `onClick` method to each instance of the `Button` c
 
 These methods provide powerful ways to control the execution context and arguments of functions in JavaScript, enhancing code reusability and flexibility.
 
+### dropdown and table
+ code for a React functional component setup with a parent component that includes child and dropdown components. The child component will display state name and population in a table, and the dropdown will display years fetched from an API. The child component will update its display based on the selected year from the dropdown:
+
+```javascript
+import React, { useState, useEffect } from 'react';
+
+// ChildComponent to display state name and population
+const ChildComponent = ({ stateData }) => {
+  return (
+    <div>
+      <h2>State Population Data</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>State</th>
+            <th>Population</th>
+          </tr>
+        </thead>
+        <tbody>
+          {stateData.map((stateInfo, index) => (
+            <tr key={index}>
+              <td>{stateInfo.stateName}</td>
+              <td>{stateInfo.population}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+// DropdownComponent to select years
+const DropdownComponent = ({ years, onYearChange }) => {
+  const handleDropdownChange = (e) => {
+    const selectedYear = e.target.value;
+    onYearChange(selectedYear);
+  };
+
+  return (
+    <div>
+      <label>Select Year: </label>
+      <select onChange={handleDropdownChange}>
+        {years.map((year) => (
+          <option key={year} value={year}>
+            {year}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+};
+
+// Parent component
+const App = () => {
+  const [data, setData] = useState([]); // State to hold the data fetched from the API
+  const [selectedYear, setSelectedYear] = useState(''); // State to hold the selected year from the dropdown
+
+  useEffect(() => {
+    // Fetch data from your API when the component mounts
+    // Replace 'your-api-endpoint' with your actual API endpoint
+    fetch('your-api-endpoint')
+      .then((response) => response.json())
+      .then((data) => setData(data))
+      .catch((error) => console.error('Error fetching data:', error));
+  }, []);
+
+  const handleYearChange = (selectedYear) => {
+    setSelectedYear(selectedYear);
+  };
+
+  const filteredStateData =
+    selectedYear === ''
+      ? [] // No year selected yet
+      : data.filter((entry) => entry.year === selectedYear);
+
+  return (
+    <div>
+      <h1>State Population Data</h1>
+      <DropdownComponent years={data.map((entry) => entry.year)} onYearChange={handleYearChange} />
+      <ChildComponent stateData={filteredStateData} />
+    </div>
+  );
+};
+
+export default App;
+```
+
+This code sets up a React application with a parent component (`App`) that includes a child component (`ChildComponent`) to display state data and a dropdown component (`DropdownComponent`) for year selection. The parent component fetches data from an API, and the child component displays the selected state data based on the chosen year from the dropdown.
+
+### Enable tree shaking
+
+Tree shaking is a feature in Webpack that allows you to eliminate unused code (or dead code) from your JavaScript bundles. This optimization helps reduce the size of your bundle, resulting in faster load times for your web application. To implement tree shaking in Webpack, follow these steps:
+
+1. **Use ES6 Modules**: Ensure that you are using ES6 modules (`import` and `export` statements) in your code. Tree shaking works most effectively with ES6 modules because they have clear dependencies that Webpack can analyze.
+
+2. **Install Necessary Dependencies**:
+   You'll need Webpack and Babel (with the appropriate presets) to set up tree shaking. If you haven't already, you can install them using npm or yarn:
+
+   ```bash
+   npm install webpack webpack-cli babel-loader @babel/core @babel/preset-env --save-dev
+   ```
+
+3. **Create or Update Webpack Configuration**:
+   In your `webpack.config.js` file, make sure you have the following configuration options:
+
+   ```javascript
+   module.exports = {
+     // ...
+     mode: 'production', // Ensure Webpack is in production mode
+     optimization: {
+       usedExports: true, // Enable tree shaking
+     },
+     // ...
+     module: {
+       rules: [
+         {
+           test: /\.js$/,
+           exclude: /node_modules/,
+           use: {
+             loader: 'babel-loader',
+             options: {
+               presets: ['@babel/preset-env'],
+             },
+           },
+         },
+       ],
+     },
+     // ...
+   };
+   ```
+
+   The `usedExports` option in the optimization section enables tree shaking. The `babel-loader` configuration ensures that Babel is used to transpile your code, allowing Webpack to work with ES6 modules.
+
+4. **Use `import` and `export` Appropriately**:
+   Ensure that you use `import` and `export` statements correctly in your JavaScript code. Export only what is necessary, and import only what you need.
+
+   For example, if you have a module like this:
+
+   ```javascript
+   // myModule.js
+   export const add = (a, b) => a + b;
+   export const subtract = (a, b) => a - b;
+   ```
+
+   Make sure you import only the functions you need in your application:
+
+   ```javascript
+   // main.js
+   import { add } from './myModule';
+
+   console.log(add(5, 3));
+   ```
+
+5. **Build Your Project**:
+   Run the Webpack build process to generate your optimized bundle:
+
+   ```bash
+   npx webpack
+   ```
+
+   By setting Webpack to production mode (`mode: 'production'`), it will perform tree shaking and optimize your code during the build process.
+
+6. **Review the Output**:
+   After building your project, you can check the output bundle (typically found in the `dist` directory) to see if tree shaking has successfully removed unused code. You should notice that the bundle size is smaller.
+
+Tree shaking is a powerful optimization technique, but it depends on how your code is structured and how you use imports and exports. Make sure to regularly review your bundled output to ensure that tree shaking is working as expected and that you're not importing unnecessary code.
+
 
 * react counter component
 * useEffect - updates state and dependency array - how to handle this
