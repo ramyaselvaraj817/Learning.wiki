@@ -1,4 +1,4 @@
-To create a React project where one component fetches data from the API and other components display the data in a table format and a dropdown for selecting years, you can follow these steps:
+### To create a React project where one component fetches data from the API and other components display the data in a table format and a dropdown for selecting years, you can follow these steps:
 
  Set up your project structure with the following components:
 
