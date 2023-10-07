@@ -43,3 +43,9 @@ import Link from "next/link"
 
 * Server side Rendering -> Static ( at build time ) / Dynamic ( at request time )
 
+### Tailwind
+
+** padding** - p-[number], px-[number], py-[number]
+** margin** - m-[number], mx-[number], my-[number]
+** text-xl, text-sm **
+** text-center**
