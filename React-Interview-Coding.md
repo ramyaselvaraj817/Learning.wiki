@@ -120,3 +120,154 @@ export default YearDropdown;
 ```
 
 In this code, we first fetch the data from the API in the `App` component and extract unique years from it. The `YearDropdown` component displays the unique years in a dropdown, and the `DataTable` component filters the data based on the selected year and displays it in a table. The initial selected year is set to the first available year in the data.
+ 
+### 2. Display Nested Tree Data with style
+
+```jsx
+import React, { useState, useEffect } from "react";
+
+const DisplayNestedTree = ({ data, depth }) => {
+  const [expanded, setIsExpanded] = useState(false);
+  return (
+    <ul style={{ paddingLeft: `${depth * 20}px` }}>
+      {data.map((item, index) => (
+        <>
+          <button
+            onClick={() => setIsExpanded(!expanded)}
+            style={{ cursor: "pointer" }}
+          >
+            <li key={index}>
+              {item.children.length > 0 && "+"}
+              {item.name}
+            </li>
+          </button>
+          <div>
+            {expanded && item.children.length > 0 && (
+              <DisplayNestedTree data={item.children} depth={depth + 1} />
+            )}
+          </div>
+        </>
+      ))}
+    </ul>
+  );
+};
+
+const NestedTree = () => {
+  const nestedObj = {
+    name: "Root",
+    children: [
+      {
+        name: "Node 1",
+        children: [
+          {
+            name: "Node 1.1",
+            children: [
+              {
+                name: "Node 1.1.1",
+                children: [],
+              },
+              {
+                name: "Node 1.1.2",
+                children: [],
+              },
+            ],
+          },
+          {
+            name: "Node 1.2",
+            children: [],
+          },
+        ],
+      },
+      {
+        name: "Node 2",
+        children: [
+          {
+            name: "Node 2.1",
+            children: [],
+          },
+        ],
+      },
+    ],
+  };
+
+  const [data, setData] = useState(nestedObj);
+
+  return <DisplayNestedTree data={data.children} depth={1} />;
+};
+
+```
+
+### 3. Display nested data structure without styles
+
+```jsx
+import React, { useState, useEffect } from "react";
+
+const DisplayChildren = ({ items }) => {
+  return (
+    <div>
+      {items.map((item) => (
+        <div key={Math.random()}>
+          {item.name}
+          {item.children && <DisplayChildren items={item.children} />}
+        </div>
+      ))}
+    </div>
+  );
+};
+const TreeNew = () => {
+  const nestedData = [
+    {
+      name: "tree1",
+      children: [
+        {
+          name: "childrecord1",
+          children: [
+            {
+              name: "nestedChild1",
+            },
+          ],
+        },
+        {
+          name: "childrecord2",
+          children: [
+            {
+              name: "nestedChild2",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: "tree2",
+      children: [
+        {
+          name: "childrecord1.1",
+          children: [
+            {
+              name: "nestedChild1.1",
+            },
+          ],
+        },
+        {
+          name: "childrecord2.1",
+          children: [
+            {
+              name: "nestedChild2.1",
+            },
+          ],
+        },
+      ],
+    },
+  ];
+
+  return (
+    <div>
+      {nestedData.map((entry) => (
+        <DisplayChildren key={Math.random()} items={entry.children} />
+      ))}
+    </div>
+  );
+};
+
+export default TreeNew;
+```
