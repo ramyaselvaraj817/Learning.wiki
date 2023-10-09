@@ -518,3 +518,71 @@ To add themes to a React project and share them via `useContext`, and to style t
    In this example, the `StyledComponent` uses the `theme` provided by `styled-components` to apply the appropriate styles based on the current theme.
 
 Now you have themes and styling applied to your React components and the entire page using the `ThemeProvider` and `styled-components`. You can toggle themes by calling the `toggleTheme` function from the context.
+
+### 7. Modal component
+
+To create a reusable Modal component in React, you can define a functional component that accepts props for customization. Here's an example of a reusable Modal component:
+
+```jsx
+import React, { useState } from 'react';
+import './Modal.css'; // Import your CSS for styling the modal
+
+function Modal({ isOpen, onClose, title, children }) {
+  return (
+    <>
+      {isOpen && (
+        <div className="modal-overlay">
+          <div className="modal">
+            <div className="modal-header">
+              <h2>{title}</h2>
+              <button className="modal-close" onClick={onClose}>
+                &times;
+              </button>
+            </div>
+            <div className="modal-content">{children}</div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export default Modal;
+```
+
+To use this reusable Modal component in your application, import it and include it where needed, passing the necessary props:
+
+```jsx
+import React, { useState } from 'react';
+import Modal from './Modal';
+
+function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
+
+  return (
+    <div>
+      <button onClick={openModal}>Open Modal</button>
+      <Modal
+        isOpen={isModalOpen}
+        onClose={closeModal}
+        title="My Modal"
+      >
+        <p>This is the content of the modal.</p>
+        <button onClick={closeModal}>Close</button>
+      </Modal>
+    </div>
+  );
+}
+
+export default App;
+```
+
+In this example, we use the Modal component by passing the `isOpen`, `onClose`, and `title` props, as well as the content as children. The modal can be controlled by the `isModalOpen` state and closed using the `closeModal` function.
