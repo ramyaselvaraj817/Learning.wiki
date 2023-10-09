@@ -271,3 +271,111 @@ const TreeNew = () => {
 
 export default TreeNew;
 ```
+
+### 4. useDebounce
+
+### InputDelay component
+
+```jsx
+import React, { useState, useEffect } from "react";
+import useDebounce from "./useDebounce";
+
+const InputDelay = () => {
+  const [value, setValue] = useState("");
+  const debouncedInput = useDebounce(value);
+
+  const handleInputChange = (event) => {
+    setValue(event.target.value);
+  };
+
+  useEffect(() => {
+    console.log(`Debounced Input: ${JSON.stringify(debouncedInput)}`);
+  }, [debouncedInput]);
+
+  return (
+    <>
+      <label htmlFor="textInput">Search </label>
+      <input
+        style={{ padding: `5px` }}
+        id="textInput"
+        type="text"
+        placeholder="write here.."
+        onChange={handleInputChange}
+      />
+    </>
+  );
+};
+
+export default InputDelay;
+
+```
+
+### useDebounce
+
+```jsx
+
+import React, { useState, useEffect } from "react";
+
+const useDebounce = (input, delay = 1000) => {
+  const [debouncedValue, setDebouncedValue] = useState(input);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedValue(input), delay);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [input, delay]);
+
+  return debouncedValue;
+};
+export default useDebounce;
+
+```
+
+### 5. Multi dropdown
+
+```jsx
+import React, { useState } from "react";
+
+const countries = [
+  { name: "India", value: "IN", cities: ["Delhi", "Mumbai"] },
+  { name: "Pak", value: "PK", cities: ["Lahore", "Karachi"] },
+  { name: "Bangladesh", value: "BG", cities: ["Dhaka", "Chittagong"] },
+];
+
+const MultiDropdown = () => {
+  const [countriesData, setCountriesData] = useState(countries);
+  const [selectedCountry, setSelectedCountry] = useState(null);
+
+  const handleCountryChange = (event) => {
+    setSelectedCountry(event.target.value);
+    console.log(event.target.value);
+  };
+
+  return (
+    <>
+      <select onChange={handleCountryChange}>
+        {countriesData.map((country) => (
+          <option key={country.value} value={country.value}>
+            {country.name}
+          </option>
+        ))}
+      </select>
+
+      {selectedCountry && (
+        <select>
+          {countriesData
+            .filter((country) => country.value === selectedCountry)[0]
+            .cities?.map((city, index) => (
+              <option key={index}>{city}</option>
+            ))}
+        </select>
+      )}
+    </>
+  );
+};
+
+export default MultiDropdown;
+
+
+```
