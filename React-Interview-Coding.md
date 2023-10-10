@@ -913,3 +913,9 @@ function ProgressBar() {
 export default ProgressBar;
 ```
 
+### 13. Timer component
+### 14. Star rating
+### 15. Search and filter 
+### 16. Infinite nested comments
+### 17. Todo App
+### 18. 
