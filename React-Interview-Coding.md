@@ -586,3 +586,330 @@ export default App;
 ```
 
 In this example, we use the Modal component by passing the `isOpen`, `onClose`, and `title` props, as well as the content as children. The modal can be controlled by the `isModalOpen` state and closed using the `closeModal` function.
+
+### 8. Modal with Portal
+
+Using portals in React is particularly useful when creating modals because it allows you to render the modal content outside the normal component hierarchy while still maintaining the desired behavior and styling. Here's an example of how to create a simple modal using portals in React:
+
+1. **Create a Modal Component**:
+
+   First, create a Modal component that will be used to display the modal content. This component should accept props for controlling its visibility and content.
+
+   ```jsx
+   import React from 'react';
+   import ReactDOM from 'react-dom';
+
+   const Modal = ({ isOpen, onClose, children }) => {
+     if (!isOpen) return null;
+
+     return ReactDOM.createPortal(
+       <div className="modal-overlay">
+         <div className="modal">
+           <button className="modal-close" onClick={onClose}>&times;</button>
+           {children}
+         </div>
+       </div>,
+       document.getElementById('modal-root')
+     );
+   };
+
+   export default Modal;
+   ```
+
+   In this example, the Modal component accepts the `isOpen` prop to control its visibility, an `onClose` prop to handle closing the modal, and the modal content as `children`. It uses `ReactDOM.createPortal` to render the modal content into a separate DOM element with the id `'modal-root'`.
+
+2. **Create a Root Element for the Modal**:
+
+   In your HTML file (e.g., `public/index.html`), create a root element with the id `'modal-root'`. This is where the modal content will be rendered.
+
+   ```html
+   <div id="modal-root"></div>
+   ```
+
+### 9. Pagination
+
+Creating a pagination component in React is a common task when dealing with large sets of data. Here, I'll show you how to create a basic pagination component using sample API data. For this example, I'll use the `jsonplaceholder.typicode.com` API, which provides sample data.
+
+First, make sure you have React installed in your project. If not, you can create a new React app using Create React App or set up a React project manually.
+
+1. **Fetch Sample Data**:
+
+   Fetch sample data from an API using `fetch` or any HTTP client library. Here's an example using `fetch`:
+
+   ```javascript
+   // Sample API URL
+   const apiUrl = 'https://jsonplaceholder.typicode.com/posts';
+
+   // Fetch data from the API
+   async function fetchSampleData() {
+     try {
+       const response = await fetch(apiUrl);
+       const data = await response.json();
+       return data;
+     } catch (error) {
+       console.error('Error fetching data:', error);
+       return [];
+     }
+   }
+   ```
+
+2. **Create Pagination Component**:
+
+   Create a Pagination component that takes the fetched data and renders it based on the current page and items per page. Here's a simple example of a Pagination component:
+
+   ```jsx
+   import React, { useEffect, useState } from 'react';
+
+   function Pagination() {
+     const [data, setData] = useState([]);
+     const [currentPage, setCurrentPage] = useState(1);
+     const [itemsPerPage] = useState(10);
+
+     useEffect(() => {
+       async function fetchData() {
+         const sampleData = await fetchSampleData();
+         setData(sampleData);
+       }
+       fetchData();
+     }, []);
+
+     // Calculate the current data to display based on the current page and items per page
+     const indexOfLastItem = currentPage * itemsPerPage;
+     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+     const currentData = data.slice(indexOfFirstItem, indexOfLastItem);
+
+     // Handle page change
+     const paginate = (pageNumber) => {
+       setCurrentPage(pageNumber);
+     };
+
+     return (
+       <div>
+         <ul>
+           {currentData.map((item) => (
+             <li key={item.id}>{item.title}</li>
+           ))}
+         </ul>
+         <ul className="pagination">
+           {Array.from({ length: Math.ceil(data.length / itemsPerPage) }).map(
+             (_, index) => (
+               <li key={index} onClick={() => paginate(index + 1)}>
+                 {index + 1}
+               </li>
+             )
+           )}
+         </ul>
+       </div>
+     );
+   }
+
+   export default Pagination;
+   ```
+
+3. **Style the Pagination Component**:
+
+   Style the Pagination component as needed using CSS or a CSS-in-JS library.
+
+4. **Use the Pagination Component**:
+
+   Use the Pagination component within your main application component or page where you want to display the paginated data.
+
+   ```jsx
+   import React from 'react';
+   import Pagination from './Pagination';
+
+   function App() {
+     return (
+       <div>
+         <h1>Pagination Example</h1>
+         <Pagination />
+       </div>
+     );
+   }
+
+   export default App;
+   ```
+### 10. pagination with css
+
+```jsx
+import React, { useState, useEffect } from "react";
+
+const Pagination = () => {
+  const [data, setData] = useState([]);
+  const [itemsPerPage, setItemsPerPage] = useState(5);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    const rawData = await fetch("https://dummyjson.com/products");
+    const response = await rawData.json();
+    setData(response.products);
+
+    console.log(response.products);
+  };
+
+  const paginate = (index) => {
+    setCurrentPage(index);
+  };
+
+  const lastIndex = currentPage * itemsPerPage;
+  const firstIndex = lastIndex - itemsPerPage;
+  const currentData = data.slice(firstIndex, lastIndex);
+
+  return (
+    <div>
+      <h2>Pagination</h2>
+      <ul>
+        {currentData.map((item) => (
+          <li
+            key={item.id}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
+          >
+            <img
+              style={{ width: "200px", height: "150px" }}
+              src={item.images[0]}
+              alt={item.brand}
+            />
+            <p>{item.title}</p>
+          </li>
+        ))}
+      </ul>
+      <ul style={{ display: "flex", justifyContent: "center" }}>
+        {Array.from({ length: Math.ceil(data.length / itemsPerPage) }).map(
+          (_, index) => (
+            <li
+              style={{ padding: "10px", cursor: "pointer" }}
+              onClick={() => paginate(index + 1)}
+            >
+              {index + 1}
+            </li>
+          )
+        )}
+      </ul>
+    </div>
+  );
+};
+
+export default Pagination;
+
+
+```
+
+### 11. Progress bar
+
+To create a simple progress bar in JavaScript, you can use HTML, CSS, and JavaScript. Here's an example of how to create a basic progress bar that increments over time:
+
+HTML:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Progress Bar</title>
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <button onclick="startProgress()">Start Progress</button>
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+CSS (styles.css):
+
+```css
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 50px;
+}
+
+.progress-container {
+    width: 300px;
+    height: 20px;
+    background-color: #eee;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    background-color: #0073e6;
+    transition: width 0.3s;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #0073e6;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+```
+
+JavaScript (script.js):
+
+```javascript
+function startProgress() {
+    const progressBar = document.getElementById('progress-bar');
+    let width = 0;
+
+    const interval = setInterval(function () {
+        if (width >= 100) {
+            clearInterval(interval);
+        } else {
+            width++;
+            progressBar.style.width = width + '%';
+        }
+    }, 30);
+}
+```
+
+### 12. Progress Bar React
+
+In a React application, you can create a progress bar using state and a `setInterval` to update the progress over time. Here's a simple example of a progress bar component in React:
+
+```jsx
+import React, { useState, useEffect } from 'react';
+
+function ProgressBar() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (progress < 100) {
+        setProgress(progress + 1);
+      } else {
+        clearInterval(interval);
+      }
+    }, 50);
+
+    return () => clearInterval(interval);
+  }, [progress]);
+
+  return (
+    <div className="progress-container">
+      <div className="progress-bar" style={{ width: `${progress}%` }}>
+        {progress}%
+      </div>
+    </div>
+  );
+}
+
+export default ProgressBar;
+```
+
