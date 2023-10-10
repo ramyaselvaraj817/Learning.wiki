@@ -1,3 +1,7 @@
+# MUST SEE
+* [short answers](https://github.com/ramyaselvaraj817/interview/wiki/Short-answers-%E2%80%90-Interview)
+* [React Coding](https://github.com/ramyaselvaraj817/interview/wiki/React-Interview-Coding)
+* [Javascript coding](https://github.com/ramyaselvaraj817/interview/wiki/Javascript-coding-round)
 
 # React
 *  [React Overview](https://github.com/ramyaselvaraj817/interview/wiki/React-overview)
