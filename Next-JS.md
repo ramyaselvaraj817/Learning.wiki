@@ -45,7 +45,7 @@ import Link from "next/link"
 
 ### Tailwind
 
-** padding** - p-[number], px-[number], py-[number]
-** margin** - m-[number], mx-[number], my-[number]
-** text-xl, text-sm **
-** text-center**
+* ** padding** - p-[number], px-[number], py-[number]
+* ** margin** - m-[number], mx-[number], my-[number]
+* ** text-xl, text-sm **
+* ** text-center**
