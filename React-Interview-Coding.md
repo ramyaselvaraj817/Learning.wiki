@@ -915,7 +915,14 @@ export default ProgressBar;
 
 ### 13. Timer component
 ### 14. Star rating
-### 15. Search and filter 
+### 15. Search and filter  - typeahead and debounce
 ### 16. Infinite nested comments
 ### 17. Todo App
 ### 18. Infinite Scrolling
+### 19. Registration form - with name, password, date and other inputs - display the same
+### 20. Carousel in React 
+### 21. form Radio buton & checkbox - enable submit button only when both are enabled
+### 22. Input values should be printed to console using refs
+### 23. List of items given, create an input field and add button, able to add items to the existing list
+### 24. Higher order component 
+### 25 display title and body from https://jsonplaceholder.typicode.com/posts - input field and a filter button, should filter the post title
