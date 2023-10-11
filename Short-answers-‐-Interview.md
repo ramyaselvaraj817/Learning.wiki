@@ -4,7 +4,7 @@
 ### 3. class / functional - why
 ### 4. pass data from parent to child
 ### 5. controlled / uncontrolled component
-### 6. higher order component
+### 6. higher order component - example
 ### 7. Context
 ### 8. useEffect
 ### 9. custom hooks
@@ -38,7 +38,17 @@
 ### 37. optimize react app - steps
 ### 38. rules of hooks
 ### 39. prop drilling
-
+### 40. Link to route to another page
+### 41. super keyword in constructor
+### 42. how multiple stores are handled
+### 43. params passed in redux store
+### 44. how different timezones are handled in react
+### 45. can we have multiple render methods in react
+### 46. windows history in routing
+### 47. security in react
+### 48. optimization in react / how to improve performance
+### 49. How to prevent re renders in react
+### 50. 
 
 ## REDUX
 
@@ -60,7 +70,7 @@
 ## SEO
 
 ## HTML
-### 1. html5
+### 1. html5 / html
 ### 2. upload files in html - tags used
 ### 3. can we use lazyloading in html
 ### 4. What is <!DOCTYPE html>
@@ -75,7 +85,14 @@
 ### 10. what is character encoding in html
 ### 11. indexeddb in html
 ### 12. data-* attributes in html
-### 13. 
+### 13. add video in file
+### 14. display none, visibility hidden
+### 15. types of web storage in html5
+### 16. formatting tags
+### 17. layout elements
+### 18. difference between border and outline
+
+
 
 ## CSS
 
@@ -90,6 +107,14 @@
 ### 9. z index and uses
 ### 10. specificity in css
 ### 11. descendent, child, sibling, adjacent sibling
+### 12. difference between absolute and fixed
+### 13. how to make page responsive
+### 14. media query
+### 15. css selectors
+### 16. css preprocessor
+### 17. center align a div inside anoher div
+### 18. difference between flex vs grid
+
 
 
 
@@ -99,10 +124,10 @@
 
 ## JAVASCRIPT
 
-### 1. Array Methods, difference between map, filter, forEach
+### 1. Array Methods, difference between map, filter, forEach, filter, find, some, every, forEach
 ### 2. Callback function
 ### 3. Async function / await
-### 4. Spread, rest, destructure 
+### 4. Spread, rest, destructure, default - example 
 ### 5. Object oriented programming concepts
 ### 6. class, objects , ways to create object
 ### 7. polymorphism
@@ -112,12 +137,35 @@
 ### 11. promise
 ### 12. datatypes in JS
 ### 13. hoisting in JS
+### 14. closure
+### 15. shallow copy & deep copy
+### 16. call,apply,bind
+### 17. async defer
+### 18. what is anonymous function
+### 19. generators, use
+### 20. JS array method to add to 2nd and 4th element
+### 21. XHR
+### 22. where you can find session details in dev tools
+### 23. web storage used
+### 24. currying
+### 25. prototypal inheritance
+### 26. ways to merge array in javascript
+### 27. typeof null - object
+### 28. ways to shallow clone an object
+### 29. why null == undefined is true
+### 30 differences between arrow and regular functions
+### 31. this in javascript
+
+
 
 
 ## TYPESCRIPT
 ### 1. what is typescript, why it is used
 ### 2. 
+
 ## PWA
+### 1. what is PWA, how to implement
+
 ## ACCESSIBILITY
 ## DEPLOYMENT
 ## TESTING
@@ -127,6 +175,7 @@
 ### 3. what is RTL
 ### 4. cypress
 ### 5. integration testing
+### 6. how do you get element by classname
 
 ## NPM/YARN
 ## SECURITY/ AUTHENTICATION / AUTHORIZATION 
