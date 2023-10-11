@@ -7,7 +7,7 @@ Javascript coding round
 ### 5. Registration form 
 
 
-### 1. Polyfills
+### 1. Polyfills for promise, bind, forEach, map
 ### 2. Array to object
 In JavaScript, you can convert an array to an object using a loop or the `reduce()` method. The resulting object will have the array elements as values, with keys typically being indices or custom keys you specify. Here are examples of both methods:
 
