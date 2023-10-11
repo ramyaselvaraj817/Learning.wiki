@@ -356,4 +356,31 @@ function mergeArrays(arr1, arr2) {
 }
 
 ```
+### 21. Find duplicates in an array
 
+```jsx
+
+function findDuplicates(arr) {
+  const duplicates = {};
+  const result = [];
+
+  for (const item of arr) {
+    if (duplicates[item] === undefined) {
+      duplicates[item] = 1;
+    } else if (duplicates[item] === 1) {
+      result.push(item);
+      duplicates[item]++;
+    }
+  }
+
+  return result;
+}
+
+const myArray = [1, 2, 3, 2, 4, 5, 4, 6];
+const duplicateValues = findDuplicates(myArray);
+
+console.log(duplicateValues); // Output: [2, 4]
+
+
+
+```
