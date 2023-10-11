@@ -915,14 +915,420 @@ export default ProgressBar;
 
 ### 13. Timer component
 ### 14. Star rating
+You can create a simple star rating component in React using icons or CSS. Here's an example using CSS for a basic star rating component:
+
+```jsx
+import React, { useState } from 'react';
+import './StarRating.css'; // Import your CSS file
+
+function StarRating() {
+  const [rating, setRating] = useState(0);
+
+  const handleRatingClick = (value) => {
+    setRating(value);
+  };
+
+  return (
+    <div className="star-rating">
+      {[1, 2, 3, 4, 5].map((value) => (
+        <span
+          key={value}
+          className={`star ${value <= rating ? 'active' : ''}`}
+          onClick={() => handleRatingClick(value)}
+        >
+          &#9733; {/* Unicode character for a star */}
+        </span>
+      )}
+      <p>Your Rating: {rating} Stars</p>
+    </div>
+  );
+}
+
+export default StarRating;
+```
+
+Remember to create a CSS file (e.g., `StarRating.css`) to define the styles for the star rating component. Here's an example of what the CSS might look like:
+
+```css
+.star-rating {
+  display: flex;
+  align-items: center;
+}
+
+.star {
+  cursor: pointer;
+  font-size: 24px;
+  margin: 0 5px;
+}
+
+.star.active {
+  color: gold;
+}
+```
+
 ### 15. Search and filter  - typeahead and debounce
 ### 16. Infinite nested comments
 ### 17. Todo App
+
+Certainly! Here's a simple Todo app in React with add and delete functionality:
+
+```jsx
+import React, { useState } from 'react';
+
+function TodoApp() {
+  const [todos, setTodos] = useState([]);
+  const [newTodo, setNewTodo] = useState('');
+
+  const handleAddTodo = () => {
+    if (newTodo) {
+      setTodos([...todos, newTodo]);
+      setNewTodo('');
+    }
+  };
+
+  const handleDeleteTodo = (index) => {
+    const updatedTodos = todos.filter((_, i) => i !== index);
+    setTodos(updatedTodos);
+  };
+
+  return (
+    <div>
+      <h1>Simple Todo App</h1>
+      <div>
+        <input
+          type="text"
+          value={newTodo}
+          onChange={(e) => setNewTodo(e.target.value)}
+          placeholder="Add a new todo"
+        />
+        <button onClick={handleAddTodo}>Add</button>
+      </div>
+      <ul>
+        {todos.map((todo, index) => (
+          <li key={index}>
+            {todo}
+            <button onClick={() => handleDeleteTodo(index)}>Delete</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default TodoApp;
+```
+
+
 ### 18. Infinite Scrolling
 ### 19. Registration form - with name, password, date and other inputs - display the same
+
+Creating a complete registration form in React with multiple input fields is a multi-step process. Here's a simplified example of how to create a registration form with name, password, date, and other inputs and display the entered data:
+
+```jsx
+import React, { useState } from 'react';
+
+function RegistrationForm() {
+  const [formData, setFormData] = useState({
+    name: '',
+    password: '',
+    dob: '',
+    email: '',
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // You can perform further actions with formData, such as sending it to a server
+    console.log(formData);
+  };
+
+  return (
+    <div>
+      <h2>Registration Form</h2>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="name">Name:</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+          />
+        </div>
+        <div>
+          <label htmlFor="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+          />
+        </div>
+        <div>
+          <label htmlFor="dob">Date of Birth:</label>
+          <input
+            type="date"
+            id="dob"
+            name="dob"
+            value={formData.dob}
+            onChange={handleChange}
+          />
+        </div>
+        <div>
+          <label htmlFor="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+          />
+        </div>
+        <button type="submit">Register</button>
+      </form>
+      {/* Display the entered data */}
+      <div>
+        <h3>Entered Data:</h3>
+        <p>Name: {formData.name}</p>
+        <p>Password: {formData.password}</p>
+        <p>Date of Birth: {formData.dob}</p>
+        <p>Email: {formData.email}</p>
+      </div>
+    </div>
+  );
+}
+
+export default RegistrationForm;
+```
+
+
 ### 20. Carousel in React 
-### 21. form Radio buton & checkbox - enable submit button only when both are enabled
+### 21. form Radio button & checkbox - enable submit button only when both are enabled
+
+To create a React form with a radio button, a checkbox, and a submit button that is only enabled when both the radio button and checkbox are selected, you can use the following example:
+
+```jsx
+import React, { useState } from 'react';
+
+function App() {
+  const [radioSelected, setRadioSelected] = useState(false);
+  const [checkboxSelected, setCheckboxSelected] = useState(false);
+
+  const handleRadioChange = () => {
+    setRadioSelected(!radioSelected);
+  };
+
+  const handleCheckboxChange = () => {
+    setCheckboxSelected(!checkboxSelected);
+  };
+
+  return (
+    <div>
+      <form>
+        <label>
+          <input
+            type="radio"
+            name="radioGroup"
+            checked={radioSelected}
+            onChange={handleRadioChange}
+          />
+          Radio Button
+        </label>
+
+        <label>
+          <input
+            type="checkbox"
+            checked={checkboxSelected}
+            onChange={handleCheckboxChange}
+          />
+          Checkbox
+        </label>
+
+        <button type="submit" disabled={!radioSelected || !checkboxSelected}>
+          Submit
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default App;
+```
+
+
 ### 22. Input values should be printed to console using refs
+
+You can create a React component that uses `useRef` to print input values to the console. Here's an example:
+
+```jsx
+import React, { useRef } from 'react';
+
+function InputLogger() {
+  const inputRef = useRef(null);
+
+  const handlePrintValue = () => {
+    console.log('Input Value:', inputRef.current.value);
+  };
+
+  return (
+    <div>
+      <input type="text" ref={inputRef} />
+      <button onClick={handlePrintValue}>Print Input Value</button>
+    </div>
+  );
+}
+
+export default InputLogger;
+```
+
+
 ### 23. List of items given, create an input field and add button, able to add items to the existing list
+
+```jsx
+import React, { useState, useEffect } from "react";
+
+const AddItems = () => {
+  const [items, setItems] = useState(["Apple", "Orange", "Mango"]);
+  const [newValue, setNewValue] = useState("");
+  const addItem = () => {
+    setItems([...items, newValue]);
+    setNewValue("");
+  };
+  return (
+    <>
+      <ul>
+        {items.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+      <label htmlFor="addnew">Add new item: </label>
+      <input
+        type="text"
+        placeholder="Enter here"
+        id="addnew"
+        value={newValue}
+        onChange={(e) => {
+          setNewValue(e.target.value);
+        }}
+      ></input>
+      <button onClick={addItem}>Add</button>
+    </>
+  );
+};
+
+export default AddItems;
+
+```
 ### 24. Higher order component 
-### 25 display title and body from https://jsonplaceholder.typicode.com/posts - input field and a filter button, should filter the post title
+
+In React, you can create a higher-order component (HOC) using a functional component by returning a new component that wraps the original component. Here's an example of a simple HOC created with a functional component:
+
+```jsx
+import React, { Component } from 'react';
+
+// Higher-Order Component (HOC)
+const withCounter = (WrappedComponent) => {
+  return function WithCounter(props) {
+    const [count, setCount] = useState(0);
+
+    const incrementCount = () => {
+      setCount(count + 1);
+    };
+
+    return <WrappedComponent count={count} incrementCount={incrementCount} {...props} />;
+  };
+};
+
+// Component that will be wrapped
+const DisplayCounter = ({ count, incrementCount }) => {
+  return (
+    <div>
+      <button onClick={incrementCount}>Increment</button>
+      <p>Count: {count}</p>
+    </div>
+  );
+};
+
+// Wrap DisplayCounter with the HOC
+const CounterWithHOC = withCounter(DisplayCounter);
+
+function App() {
+  return (
+    <div>
+      <h1>Higher-Order Component Example</h1>
+      <CounterWithHOC />
+    </div>
+  );
+}
+
+export default App;
+```
+
+### 25. display title and body from API - input field and a filter button, should filter the post title
+
+api -https://jsonplaceholder.typicode.com/posts
+
+```jsx
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+
+function PostList() {
+  const [posts, setPosts] = useState([]);
+  const [filteredPosts, setFilteredPosts] = useState([]);
+  const [filterText, setFilterText] = useState('');
+
+  useEffect(() => {
+    // Fetch the data from the API
+    axios.get('https://jsonplaceholder.typicode.com/posts')
+      .then(response => {
+        setPosts(response.data);
+        setFilteredPosts(response.data);
+      })
+      .catch(error => {
+        console.error('Error fetching data:', error);
+      });
+  }, []);
+
+  const handleFilter = () => {
+    // Filter the posts based on the input field value
+    const filtered = posts.filter(post =>
+      post.title.toLowerCase().includes(filterText.toLowerCase())
+    );
+    setFilteredPosts(filtered);
+  };
+
+  return (
+    <div>
+      <h1>Post List</h1>
+      <input
+        type="text"
+        placeholder="Filter by title"
+        value={filterText}
+        onChange={(e) => setFilterText(e.target.value)}
+      />
+      <button onClick={handleFilter}>Filter</button>
+      <ul>
+        {filteredPosts.map(post => (
+          <li key={post.id}>
+            <h3>{post.title}</h3>
+            <p>{post.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default PostList;
+
+
+```
