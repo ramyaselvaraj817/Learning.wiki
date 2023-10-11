@@ -9,11 +9,185 @@ Javascript coding round
 
 ### 1. Polyfills
 ### 2. Array to object
+In JavaScript, you can convert an array to an object using a loop or the `reduce()` method. The resulting object will have the array elements as values, with keys typically being indices or custom keys you specify. Here are examples of both methods:
+
+**Using a Loop**:
+
+```javascript
+function arrayToObject(arr) {
+  const obj = {};
+
+  for (let i = 0; i < arr.length; i++) {
+    obj[i] = arr[i];
+  }
+
+  return obj;
+}
+
+const myArray = ['apple', 'banana', 'cherry'];
+const myObject = arrayToObject(myArray);
+
+console.log(myObject);
+```
+
+In this example, we iterate through the array and use the indices as keys in the resulting object.
+
+**Using the `reduce()` Method**:
+
+```javascript
+function arrayToObject(arr) {
+  return arr.reduce((obj, item, index) => {
+    obj[index] = item;
+    return obj;
+  }, {});
+}
+
+const myArray = ['apple', 'banana', 'cherry'];
+const myObject = arrayToObject(myArray);
+
+console.log(myObject);
+```
+
+In this example, we use the `reduce()` method to transform the array into an object. The `reduce()` method iterates through the array, accumulating key-value pairs in the object. The initial value for the object is an empty object `{}`.
+
+The resulting `myObject` will be:
+
+```javascript
+{
+  0: 'apple',
+  1: 'banana',
+  2: 'cherry'
+}
+```
+
+You can use either of these methods to convert an array to an object based on your specific requirements.
+
 ### 3. How to flatten nested array
+You can flatten a nested array in JavaScript using different techniques. Below are some common methods to achieve this:
+
+**1. Using Recursion**:
+
+```javascript
+function flattenArray(arr) {
+  return arr.reduce((acc, current) => {
+    if (Array.isArray(current)) {
+      return acc.concat(flattenArray(current));
+    }
+    return acc.concat(current);
+  }, []);
+}
+
+const nestedArray = [1, [2, [3, 4], 5], 6];
+const flattenedArray = flattenArray(nestedArray);
+
+console.log(flattenedArray);
+```
+
+This code uses a recursive function that iterates through the array and flattens it by concatenating the subarrays. It continues to do so until all nested arrays are flattened.
+
+**2. Using `flat()` Method (ES6)**:
+
+```javascript
+const nestedArray = [1, [2, [3, 4], 5], 6];
+const flattenedArray = nestedArray.flat(Infinity);
+
+console.log(flattenedArray);
+```
+
+The `flat()` method was introduced in ES6 and is a convenient way to flatten arrays. The `Infinity` argument means to flatten to any depth.
+
+**3. Using `reduce()` Method (ES5)**:
+
+```javascript
+function flattenArray(arr) {
+  return arr.reduce(function (acc, current) {
+    return acc.concat(Array.isArray(current) ? flattenArray(current) : current);
+  }, []);
+}
+
+const nestedArray = [1, [2, [3, 4], 5], 6];
+const flattenedArray = flattenArray(nestedArray);
+
+console.log(flattenedArray);
+```
+
+This code achieves the same result as the first example, but it uses the `reduce()` method with an ES5-style function.
+
+All of these methods will take a nested array and flatten it into a single array. The resulting `flattenedArray` will be `[1, 2, 3, 4, 5, 6]`. You can choose the method that best fits your project's compatibility and coding style.
 
 ### 1. Reverse array
+
+You can reverse an array in JavaScript using the `reverse()` method, which reverses the elements of the array in place. Here's how you can use it:
+
+```javascript
+const originalArray = [1, 2, 3, 4, 5];
+originalArray.reverse();
+
+console.log(originalArray); // Output: [5, 4, 3, 2, 1]
+```
+
+In this example, we have an array called `originalArray`, and we call the `reverse()` method on it. This method modifies the array in place, so the elements are reversed, as shown in the output.
+
+If you want to create a new reversed array without modifying the original array, you can use the spread operator:
+
+```javascript
+const originalArray = [1, 2, 3, 4, 5];
+const reversedArray = [...originalArray].reverse();
+
+console.log(reversedArray); // Output: [5, 4, 3, 2, 1]
+console.log(originalArray); // Original array remains unchanged: [1, 2, 3, 4, 5]
+```
+
+In this case, the `originalArray` is copied to a new array `reversedArray`, and the `reverse()` method is applied to the copy, leaving the original array unaffected.
+
 ### 2. Anagram
+
+An anagram is a word or phrase formed by rearranging the letters of another word or phrase, typically using all the original letters exactly once. To check if two strings are anagrams in JavaScript, you can use the following code:
+
+```javascript
+function isAnagram(str1, str2) {
+  // Remove spaces and convert to lowercase
+  str1 = str1.replace(/\s/g, '').toLowerCase();
+  str2 = str2.replace(/\s/g, '').toLowerCase();
+
+  // Sort both strings and compare
+  return str1.split('').sort().join('') === str2.split('').sort().join('');
+}
+
+const word1 = "listen";
+const word2 = "silent";
+
+if (isAnagram(word1, word2)) {
+  console.log(`${word1} and ${word2} are anagrams.`);
+} else {
+  console.log(`${word1} and ${word2} are not anagrams.`);
+}
+```
+
+
 ### 3. Fibbonacci
+
+The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, typically starting with 0 and 1. Here's how you can generate the Fibonacci sequence in JavaScript using a loop:
+
+```javascript
+function generateFibonacci(n) {
+  const fibonacci = [0, 1];
+
+  for (let i = 2; i < n; i++) {
+    const nextFib = fibonacci[i - 1] + fibonacci[i - 2];
+    fibonacci.push(nextFib);
+  }
+
+  return fibonacci;
+}
+
+const n = 10; // Change this to the desired number of Fibonacci numbers
+const fibonacciSequence = generateFibonacci(n);
+
+console.log(fibonacciSequence);
+```
+
+
 ### 4. 
 
 
