@@ -643,3 +643,6 @@ With this configuration, Webpack will perform tree shaking to eliminate dead cod
 * security issue with onclick event handler
 * newsletters , 
 * click event in javascript
+* how to handle multiple network requests in react
+* load balancing
+* modules before es6 - how to import
