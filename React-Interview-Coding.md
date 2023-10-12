@@ -1111,7 +1111,7 @@ export default RegistrationForm;
 ```
 
 
-### 20. Carousel in React 
+### 20. Carousel in React - with optimization
 ### 21. form Radio button & checkbox - enable submit button only when both are enabled
 
 To create a React form with a radio button, a checkbox, and a submit button that is only enabled when both the radio button and checkbox are selected, you can use the following example:
