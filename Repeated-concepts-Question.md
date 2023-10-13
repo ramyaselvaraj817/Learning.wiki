@@ -234,6 +234,6 @@ It's important to note that whenever you make changes to your Service Worker or 
 This is a basic example of caching and registering a Service Worker for a PWA. For a production-ready PWA, you'd typically use strategies like cache expiration, network-first, or cache-first, and handle more advanced scenarios. Also, ensure you include proper error handling and logic for cache management in the `activate` event.
 
 
-
+### 8. Micro front end
 
 
