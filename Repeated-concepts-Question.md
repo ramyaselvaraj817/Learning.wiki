@@ -1,6 +1,239 @@
-### 1. Angular vs React
-### 2. How to optimize react application
-### 3. Architecture of React / Redux
-### 4. How to secure React Application
-### 5. How to keep yourself updated with changing technologies
+## 1. Angular vs React
+
+### Angular?
+
+* Framework - more structured, safer, it has opinions 
+* For someone who's worked with OOP backend and things like AJAX/JQuery for frontend, Angular feels much more intuitive than React
+* It has classes, interfaces, services, dependency injection, directives, modules, decorators, pipes - 
+* change detection, zones, ahead-of-time compilation,Rx.js
+* do no evil - won't end up bad
+* developer chooses everything in react - routing, state management, translation - but it comes in the box with angular framework
+* major updates every 6 months
+
+### why prefer react
+
+* quick and easy
+* loads faster
+* flexible
+* huge community and support
+* stable updates
+
+choose based on
+
+1. Resources, talent availabilty, learning curve, community support, stability
+
+## 2. How to optimize react application
+
+### 1. Core Web Vitals: 
+* **Largest Contentful Paint (LCP)** measures loading performance. To provide a good user experience, LCP should occur within** 2.5** seconds of when the page first starts loading. - how quickly text and images are painted in the screen
+* **First Input Delay (FID)** measures interactivity. To provide a good user experience, pages should have a FID of **100 milliseconds** or less.
+* **Cumulative Layout Shift (CLS)** measures visual stability. To provide a good user experience, pages should maintain a CLS of **0.1.** or less.
+
+Tools used to measure performance
+
+1. https://pagespeed.web.dev/
+2. https://gtmetrix.com/
+3. Lighthouse
+4. Performance Insights
+
+### 2. Calculate Import cost 
+extension calculates size of your extension
+
+### 3. Images
+1. Serve appropriately sized images based on the user's device and screen size. Use the srcset attribute to provide multiple image sources with different resolutions and sizes.
+2. Serve images in next-gen formats - WebP image format, which typically provides better compression and quality compared to formats like JPEG and PNG. You can use the <picture> element to provide WebP and fallback formats for compatibility.
+3. use tools like imagemin-webpack-plugin or imagemin-cli to automatically optimize images
+4. Implement lazy loading for images using the loading="lazy" attribute. 
+5. Use a Content Delivery Network (CDN) to serve images (  Content is served from a server that is geographically closer to the user, improving response times. )
+
+
+### 4. Code splitting with React.lazy and Suspense
+```jsx
+
+import React, { lazy, Suspense } from 'react';
+
+const AvatarComponent = lazy(() => import('./AvatarComponent'));
+
+const renderLoader = () => <p>Loading</p>;
+
+const DetailsComponent = () => (
+  <Suspense fallback={renderLoader()}>
+    <AvatarComponent />
+  </Suspense>
+)
+
+```
+
+### 5. Virtualize large lists with react-window
+List virtualization, or "windowing", is the concept of only rendering what is visible to the user. 
+
+* Measure rendering and scrolling performance. This [article](https://addyosmani.com/blog/react-window/) shows how the [FPS meter](https://developer.chrome.com/docs/devtools/evaluate-performance/#analyze_frames_per_second) in Chrome DevTools can be used to explore how efficiently items are rendered on a list.
+
+* [React Virtualized] is a popular library that offers various components for rendering large lists, grids, and more.
+* [react-window] is a modern alternative to React Virtualized, created by the same author. It's designed for rendering large lists efficiently and is more lightweight. **overscanCount **property. This allows you to define how many items outside of the visible "window" to render at all times.
+* [react-infinite-scroll-component]is a simple library for adding infinite scroll to your lists.
+* Intersection Observer API:You can use the [Intersection Observer API] to track when list items come into view and load more items as the user scrolls.
+
+### 6. React - snap 
+react-snap is a third-party library that pre-renders pages on your site into static HTML files. This can improve [First Paint] times in your application.
+
+Pre-rendering is a separate technique that is less complex than server rendering, but also provides a way to improve First Paint times in your application. A headless browser, or a browser without a user interface, is used to generate static HTML files of every route during build time. These files can then be shipped along with the JavaScript bundles that are needed for the application.
+
+```jsx
+
+"scripts": {
+  //...
+  "postbuild": "react-snap"
+}
+
+import React from 'react';
+import ReactDOM from 'react-dom';
+import './index.css';
+import App from './App';
+
+ReactDOM.render(<App />, document.getElementById('root'));
+const rootElement = document.getElementById("root");
+
+if (rootElement.hasChildNodes()) {
+  ReactDOM.hydrate(<App />, rootElement);
+} else {
+  ReactDOM.render(<App />, rootElement);
+}
+
+```
+If that's the case, ReactDOM.hydrate is used instead to attach event listeners to the already created HTML instead of creating it anew.
+
+### 7.Speed up navigations in React with Quicklink
+
+* [Prefetching] is a technique to speed up navigations by downloading the resources for the next page, ahead of time. [Quicklink]is a library that allows you to implement this technique at scale, by automatically prefetching links as they come into the view.
+
+* In multi-page apps the library prefetches documents (e.g. /article.html), for in-viewport links, so that when the user clicks on these links they can be picked up from the [HTTP cache].
+
+* Webpack route mainfest file- Determine chunks associated with each route
+
+### 8. Optimize images, js, css, use cdns, 3rd party resources
+### 9. Tree shaking
+### 10. Service workers and caching
+### 11. Optimize API request
+### 12. React Profiler, Performance Insights, Lighthouse, web page tests
+### 13. useMemo, useCallback, React Memo
+### 14. Fragments, Web workers, 
+### 15. debouncing, useTransition
+
+### Accessibility
+1. [react-axe] is a library that audits a React application and logs any accessibility issues to the Chrome DevTools console. It uses the open-source [axe](https://github.com/dequelabs/axe-core) testing library to flag any issues and their severity.
+
+2. [eslint-plugin-jsx-a11y] is an ESLint plugin that identifies and enforces a number of accessibility rules directly in your JSX.
+
+## 3. Tree shaking
+## 4. Architecture of React / Redux
+## 5. How to secure React Application
+
+### 1. Dependency vulnerability - dependency code can contain malicious code - watch for 3rd party code updates, security fix
+### 2. npm audit fix
+### 3. CSP rules
+### 4. Fortify - to audit -static code analysis
+### 5. Authentication - accessed by right persion
+### 6. Authorization - access based on user role / better to always be controlled by server
+
+## 6. How to keep yourself updated with changing technologies
+
+1. web.dev 
+
+## 7. PWA
+PWA - provides native app like experience
+
+* Installable
+* Offline first
+
+TO make it PWA, 
+* Adding Web manifest file - 
+ The web manifest file contains metadata such as the app's name, short name, description, icons, and the start URL
+ "display": "standalone" - installation prompts for the PWA
+* Register service workers, deciding on what should be cached and at which point
+* Served using HTTPS
+
+Service Workers have several stages in their lifecycle, including registration, installation, activation, and fetch events. These stages are essential for creating a Progressive Web App (PWA) that can cache resources and provide offline functionality. Below, I'll provide a simple example of how to register a Service Worker, cache assets, and demonstrate the different stages in code.
+
+**1. Registration**:
+
+First, you need to register the Service Worker in your main JavaScript file, typically the entry point of your web application. This script registers the Service Worker with the browser. Create a file, e.g., `sw.js`, which will contain the Service Worker logic.
+
+```javascript
+// index.js (main JavaScript file)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(registration => {
+        console.log('Service Worker registered with scope:', registration.scope);
+      })
+      .catch(error => {
+        console.error('Service Worker registration failed:', error);
+      });
+  });
+}
+```
+
+**2. Service Worker File (`sw.js`)**:
+
+In your `sw.js` file, you handle the different stages of the Service Worker lifecycle, including installation, activation, and fetching. This example demonstrates basic caching using the Cache Storage API.
+
+```javascript
+// sw.js (Service Worker)
+
+const cacheName = 'my-cache-v1'; // Change this to invalidate the cache
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(cacheName)
+      .then(cache => {
+        return cache.addAll([
+          '/',
+          '/index.html',
+          '/styles.css',
+          '/script.js',
+          '/images/logo.png',
+          // Add more URLs to cache as needed
+        ]);
+      })
+  );
+});
+
+self.addEventListener('activate', event => {
+  // Remove old caches if needed
+});
+
+self.addEventListener('fetch', event => {
+  event.respondWith(
+    caches.match(event.request)
+      .then(response => {
+        // Cache hit - return the cached response
+        if (response) {
+          return response;
+        }
+
+        // If not found in cache, fetch from the network
+        return fetch(event.request);
+      })
+  );
+});
+```
+
+In this example:
+
+- During the `install` event, you open a cache, `my-cache-v1`, and add URLs to cache. These are the resources that will be available offline.
+
+- During the `activate` event, you can remove old caches if needed. For simplicity, this example does not include cache management.
+
+- The `fetch` event intercepts network requests. If a cached response is found, it's returned. Otherwise, the request is fetched from the network. This provides offline access to cached resources.
+
+**3. Cache Versioning**:
+
+It's important to note that whenever you make changes to your Service Worker or the assets it caches, you should update the `cacheName` to invalidate the previous cache. This ensures that users receive the latest version of your app.
+
+This is a basic example of caching and registering a Service Worker for a PWA. For a production-ready PWA, you'd typically use strategies like cache expiration, network-first, or cache-first, and handle more advanced scenarios. Also, ensure you include proper error handling and logic for cache management in the `activate` event.
+
+
+
+
 
