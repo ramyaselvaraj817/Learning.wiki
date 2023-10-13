@@ -1,7 +1,20 @@
 ## 1. Angular vs React
 
+### Things to consider before starting development
+
+1. Flexibility - how much control we have over code, how easy is it to customize
+2. Developemnt - how easy is it to setup project and start coding
+3. Tools - tools available for development and debugging
+4. State management
+5. Performance
+6. Documentation & support
+
 ### Angular?
 
+* Angular is a full-fledged model-view-controller (MVC) framework
+* provides builtin feature out of the box
+* we don't have to make lot of decisions
+* easy to create large applications with a lot of components.
 * Framework - more structured, safer, it has opinions 
 * For someone who's worked with OOP backend and things like AJAX/JQuery for frontend, Angular feels much more intuitive than React
 * It has classes, interfaces, services, dependency injection, directives, modules, decorators, pipes - 
@@ -10,8 +23,9 @@
 * developer chooses everything in react - routing, state management, translation - but it comes in the box with angular framework
 * major updates every 6 months
 
-### why prefer react
+### React
 
+* complete control over code - both good and bad
 * quick and easy
 * loads faster
 * flexible
