@@ -1332,3 +1332,55 @@ export default PostList;
 
 
 ```
+
+### 26. Typeahead
+
+```jsx
+// src/components/Typeahead.js
+import React, { useState, useEffect } from 'react';
+
+function Typeahead() {
+  const [products, setProducts] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [suggestions, setSuggestions] = useState([]);
+
+  useEffect(() => {
+    // Fetch products data from the API
+    fetch('https://dummyjson.com/data/products?count=10')
+      .then((response) => response.json())
+      .then((data) => {
+        setProducts(data);
+      });
+  }, []);
+
+  useEffect(() => {
+    // Filter products based on the search term
+    const filteredProducts = products.filter((product) =>
+      product.productName.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+    setSuggestions(filteredProducts);
+  }, [searchTerm, products]);
+
+  return (
+    <div>
+      <h2>Typeahead Example</h2>
+      <input
+        type="text"
+        placeholder="Search for a product..."
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
+      <ul>
+        {suggestions.map((product, index) => (
+          <li key={index}>{product.productName}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default Typeahead;
+
+
+
+```
