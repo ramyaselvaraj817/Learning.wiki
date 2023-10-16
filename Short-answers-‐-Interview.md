@@ -269,7 +269,22 @@
     - **Border:** The border is part of the element's box model and affects the size and layout of the element. It can have properties like color, style, and width.
     - **Outline:** The outline is drawn outside the border and doesn't affect the element's layout. It's often used for highlighting elements on user interaction.
 
+19. **srcset and sizes:**
+```html
+<img src="small.jpg"
+     srcset="large.jpg 1024w,
+             medium.jpg 640w,
+             small.jpg 320w"
+     sizes="(min-width: 480px) 50vw,
+            (min-width: 1024px) 33.3vw,
+            100vw"
+     alt="A forest" />
 
+```
+
+srcSet is a comma separated list of images. The first part consisting of the file path and name (like src) followed by a space and a width descriptor which is simply the actual width of your image followed by 'w'.
+
+sizes is a comma separated list of media queries. The first part consists of the media query followed by a space and then a length. Here I chose to use 'vw' describing the width of the image relative to the viewport (viewport width).
 ## CSS
 
 1. **Frameworks in CSS:**
