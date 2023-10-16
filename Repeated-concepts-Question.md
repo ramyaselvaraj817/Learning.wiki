@@ -54,11 +54,26 @@ Tools used to measure performance
 extension calculates size of your extension
 
 ### 3. Images
-1. Serve appropriately sized images based on the user's device and screen size. Use the srcset attribute to provide multiple image sources with different resolutions and sizes.
+1. Serve appropriately sized images based on the user's device and screen size. Use the srcset, sizes attribute to provide multiple image sources with different resolutions and sizes.
 2. Serve images in next-gen formats - WebP image format, which typically provides better compression and quality compared to formats like JPEG and PNG. You can use the <picture> element to provide WebP and fallback formats for compatibility.
+```html
+
+<picture>
+  <source 
+    type="image/webp"
+    srcset="
+      /image.webp?width=100 100w,
+      /image.webp?width=200 200w,
+      /image.webp?width=400 400w,
+      /image.webp?width=800 800w
+    " />
+  <img ... />
+</picture>
+```
 3. use tools like imagemin-webpack-plugin or imagemin-cli to automatically optimize images
-4. Implement lazy loading for images using the loading="lazy" attribute. 
-5. Use a Content Delivery Network (CDN) to serve images (  Content is served from a server that is geographically closer to the user, improving response times. )
+4. Implement lazy loading for images using the `loading="lazy"` attribute for the pages which you're displaying lazily
+5. use ` decoding="async" fetchPriority="high" ` for images in home screen to reduce LCP
+6. Use a Content Delivery Network (CDN) to serve images (  Content is served from a server that is geographically closer to the user, improving response times. )
 
 
 ### 4. Code splitting with React.lazy and Suspense
@@ -77,8 +92,12 @@ const DetailsComponent = () => (
 )
 
 ```
+### 5. Intersection observer 
 
-### 5. Virtualize large lists with react-window
+Intersection Observer is a JavaScript API that allows you to efficiently detect when an element, such as an image or any other DOM element, enters or exits the viewport of a web page. It's particularly useful for implementing lazy loading of images and other content, as well as for triggering animations, tracking user scroll events, and more.
+
+
+### 6. Virtualize large lists with react-window
 List virtualization, or "windowing", is the concept of only rendering what is visible to the user. 
 
 * Measure rendering and scrolling performance. This [article](https://addyosmani.com/blog/react-window/) shows how the [FPS meter](https://developer.chrome.com/docs/devtools/evaluate-performance/#analyze_frames_per_second) in Chrome DevTools can be used to explore how efficiently items are rendered on a list.
@@ -88,7 +107,7 @@ List virtualization, or "windowing", is the concept of only rendering what is vi
 * [react-infinite-scroll-component]is a simple library for adding infinite scroll to your lists.
 * Intersection Observer API:You can use the [Intersection Observer API] to track when list items come into view and load more items as the user scrolls.
 
-### 6. React - snap 
+### 7. React - snap 
 react-snap is a third-party library that pre-renders pages on your site into static HTML files. This can improve [First Paint] times in your application.
 
 Pre-rendering is a separate technique that is less complex than server rendering, but also provides a way to improve First Paint times in your application. A headless browser, or a browser without a user interface, is used to generate static HTML files of every route during build time. These files can then be shipped along with the JavaScript bundles that are needed for the application.
@@ -117,7 +136,7 @@ if (rootElement.hasChildNodes()) {
 ```
 If that's the case, ReactDOM.hydrate is used instead to attach event listeners to the already created HTML instead of creating it anew.
 
-### 7.Speed up navigations in React with Quicklink
+### 8.Speed up navigations in React with Quicklink
 
 * [Prefetching] is a technique to speed up navigations by downloading the resources for the next page, ahead of time. [Quicklink]is a library that allows you to implement this technique at scale, by automatically prefetching links as they come into the view.
 
