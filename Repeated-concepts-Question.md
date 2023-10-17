@@ -3,7 +3,7 @@
 ### Things to consider before starting development
 
 1. Flexibility - how much control we have over code, how easy is it to customize
-2. Developemnt - how easy is it to setup project and start coding
+2. Development - how easy is it to setup project and start coding
 3. Tools - tools available for development and debugging
 4. State management
 5. Performance
