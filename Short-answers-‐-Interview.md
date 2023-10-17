@@ -311,6 +311,8 @@ sizes is a comma separated list of media queries. The first part consists of the
    - `fixed`: Elements are positioned relative to the viewport and stay fixed in place when scrolling.
    - `sticky`: Elements are positioned based on the user's scroll position and behave like `relative` until a certain scroll threshold is reached. ( hybrid between absolute and relative )
 
+Positioning context - Viewport, body, html, <..any element ../>
+
 6. **Center Element with Flex (With/Without):**
    To center an element using Flexbox:
    - With Flex: Set `display: flex;` on the parent container and use `justify-content: center;` and `align-items: center;` to center the child element.
