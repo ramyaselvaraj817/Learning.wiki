@@ -309,7 +309,7 @@ sizes is a comma separated list of media queries. The first part consists of the
    - `relative`: Elements are positioned relative to their normal position.
    - `absolute`: Elements are positioned relative to their nearest positioned ancestor.
    - `fixed`: Elements are positioned relative to the viewport and stay fixed in place when scrolling.
-   - `sticky`: Elements are positioned based on the user's scroll position and behave like `relative` until a certain scroll threshold is reached.
+   - `sticky`: Elements are positioned based on the user's scroll position and behave like `relative` until a certain scroll threshold is reached. ( hybrid between absolute and relative )
 
 6. **Center Element with Flex (With/Without):**
    To center an element using Flexbox:
