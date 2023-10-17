@@ -96,6 +96,23 @@ const DetailsComponent = () => (
 
 Intersection Observer is a JavaScript API that allows you to efficiently detect when an element, such as an image or any other DOM element, enters or exits the viewport of a web page. It's particularly useful for implementing lazy loading of images and other content, as well as for triggering animations, tracking user scroll events, and more.
 
+```jsx
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      // Do something when the element enters the viewport
+      // You can access the element via entry.target
+    }
+  });
+});
+
+// Target the element you want to observe
+const targetElement = document.querySelector('#your-element-selector');
+
+// Start observing the target element
+observer.observe(targetElement);
+
+```
 
 ### 6. Virtualize large lists with react-window
 List virtualization, or "windowing", is the concept of only rendering what is visible to the user. 
@@ -110,7 +127,11 @@ List virtualization, or "windowing", is the concept of only rendering what is vi
 ### 7. React - snap 
 react-snap is a third-party library that pre-renders pages on your site into static HTML files. This can improve [First Paint] times in your application.
 
-Pre-rendering is a separate technique that is less complex than server rendering, but also provides a way to improve First Paint times in your application. A headless browser, or a browser without a user interface, is used to generate static HTML files of every route during build time. These files can then be shipped along with the JavaScript bundles that are needed for the application.
+react-snap is a tool that helps with prerendering single-page applications (SPAs) built using React or other JavaScript frameworks. Prerendering is the process of generating static HTML files for each route or page of a web application, which can significantly improve the initial loading performance and search engine optimization (SEO) of the site.
+
+react-snap is primarily used for prerendering SPAs. Prerendering means that the tool visits each route of the SPA and captures the HTML content at build time. The resulting static HTML files can be served by the web server, delivering a nearly instant initial page load experience to users.
+
+In a normal React project, content is primarily rendered on the client side using JavaScript. The initial page load involves downloading the JavaScript bundle, executing it, and then rendering the content dynamically in the user's browser.
 
 ```jsx
 
