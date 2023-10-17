@@ -305,7 +305,7 @@ sizes is a comma separated list of media queries. The first part consists of the
 
 5. **Position Attributes:**
    CSS provides several positioning attributes:
-   - `static`: The default positioning; elements are positioned in the order they appear in the HTML document.
+   - `static`: The default positioning; elements are positioned in the order they appear in the HTML document. ( normal document flow )
    - `relative`: Elements are positioned relative to their normal position.
    - `absolute`: Elements are positioned relative to their nearest positioned ancestor.
    - `fixed`: Elements are positioned relative to the viewport and stay fixed in place when scrolling.
