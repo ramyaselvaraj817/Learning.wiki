@@ -228,6 +228,10 @@ function UncontrolledComponent() {
 17. **Optional Chaining with Double ??:**
     Optional chaining with double question marks (`??`) is an extension of optional chaining. It's used to provide a default value when a property is `null` or `undefined`. It helps prevent "cannot read property of undefined" errors.
 
+**Optional Chaining** (?.): It allows you to safely access nested properties or methods without encountering errors if any intermediate property or method is null or `undefined.
+
+**Nullish Coalescing Operator** (??): It provides a way to specify a default value when a variable is null or undefined.
+
 18. **Axios vs. Fetch:**
     Axios and the `fetch` API are both used for making HTTP requests in JavaScript. Axios is a third-party library known for its ease of use and broader browser compatibility. `fetch` is a built-in API that is more low-level but native to modern browsers.
 
