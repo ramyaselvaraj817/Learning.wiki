@@ -421,6 +421,7 @@ You can handle 404 routes by creating a <Route> with a path of "*" (a wildcard).
 ## HTML
 1. **HTML5 / HTML:**
    HTML5 is the latest version of the Hypertext Markup Language used to structure content on the web. It introduced new features, elements, and APIs for building modern web applications. HTML (Hypertext Markup Language) is the standard markup language for creating web pages and web applications.
+n HTML5, if you don't provide a <!DOCTYPE> declaration at the beginning of your HTML document, modern browsers will still render the page, but they will use what is known as "quirks mode." Quirks mode is a rendering mode that emulates the rendering behavior of older, non-standard HTML specifications for compatibility with legacy content.
 
 2. **Upload Files in HTML - Tags Used:**
    To upload files in HTML, you can use the `<input>` element with the `type` attribute set to "file." This allows users to select and upload files from their local device.
