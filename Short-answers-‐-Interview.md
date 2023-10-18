@@ -744,6 +744,22 @@ Flexbox - One dimesnional positioning
    - Polymorphism
    - Abstraction
 
+### Encapsulation:
+
+Encapsulation is the concept of bundling data (attributes or properties) and the methods (functions) that operate on that data into a single unit known as a class. The class serves as a blueprint for creating objects. It allows you to hide the internal details of how an object works, exposing only the necessary functionality through well-defined interfaces. Encapsulation helps in achieving data protection and preventing unauthorized access or modification of an object's internal state.
+
+### Inheritance:
+
+Inheritance is a mechanism in OOP that allows one class (the child or subclass) to inherit properties and behaviors from another class (the parent or superclass). Inheritance promotes code reuse and allows you to create new classes that are based on existing classes. The child class can extend or override the attributes and methods of the parent class, enabling a hierarchy of classes with varying levels of specialization.
+
+### Polymorphism:
+
+Polymorphism is the ability of different objects to respond to the same method or message in their own specialized way. It allows you to write code that can work with objects of multiple classes and handle them uniformly. Polymorphism is often achieved through method overriding, where a subclass provides its implementation of a method defined in a parent class. This concept is essential for achieving flexibility and extensibility in software design.
+
+### Abstraction:
+
+Abstraction is the process of simplifying complex reality by modeling classes based on the essential properties and behaviors of real-world entities. It involves focusing on what an object does (its methods) rather than how it does it (the implementation details). Abstraction allows you to create a high-level view of an object while hiding the low-level complexities. It's a key concept in OOP that helps in managing complexity and making code more understandable and maintainable.
+
 6. **Class, Objects, Ways to Create Objects:**
    - Class: A blueprint for creating objects with shared properties and methods.
      ```javascript
