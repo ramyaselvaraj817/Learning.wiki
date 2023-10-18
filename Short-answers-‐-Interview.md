@@ -352,8 +352,10 @@ Positioning context - Viewport, body, html, <..any element ../>
 15. **CSS Selectors:**
     CSS selectors are patterns used to select and style HTML elements. Examples include element selectors (e.g., `p`), class
 
+16. ** CSS Grid vs Flexbox **
 
-
+CSS Grid - Two dimensional positioning
+Flexbox - One dimesnional positioning
 
 ## SASS/SCSS
 ### 1. what is sass/ uses of sass
