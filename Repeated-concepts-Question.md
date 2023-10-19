@@ -417,3 +417,17 @@ In summary, the choice between Jest and React Testing Library depends on your te
 ### Routing
 
 https://hygraph.com/blog/routing-in-react
+
+### GraphQL
+
+self service tool for API
+
+* GraphQL is a query language for your API and a server-side runtime for executing those queries by your data. 
+* GraphQL allows clients to request exactly the data they need, reducing over-fetching and under-fetching of data.
+* Clients can specify the shape and structure of the response data.
+* Single API endpoint for all queries.
+* Write GraphQL queries using a tagged template literal (e.g., template strings with the query structure).
+* Define queries to retrieve the data you need from the GraphQL server.
+* Import useQuery from react-query to fetch data. Provide the query key and a function to execute the GraphQL request.
+* useQuery will manage caching, data retrieval, and background data synchronization.
+* Inside your React components, use the custom hooks and useQuery to fetch and manage data.
