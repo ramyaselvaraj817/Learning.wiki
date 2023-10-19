@@ -180,6 +180,64 @@ If that's the case, ReactDOM.hydrate is used instead to attach event listeners t
 2. [eslint-plugin-jsx-a11y] is an ESLint plugin that identifies and enforces a number of accessibility rules directly in your JSX.
 
 ## 3. Tree shaking
+
+Tree shaking is a crucial concept in modern JavaScript bundling, especially when using a tool like Webpack. It refers to the process of eliminating unused code (dead code) from your bundle to reduce its size. This not only makes your application load faster but also improves runtime performance.
+
+ Tree shaking is a technique for optimizing the size of the JavaScript bundle by removing dead code. Dead code is any code that is included in the bundle but is never actually used or executed. Tree shaking is particularly powerful when using ES6 modules (import/export) because it allows us to identify and eliminate unused exports from our dependencies.
+
+To utilize tree shaking effectively with Webpack, you can follow these steps:
+
+**1. Ensure ES6 Modules:**
+   - Make sure your code is written using ES6 module syntax (import/export). ES6 modules are static, which means they can be analyzed at build time to determine what is used and what is not.
+
+**2. Use the 'production' Mode:**
+   - In your Webpack configuration, set the `mode` to 'production' to enable optimizations, including minification and tree shaking.
+
+```javascript
+// webpack.config.js
+module.exports = {
+  mode: 'production',
+  // ...other configuration options
+};
+```
+
+**3. Configure Webpack:**
+   - Configure Webpack to enable tree shaking by setting the `optimization` property in your `webpack.config.js`.
+
+```javascript
+// webpack.config.js
+module.exports = {
+  // ...other configuration options
+  optimization: {
+    usedExports: true,  // Enable tree shaking
+  },
+};
+```
+
+**4. Importing Modules:**
+   - When importing modules in your code, only import what you need. This will ensure that unused exports are removed during the build.
+
+```javascript
+// Import only the parts you need
+import { someFunction } from 'my-module';
+```
+
+**5. Library Target:**
+   - If you're building a library that will be consumed by others, make sure your library's target is set to 'es6' in your Webpack configuration.
+
+```javascript
+// webpack.config.js
+module.exports = {
+  // ...other configuration options
+  output: {
+    libraryTarget: 'es6',
+  },
+};
+```
+
+By following these steps, Webpack will perform tree shaking during the build process. It will analyze your code and dependencies to determine which exports are used and which are not, resulting in a smaller, more optimized bundle. This is especially effective when you have large libraries with many exports, as unused exports are excluded from the final bundle.
+
+In summary, tree shaking, when properly configured in Webpack, helps you eliminate dead code, reducing the size of your JavaScript bundle and improving the performance of your application."
 ## 4. Architecture of React / Redux
 ## 5. How to secure React Application
 
@@ -193,6 +251,16 @@ If that's the case, ReactDOM.hydrate is used instead to attach event listeners t
 ## 6. How to keep yourself updated with changing technologies
 
 1. web.dev 
+
+* Traversy Media: Brad Traversy covers a wide range of web development topics, including HTML, CSS, JavaScript, and various front-end frameworks.
+
+* The Net Ninja: Offers high-quality tutorials on modern web development technologies, particularly focusing on front-end tools like Vue.js, React, and more.
+
+* Academind: Maximilian Schwarzmüller provides in-depth tutorials on popular front-end technologies and JavaScript frameworks, such as Angular and React.
+
+* freeCodeCamp.org: The official channel of freeCodeCamp, featuring tutorials, live coding sessions, and insights on web development and coding.
+
+* Codevolution: Rajat S provides tutorials on front-end technologies, React, and other web development topics.
 
 ## 7. PWA
 PWA - provides native app like experience
