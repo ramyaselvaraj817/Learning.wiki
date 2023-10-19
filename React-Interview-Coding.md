@@ -1427,3 +1427,138 @@ const DatePickerComponent = () => {
 
 export default DatePickerComponent;
 ```
+
+### React Form
+
+```jsx
+import { useState } from "react";
+
+const LoginForm = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    dob: "",
+    radio1: false,
+    radio2: false,
+    checkbox: false,
+    dropdownValue: "",
+    fileUpload: null, // Use null for file input
+  });
+
+  const handleChange = (e) => {
+    const { name, value, type, checked, files } = e.target;
+
+    // Update state based on the type of input element
+    const newValue = type === "checkbox" ? checked : type === "file" ? files[0] : value;
+
+    setFormData({ ...formData, [name]: newValue });
+  };
+
+  const handleSubmit = () => {
+    console.log(JSON.stringify(formData));
+  };
+
+  return (
+    <div>
+      <h2>Login form</h2>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="name">Enter name</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            value={formData.name}
+            onChange={handleChange}
+          />
+        </div>
+        <div>
+          <label htmlFor="email">Enter Email</label>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            value={formData.email}
+            onChange={handleChange}
+          />
+        </div>
+        <div>
+          <label htmlFor="password">Enter Password</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            value={formData.password}
+            onChange={handleChange}
+          />
+        </div>
+        <div>
+          <label htmlFor="dob">Enter DOB</label>
+          <input
+            type="date"
+            name="dob"
+            id="dob"
+            value={formData.dob}
+            onChange={handleChange}
+          />
+        </div>
+        <fieldset>
+          <legend>Select Radio</legend>
+          <label htmlFor="radio1">Radio 1</label>
+          <input
+            type="radio"
+            name="radio1"
+            id="radio1"
+            checked={formData.radio1}
+            onChange={handleChange}
+          />
+          <label htmlFor="radio2">Radio 2</label>
+          <input
+            type="radio"
+            name="radio2"
+            id="radio2"
+            checked={formData.radio2}
+            onChange={handleChange}
+          />
+        </fieldset>
+        <div>
+          <label htmlFor="checkbox">Select Checkbox</label>
+          <input
+            type="checkbox"
+            name="checkbox"
+            id="checkbox"
+            checked={formData.checkbox}
+            onChange={handleChange}
+          />
+        </div>
+        <div>
+          <label htmlFor="dropdown">Select dropdown</label>
+          <select
+            id="dropdown"
+            name="dropdownValue"
+            value={formData.dropdownValue}
+            onChange={handleChange}
+          >
+            <option value="option1">Option 1</option>
+            <option value="option2">Option 2</option>
+            <option value="option3">Option 3</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="file">File upload</label>
+          <input
+            type="file"
+            id="file"
+            name="fileUpload"
+            onChange={handleChange}
+          />
+        </div>
+        <button type="submit">Submit Login</button>
+      </form>
+    </div>
+  );
+};
+
+export default LoginForm;
+```
