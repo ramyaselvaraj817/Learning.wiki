@@ -413,3 +413,7 @@ Jest and React Testing Library (RTL) are both valuable tools for testing React a
    ```
 
 In summary, the choice between Jest and React Testing Library depends on your testing philosophy and the specific needs of your project. Jest is a full-featured testing framework suitable for various types of testing, while RTL focuses on testing React components from a user's perspective. It's not uncommon to use both Jest and RTL in combination for a balanced and comprehensive testing approach.
+
+### Routing
+
+https://hygraph.com/blog/routing-in-react
