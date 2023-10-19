@@ -1384,3 +1384,46 @@ export default Typeahead;
 
 
 ```
+
+### 27. Date picker 
+
+```jsx
+import {useState, useEffect} from 'react';
+
+const DatePickerComponent = () => {
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
+  const [daysInBetween, setDaysInBetween] = useState('')
+
+  const handleFromDateChange = (e) => {
+    setFromDate(e.target.value)
+  }
+
+  const handleToDateChange = (e) => {
+    setToDate(e.target.value)
+  }
+
+  useEffect( () => {
+    const diffTime = fromDate && toDate && Math.abs(new Date(toDate) - new Date(fromDate));
+    const days = diffTime && Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    setDaysInBetween(days);
+  },[fromDate, toDate])
+
+  return(
+  <section>
+    <h2> Date Picker </h2>
+    <div>
+      <label htmlFor="fromDate">From Date </label>
+      <input type="date" id="fromDate" value={fromDate} onChange={handleFromDateChange}/>
+    </div>
+    <div>
+      <label htmlFor="toDate">To Date </label>
+      <input type="date" id="toDate" value={toDate} onChange={handleToDateChange}/>
+    </div>
+    <h2> Days in between : {daysInBetween} </h2>
+  </section>
+  )
+}
+
+export default DatePickerComponent;
+```
