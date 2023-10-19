@@ -457,3 +457,52 @@ console.log(displayMultiples);
   'Multiple of 5: 10'
 ]
 ```
+
+Basic JavaScript Problems:
+
+1. Write a function to add two numbers.
+1. Create a function that checks if a given number is even or odd.
+1. Implement a function to find the largest element in an array.
+1. Write a JavaScript function to reverse a string.
+1. Create a function to calculate the factorial of a number.
+1. Implement a function to check if a given string is a palindrome.
+1. Write a function to find the sum of all numbers in an array.
+1. Create a function to remove duplicates from an array.
+1. Implement a function to find the longest word in a sentence.
+1. Write a JavaScript function to count the number of vowels in a string.
+1. Intermediate JavaScript Problems:
+
+1. Create a function to find the second smallest element in an array.
+1. Implement a function to check if a given string is an anagram of another string.
+1. Write a function to check if a string contains only unique characters.
+1. Create a function to generate all permutations of a string.
+1. Implement a function to merge two sorted arrays into a single sorted array.
+1. Write a JavaScript function to reverse words in a sentence.
+1. Create a function to find the first non-repeated character in a string.
+1. Implement a function to find the intersection of two arrays.
+1. Write a function to remove all even numbers from an array.
+1. Create a function to find the missing number in an array of sequential integers.
+1. Advanced JavaScript Problems:
+
+1. Implement a function to flatten a nested array.
+1. Write a JavaScript function to implement binary search.
+1. Create a function to find the longest increasing subarray in an array.
+1. Implement a function to implement a deep clone of an object.
+1. Write a function to determine if a string has balanced parentheses.
+1. Create a function to implement a basic calculator that evaluates arithmetic expressions.
+1. Implement a function to find the common ancestor of two nodes in a binary tree.
+1. Write a JavaScript function to implement a linked list.
+1. Create a function to implement a priority queue.
+1. Implement a function to find the shortest path in a graph (e.g., Dijkstra's algorithm).
+1. JavaScript and Web Development Problems:
+
+1. Create a simple to-do list web application using HTML, CSS, and JavaScript.
+1. Implement a basic image slider or carousel using JavaScript and CSS.
+1. Write JavaScript code to fetch and display data from a REST API.
+1. Create a form validation script using regular expressions to validate user inputs.
+1. Implement a responsive navigation menu that changes based on screen size.
+1. Build a simple weather app that fetches and displays weather data for a given location using a weather API.
+1. Create a basic chat application using WebSocket technology.
+1. Implement a dynamic search functionality that filters and displays results as the user types.
+1. Write a JavaScript program to convert between different units (e.g., temperature, length, currency).
+1. Build a web-based calculator that handles basic and scientific calculations.
