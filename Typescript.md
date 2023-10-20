@@ -212,6 +212,8 @@ TypeScript is a statically typed superset of JavaScript that enhances JavaScript
 14. **Declaration Files (.d.ts)**:
     - Declaration files are used to provide type information for libraries and code written in plain JavaScript.
 
+Declaration files in TypeScript, often represented with a .d.ts extension, are used to provide type information for libraries or modules that are written in pure JavaScript or other languages that don't have native TypeScript support. These files help TypeScript understand the types and structures of these external code components. 
+
 15. **Decorators**:
     - Decorators are used for adding metadata to classes, methods, and properties in TypeScript.
 
