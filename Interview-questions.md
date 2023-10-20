@@ -646,3 +646,53 @@ With this configuration, Webpack will perform tree shaking to eliminate dead cod
 * how to handle multiple network requests in react
 * load balancing
 * modules before es6 - how to import
+* unknown type
+
+### process in nodejs
+
+In Node.js, the `process` object is a global object that provides information and control over the Node.js process, which is the running instance of your Node.js application. It allows you to interact with various aspects of the application and the environment in which it's running. The `process` object provides access to a wide range of properties and methods for tasks like managing environment variables, handling events, exiting the application, and more.
+
+Here are some common uses of the `process` object in Node.js:
+
+1. **Accessing Environment Variables:**
+   You can access environment variables using `process.env`. For example, to access the value of an environment variable named `PORT`, you can use `process.env.PORT`.
+
+2. **Managing Command Line Arguments:**
+   `process.argv` provides access to the command-line arguments passed to the Node.js application. The first element (`process.argv[0]`) is the path to the Node.js executable, and the second element (`process.argv[1]`) is the path to the script being run. Subsequent elements are the arguments passed to the script.
+
+3. **Exiting the Application:**
+   You can exit the Node.js application using `process.exit()`. This is useful for terminating the application when it's done with its tasks.
+
+4. **Listening for Signals:**
+   You can use `process.on('signal', handler)` to listen for signals like SIGINT, SIGTERM, and others. This is useful for gracefully shutting down the application in response to these signals.
+
+5. **Handling Unhandled Exceptions:**
+   `process.on('uncaughtException', handler)` allows you to capture unhandled exceptions and perform necessary actions before the application crashes.
+
+6. **Event Loop Information:**
+   You can access information about the event loop, such as the current event loop phase and the number of active handles, using `process.nextTick()` and other methods.
+
+7. **Working Directory:**
+   You can get the current working directory with `process.cwd()`.
+
+8. **User and Group Information:**
+   `process.getuid()` and `process.getgid()` provide information about the user and group IDs under which the Node.js process is running.
+
+9. **Memory Usage:**
+   `process.memoryUsage()` allows you to retrieve information about the memory usage of your application.
+
+10. **Platform Information:**
+    `process.platform` gives you the name of the platform (e.g., 'win32', 'linux', 'darwin').
+
+11. **Event Loop Lifecycle:**
+    You can monitor the event loop lifecycle using `process.on('beforeExit')` and `process.on('exit')`.
+
+The `process` object is a powerful tool for managing and monitoring the execution of a Node.js application. It is commonly used for tasks like configuring the application, handling various types of errors, managing resources, and controlling the application's lifecycle.
+
+
+### how to gracefully exit nodejs
+After performing cleanup, call process.exit(0) to gracefully exit the application with a status code of 0 (indicating a successful shutdown). You can also handle errors and exit with a non-zero status code if necessary.
+
+* chaining
+* Integer to Roman
+*
