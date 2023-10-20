@@ -69,6 +69,139 @@ Babel, on the other hand, is a generic JavaScript transpiler that is not specifi
 
 Tools like TSLint and ESLint with TypeScript support can analyze code for potential issues and enforce coding standards, which is especially useful in large codebases.
 
+### Generic type
+```jsx
+// Define a generic type that represents an array with elements of type T
+type ArrayType<T> = T[];
+
+// Use the generic type to declare variables with specific element types
+const numbers: ArrayType<number> = [1, 2, 3, 4, 5];
+const strings: ArrayType<string> = ["apple", "banana", "cherry"];
+```
+Using generics in interfaces allows you to create flexible and reusable abstractions for various data types while maintaining type safety.
+### unknown type
+
+The `unknown` type in TypeScript represents a type-safe counterpart to the `any` type. While `any` allows for completely unrestricted values, `unknown` is a type that is more restrictive and safer to use. When you have a value of type `unknown`, you cannot perform arbitrary operations on it without first narrowing down its type. This helps catch type-related errors at compile time.
+
+Here's how `unknown` works and how to use it:
+
+1. **Type Safety:** Variables of type `unknown` can hold values of any type, but you must explicitly narrow down the type before performing operations on them.
+
+2. **Type Narrowing:** To work with `unknown` values, you can use type guards, type assertions, or other methods to inform TypeScript about the actual type of the value.
+
+3. **Avoiding `any`:** The `unknown` type is often used in scenarios where you would otherwise use `any`, but you want to maintain type safety.
+
+Example:
+
+```typescript
+function processValue(value: unknown) {
+  if (typeof value === 'string') {
+    // Use a type guard to narrow the type
+    console.log(value.toUpperCase());
+  } else {
+    // Without narrowing the type, you can't perform operations
+    console.log("Value is not a string");
+  }
+}
+
+let myValue: unknown;
+myValue = "Hello, TypeScript!";
+processValue(myValue);
+```
+
+In this example, we define a function `processValue` that takes an `unknown` value as a parameter. Inside the function, we use a type guard (`typeof value === 'string'`) to narrow down the type of `value` before we can safely call `toUpperCase()` on it. This ensures type safety and helps prevent runtime errors.
+
+Using `unknown` is a best practice in situations where you want to maintain type safety while working with values of uncertain or dynamic types. It's particularly useful when interacting with data from external sources, like user input or APIs, where you're unsure about the data's actual type.
+
+### class vs abstract class
+
+A class can be instantiated, while an abstract class cannot. You use an abstract class when you want to provide a base class for other classes to inherit from but don't want to create instances of the base class itself.
+
+### Interface Inheritance & Implementation Inheritance
+
+Interface inheritance (extends) is about defining the shape of an object, while implementation inheritance (implements) is about defining class behavior. A class can implement multiple interfaces, but it can extend only one class.
+
+Implements
+
+Yes, you can use generics in TypeScript interfaces to create parameterized interfaces. Generics in interfaces allow you to define interfaces that can work with a variety of data types. Here's an example of how to use generics in an interface:
+
+```typescript
+// Define a generic interface for a collection
+interface Collection<T> {
+  add(item: T): void;
+  remove(item: T): void;
+  contains(item: T): boolean;
+}
+
+// Implement the generic interface for a collection of strings
+class StringCollection implements Collection<string> {
+  private items: string[] = [];
+
+  add(item: string) {
+    this.items.push(item);
+  }
+
+  remove(item: string) {
+    const index = this.items.indexOf(item);
+    if (index !== -1) {
+      this.items.splice(index, 1);
+    }
+  }
+
+  contains(item: string) {
+    return this.items.includes(item);
+  }
+}
+
+
+```
+### Conditional type
+
+Conditional types in TypeScript allow you to create type definitions based on conditions. They are particularly useful when you want to perform type transformations or map one type to another based on some condition. Conditional types use the `extends` keyword to check a type and return a type accordingly. Here's an example to illustrate how conditional types work:
+
+```typescript
+type CheckNumber<T> = T extends number ? 'It is a number' : 'It is not a number';
+
+type Result1 = CheckNumber<42>; // Result1 is 'It is a number'
+type Result2 = CheckNumber<'hello'>; // Result2 is 'It is not a number'
+```
+
+### never in typescript
+
+The never type represents values that never occur. It's often used to indicate that a function will never return (e.g., it throws an exception).
+
+```jsx
+function throwError(message: string): never {
+  throw new Error(message);
+}
+
+```
+
+###  mapped type is in TypeScript.
+
+Mapped types create new types by transforming the properties of an existing type. They are useful for creating variations of types.
+
+```jsx
+
+type Optional<T> = {
+  [K in keyof T]?: T[K];
+};
+```
+
+###  keyof keyword in TypeScript, and how is it used?
+
+keyof is used to get the keys (property names) of an object type. It's often used in mapped types and type manipulation.
+
+```jsx
+type PersonKeys = keyof Person; // 'name' | 'age'
+```
+
+### Type vs Interface
+
+* interface is for defining object structures and class implementations, while type can represent any valid type.
+* type can be used with union, intersection, and mapped types.
+* Use interface for defining object shapes, and use type for union, intersection, and custom types.
+
 
 TypeScript is a statically typed superset of JavaScript that enhances JavaScript by adding static types and a few additional features. It was developed by Microsoft and has gained significant popularity for building large-scale JavaScript applications. Below, I'll explain various concepts related to TypeScript in depth:
 
