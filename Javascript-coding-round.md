@@ -460,6 +460,7 @@ console.log(displayMultiples);
 
 Basic JavaScript Problems:
 
+1. 
 1. Write a function to add two numbers.
 1. Create a function that checks if a given number is even or odd.
 1. Implement a function to find the largest element in an array.
