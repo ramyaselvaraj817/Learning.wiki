@@ -6,41 +6,27 @@
 2. providing auditors access to medical records that are relevant to insurance claims.
 3. Document Management System, implemented a feature for users to view, upload, and delete documents with permission-based access and authorization.
 
-Manager: Dan Bulzarik, team: Geo Min, Jay Park
+### OPTUM
 
 Optum serves customers through three businesses: Optum Health, Optum Insight and Optum Rx.
+Manager: Dan Bulzarik, team: Geo Min, Jay Park
+Location : Eden Prairie
 
-Location : North Carolina
-
-Project Components
+### Components 
 
 Creating a user-friendly UI for displaying medical documents and providing auditors access to relevant medical records for insurance claims involves designing a secure and efficient system. Here's a list of React components and other elements that you may need to build such a UI:
 
-1. **React Components**:
 
-   - **Document Viewer**: A component to display medical documents, supporting various formats such as PDF, images, and text. Consider using libraries like `react-pdf`, `react-image-gallery`, or custom components.
-
-   - **Search and Filter**: Components for searching and filtering medical records based on various criteria like patient name, date, diagnosis, etc.
-
-   - **Pagination**: If there are many records, pagination components allow users to navigate through multiple pages of records.
-
-   - **Document Upload**: A component for uploading new medical documents to the system.
-
-   - **User Authentication**: Components for user login and authentication to ensure that only authorized auditors can access the records.
-
-   - **User Profile**: A user profile component to manage auditor details, preferences, and permissions.
-
-   - **Access Control**: Components for managing access control lists (ACLs) or permissions to define which auditors can access specific records.
-
-   - **Document Metadata**: Components to display additional metadata about each medical document, such as the patient's name, date of service, and diagnosis.
-
-   - **Comments and Notes**: Components to add and view comments or notes related to each medical document, allowing auditors to leave comments or annotations.
-
+1. Filter Component: Enables users to filter records by various attributes like date, patient name, or insurance claim details.
+2. User Profile Component: Allows users to view and edit their profiles and preferences.
+3. Access Logs Component: Displays access logs and audit trails for auditors and administrators.
    - **Audit Trails**: Display a history of actions taken on each medical document, including who accessed it and when.
+4. Usability Testing Component: Used internally for conducting usability tests and collecting user feedback.
+5. Compliance Indicator Component: Indicates compliance status for medical records and documents.
+6. Various bugs
+7. Pagination: If there are many records, pagination components allow users to navigate through multiple pages of records.
+8. Access Control: Components for managing access control lists (ACLs) or permissions to define which auditors can access specific records.
 
-   - **Notifications**: Components to display notifications or alerts to auditors regarding important updates or changes to documents.
-
-   - **Dashboard**: If necessary, a dashboard summarizing key information related to insurance claims, document access, and progress.
 
 ### ORACLE
 
@@ -55,7 +41,7 @@ The "JET Cookbook" is a resource provided by Oracle Corporation to help develope
 
 * Designed, implemented, and tested Preact Link, Image, Menu data driven components.
 * Implemented Oracle CorePack cookbook build commands and site.
-* Reviewed Oracle JET Security release and improved XSS, CSP, 3rd party, fortify, and companion audits.
+* Reviewed Oracle JET Security release and improved XSS, CSP, 3rd party, fortify, and companion audits, JET Audit Framework
 * Identified and reviewed security vulnerability issues and submitted reports before every JET release.
 * Developed typography, text interpolation & custom hooks.
 
@@ -73,8 +59,68 @@ The "JET Cookbook" is a resource provided by Oracle Corporation to help develope
 * Implemented the multi-screen interface, including login for the Cognitive Solution application.
 * Built a NodeJS app for monitoring Watson APIs.
 
-## 2. Describe your recent project experience
+## Tools used
 
+### Performance monitoring tools
+
+1. **Chrome DevTools**:
+   - **Performance Tab**: Network throttling, CPU throttling - technique used to intentionally limit or reduce the speed and quality of a network connection for testing, optimization, or simulation purposes. It involves artificially decreasing the available network bandwidth, increasing latency, and introducing packet loss to mimic conditions similar to those encountered in real-world, often suboptimal, network environments.
+
+2. **React Profiler**:
+   - React Profiler is a built-in tool for React developers. It helps you analyze the component rendering times, identify re-renders, and pinpoint performance issues. 
+- Flamegraph - why did this render, rendered at time
+- Ranked
+- Timeline
+
+3. **Lighthouse**:
+   - Lighthouse is an open-source tool for auditing and improving web page quality. It evaluates your application's performance, accessibility, best practices, and more. Lighthouse is available in Chrome DevTools and as a standalone tool.
+
+- it shows Performance, accessibility, SEO,  Best Practice, Progressive Web APP 
+
+- Under performance - perofrmance score will be calculated, first contentful paint, Largest contentful paint, Cumulative layout shift, speed index, it shows ooportunities to improve
+
+4. **Web Vitals**:
+   - Web Vitals are a set of user-centric metrics introduced by Google that measure key aspects of web performance. Tools like Web Vitals extensions for browsers help you monitor and improve metrics like Largest Contentful Paint (LCP) < 2.5 seconds, First Input Delay (FID) < 100 milliseconds, and Cumulative Layout Shift (CLS) <0.1
+
+5. **Performance Budgeting**:
+   - Establishing a performance budget is an effective way to track and limit the size and number of assets (e.g., JavaScript, CSS, images) your application loads. Tools like Webpack Bundle Analyzer and Source Map Explorer can help you analyze bundle sizes and enforce budget limits.
+
+
+```javascript
+const webpack = require('webpack');
+
+module.exports = {
+  // Other Webpack configuration settings
+
+  performance: {
+    hints: process.env.NODE_ENV === 'production' ? 'warning' : false,
+    maxAssetSize: 250000, // 250 KB (in bytes)
+    maxEntrypointSize: 250000, // 250 KB (in bytes)
+
+  },
+
+  optimization: {
+    usedExports: true, // Enable the usedExports optimization
+  },
+  plugins: [
+    // Other plugins
+    new BundleAnalyzerPlugin(), // Optional: Generates a bundle report for analysis
+  ],
+};
+```
+
+6. **React DevTools**:
+   - React DevTools, a browser extension, provides insights into the component tree, state, and props of your React application. It's valuable for debugging and optimizing React-specific aspects of your application.
+
+7. **Third-Party Performance Tools**:
+   - Tools like Pingdom, GTmetrix, and WebPageTest allow you to analyze your web application's performance from external perspectives. They provide insights into loading times, asset sizes, and server response times.
+
+8. **Webpack Analyzers**:
+   - Tools like Webpack Bundle Analyzer and source-map-explorer can help you visualize and analyze the size and dependencies of your JavaScript bundles.
+
+
+
+## 2. Describe your recent project experience
 
 ### detail only if needed 
 As you know I worked for Optum Insights recently and they handle medical records and data. One of the key services is to offer solution to bills and claim management. our design team designed a portal for users to track medical records that are relevant to claims, view medical history.
@@ -85,9 +131,9 @@ As you know I worked for Optum Insights recently and they handle medical records
 **Project overview**
 * Our Project consists of front end, backend team and we worked closely with product team to deliver the solution
 * I'm part of the front end team, we're responsible for building front end web interfaces usign React, Redux consuming the api backend team provide us
-* since much of the work happen parallel,  we first create a wiki which has api design of our component and share across team to first agree upon. 
+* since much of the work happen parallel,  we first create a confluence wiki which has api design of our component and share across team to first agree upon. 
 * we initially test the sample data from api using  postman. 
-* our api services are written in NodeJS we use Jenkins for scheduling automated build jobs. 
+* our api services are written in Java we use Jenkins for scheduling automated build jobs. 
 * Everyone on our team can pick up a diverse range of ticket that would touch upon many layers of services which is good for us to get that exposure.
 * I touched portions of our application including working on NodeJs, Jenkins but i spent most of my time working on React. 
 
@@ -107,7 +153,6 @@ As you know I worked for Optum Insights recently and they handle medical records
 * then we have retrospective at the end of the sprint
 * our project is about to release beta in few days
 
-Certainly, here's how you could present your experience as a Senior Front End Developer with 7.5 years of experience in JavaScript and TypeScript, including 4 years of working with React, Redux, useCallback, useMemo, hooks, and recent experience working on a user-friendly UI project for displaying medical documents to an interviewer:
 
 ---
 
