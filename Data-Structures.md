@@ -237,6 +237,29 @@ console.log(longest); // Output: "jumped"
 
 ```
 
+### 9. Flatten Array
+
+```jsx
+function flattenToDepth(arr, depth) {
+  if (depth === 1) {
+    return arr.reduce((acc, val) => acc.concat(val), []);
+  } else {
+    return arr.reduce((acc, val) => {
+      if (Array.isArray(val)) {
+        return acc.concat(flattenToDepth(val, depth - 1));
+      } else {
+        return acc.concat(val);
+      }
+    }, []);
+  }
+}
+
+// Example usage:
+const multiDimArray = [1, [2, [3, 4], 5], [6, [7, [8]], 9]];
+const depth = 2;
+const flattenedArray = flattenToDepth(multiDimArray, depth);
+console.log(flattenedArray); // Output: [1, 2, 3, 4, 5, 6, 7, [8], 9]
+```
 ## HashMap
 
 ### 1.  First Recurring character in an array
