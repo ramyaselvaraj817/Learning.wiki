@@ -43,6 +43,66 @@ choose based on
 * **First Input Delay (FID)** measures interactivity. To provide a good user experience, pages should have a FID of **100 milliseconds** or less.
 * **Cumulative Layout Shift (CLS)** measures visual stability. To provide a good user experience, pages should maintain a CLS of **0.1.** or less.
 
+### Improve LCP & FID: 
+
+Improving Largest Contentful Paint (LCP) in a React application is crucial for providing a better user experience and optimizing your website's performance. LCP measures the loading time of the largest content element on a web page, typically an image or text block. To achieve an LCP of less than 2.5 seconds, follow these optimization techniques:
+
+1. **Optimize Images and Media**:
+   - Compress and resize images to reduce their file size.
+   - Use modern image formats like WebP.
+   - Utilize responsive images with the `srcset` attribute.
+   - Lazy load images below the fold.
+   - Use the `loading="lazy"` attribute for images to enable the native lazy loading.
+
+2. **Minimize Render-Blocking Resources**:
+   - Eliminate or defer render-blocking JavaScript and CSS.
+   - Load critical CSS inline to speed up the initial rendering.
+   - Use code-splitting to reduce the amount of JavaScript loaded initially.
+
+3. **Enable Browser Caching**:
+   - Utilize browser caching to store assets like images, fonts, and scripts in the browser's cache, reducing the need to re-download them on subsequent visits.
+
+4. **Reduce Server Response Time**:
+   - Optimize server-side code and database queries to reduce response times.
+   - Use a content delivery network (CDN) to serve content from geographically closer servers.
+
+5. **Optimize Web Fonts**:
+   - Limit the number of web fonts and weights used in your application.
+   - Preload web fonts using the `link` or `font-display` CSS property.
+
+6. **Use Efficient Components**:
+   - Optimize React components for efficient rendering.
+   - Use the React Profiler to identify and fix performance bottlenecks.
+   - Implement shouldComponentUpdate or use PureComponent/React.memo to avoid unnecessary re-renders.
+
+7. **Implement a Content Delivery Network (CDN)**:
+    - Use a CDN to distribute assets closer to the end-users, reducing latency.
+
+8. **Serve Resources Over HTTP/2**:
+    - Ensure your server supports HTTP/2 -  primary protocol for transferring data over the web, which enables faster resource loading through multiplexing and other features.
+
+9. **Reduce DOM Size and Complexity**:
+    - Minimize the number of DOM elements and nested structures.
+    - Use the `rel="noopener"` attribute for external links to avoid increased browser resource consumption.
+
+### Improve CLS
+
+Cumulative Layout Shift (CLS) is a web performance metric that measures visual stability on a web page. A good user experience includes minimizing unexpected layout shifts, and achieving a low CLS score is essential. To improve CLS, consider the following strategies:
+
+1. **Reserve Space for Images and Media**:
+   - For images and media elements, set explicit dimensions (width and height) in the HTML. This helps the browser allocate the appropriate space for the content, reducing layout shifts.
+
+2. **Use the `aspect-ratio` Property**:
+   - The `aspect-ratio` CSS property allows you to maintain the aspect ratio of an element, which can prevent layout shifts when the content loads.
+
+Defining an Aspect Ratio:
+
+You can set the aspect-ratio property on an element to define its aspect ratio. The property takes a value in the form of width/height, where both width and height are numeric values. For example, if you want a 16:9 aspect ratio, you would write:
+
+.container {
+  aspect-ratio: 16 / 9;
+}
+
 Tools used to measure performance
 
 1. https://pagespeed.web.dev/
@@ -247,6 +307,17 @@ In summary, tree shaking, when properly configured in Webpack, helps you elimina
 ### 4. Fortify - to audit -static code analysis
 ### 5. Authentication - accessed by right persion
 ### 6. Authorization - access based on user role / better to always be controlled by server
+### 7. code practices
+
+ 1. `rel="noopener"` is an HTML attribute used in anchor (`<a>`) tags to specify how the browser should handle the navigation of a link when it's clicked. It is primarily used to enhance security and prevent potential security vulnerabilities like cross-site scripting (XSS) attacks. Here's what `rel="noopener"` means:
+
+- **noopener**: When a link with `rel="noopener"` is clicked, it instructs the browser to open the destination URL in a new browsing context or tab, while preventing the new tab from having access to the `window.opener` object of the originating page. 
+
+```html
+<a href="https://example.com" target="_blank" rel="noopener">Visit Example.com</a>
+```
+
+
 
 ## 6. How to keep yourself updated with changing technologies
 
@@ -499,3 +570,7 @@ self service tool for API
 * Import useQuery from react-query to fetch data. Provide the query key and a function to execute the GraphQL request.
 * useQuery will manage caching, data retrieval, and background data synchronization.
 * Inside your React components, use the custom hooks and useQuery to fetch and manage data.
+
+
+### Content management system - slots
+
