@@ -299,25 +299,78 @@ By following these steps, Webpack will perform tree shaking during the build pro
 
 In summary, tree shaking, when properly configured in Webpack, helps you eliminate dead code, reducing the size of your JavaScript bundle and improving the performance of your application."
 ## 4. Architecture of React / Redux
+
 ## 5. How to secure React Application
 
-### 1. Dependency vulnerability - dependency code can contain malicious code - watch for 3rd party code updates, security fix
-### 2. npm audit fix
-### 3. CSP rules
-### 4. Fortify - to audit -static code analysis
-### 5. Authentication - accessed by right persion
-### 6. Authorization - access based on user role / better to always be controlled by server
-### 7. code practices
+1. Use default data binding with curly braces ({}) and React will automatically escape values to protect against XSS attacks. Note that this protection only occurs when rendering textContent and not when rendering HTML attributes.
+2. Avoid dynamic attribute values without custom validation. ```jsx <form action={data}>```
+3. watchout for dangerous url
 
- 1. `rel="noopener"` is an HTML attribute used in anchor (`<a>`) tags to specify how the browser should handle the navigation of a link when it's clicked. It is primarily used to enhance security and prevent potential security vulnerabilities like cross-site scripting (XSS) attacks. Here's what `rel="noopener"` means:
+```jsx
+function validateURL(url) {
+  const parsed = new URL(url)
+  return ['https:', 'http:'].includes(parsed.protocol)
+}
+
+<a href={validateURL(url) ? url : ''}>Click here!</a>
+
+```
+4. Sanitize and render HTML
+
+```jsx
+
+import purify from "dompurify";
+<div dangerouslySetInnerHTML={{ __html:purify.sanitize(data) }} />
+
+```
+dangerouslySetInnerHTML is a property that enables developers to directly insert html content within an HTML element found in a React app.
+
+5. Snyk VS code extension to alert you of any known vulnerabilities in your project.
+
+6. Avoid vulnerable versions of the react and react-dom by verifying that you are on the latest version using npm outdated to see the latest versions.
+7. Use the ESLint React security config to detect security issues in our code base.
+8. A Content Security Policy (CSP) is a security feature that helps prevent Cross-Site Scripting (XSS) and other code injection attacks by specifying which resources are allowed to be loaded and executed by a web page. To set up a strict CSP header in your HTML, you can specify the allowed sources for various types of content, such as scripts, styles, and images. Here's an example of a strict CSP header with various rules:
+
+```html
+<meta http-equiv="Content-Security-Policy"
+    default-src 'none'                  // By default, disallow all content
+    script-src 'self'                   // Allow scripts from the same origin
+    style-src 'self'                    // Allow styles from the same origin
+    img-src 'self'                     // Allow images from the same origin
+    connect-src 'self'                 // Allow XMLHttpRequest, WebSocket, and Fetch requests to the same origin
+    font-src 'self'                    // Allow fonts from the same origin
+    object-src 'none'                  // Disallow plugins like Flash
+    frame-ancestors 'none'             // Disallow framing the page in an iframe
+    upgrade-insecure-requests         // Upgrade HTTP requests to HTTPS
+    block-all-mixed-content           // Block mixed content (HTTP resources on HTTPS pages)
+    base-uri 'self'                   // Restrict the document's base URL
+    form-action 'self'                // Define where forms can submit
+    require-trusted-types-for 'script'; // Require Trusted Types for inline scripts
+```
+
+
+9. OWASP stands for the Open Web Application Security Project
+- Broken authenticaion
+- Broken access control
+- XSS
+- Sensitive data exposure
+
+
+10. Dependency vulnerability - dependency code can contain malicious code - watch for 3rd party code updates, security fix
+11. npm audit fix
+12. CSP rules
+13. Fortify - to audit -static code analysis
+14. Authentication - accessed by right persion
+15. Authorization - access based on user role / better to always be controlled by server
+16. code practices
+
+17. `rel="noopener"` is an HTML attribute used in anchor (`<a>`) tags to specify how the browser should handle the navigation of a link when it's clicked. It is primarily used to enhance security and prevent potential security vulnerabilities like cross-site scripting (XSS) attacks. Here's what `rel="noopener"` means:
 
 - **noopener**: When a link with `rel="noopener"` is clicked, it instructs the browser to open the destination URL in a new browsing context or tab, while preventing the new tab from having access to the `window.opener` object of the originating page. 
 
 ```html
 <a href="https://example.com" target="_blank" rel="noopener">Visit Example.com</a>
 ```
-
-
 
 ## 6. How to keep yourself updated with changing technologies
 
