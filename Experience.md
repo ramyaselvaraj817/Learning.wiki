@@ -118,6 +118,55 @@ module.exports = {
 8. **Webpack Analyzers**:
    - Tools like Webpack Bundle Analyzer and source-map-explorer can help you visualize and analyze the size and dependencies of your JavaScript bundles.
 
+### Security auditing tools
+
+Performing security auditing in a React application is crucial to identify and mitigate potential security vulnerabilities. There are several tools and resources available for security auditing in React applications:
+
+1. **Static Code Analysis Tools:**
+   - ESLint: A popular JavaScript linter that can be extended with security-related rules.
+   - TSLint: Linter for TypeScript code that includes security-focused rules.
+
+eslint-plugin-security && eslint-plugin-xss
+
+```jsx
+no-eval: To prevent the use of eval(), which can introduce security vulnerabilities.
+no-inner-declarations: To prevent variable or function declarations within a block.
+no-new-func: To disallow the use of the Function constructor.
+```
+
+2. **Dependency Scanning Tools:**
+   - npm audit A built-in tool for auditing Node.js packages and identifying known vulnerabilities.
+   - Snyk A tool to identify and fix security vulnerabilities in open-source dependencies.
+
+3. **Security Testing Tools:**
+   - OWASP ZAP: An open-source penetration testing tool for finding vulnerabilities in web applications.
+   - Fortify - Static code analysis tool which lists down all vulnerabilties and possible fix
+   - JAF - JET Audit framework
+
+4. **Dynamic Application Security Testing (DAST) Tools:**
+   - [Burp Suite](https://portswigger.net/burp): A security testing tool for scanning web applications for vulnerabilities.
+   - [Netsparker](https://www.netsparker.com/): A web application security scanner that can identify security flaws.
+
+5. **Security Headers Analysis:**
+   - [SecurityHeaders.io](https://securityheaders.com/): An online tool to analyze HTTP response headers for security issues.
+   - [Mozilla Observatory](https://observatory.mozilla.org/): An online scanner that checks for various security headers and configurations.
+
+6. **Content Security Policy (CSP) Testing:**
+   - CSP Evaluator A tool to evaluate your website's Content Security Policy.
+   - CSP Builder: A tool to help generate Content Security Policy headers.
+
+7. **Secure Coding Guides and Checklists:**
+   - OWASP Top Ten The top ten web application security risks.
+   
+8. **Code Quality and Best Practices Tools:**
+   - SonarQube A code quality and security analysis tool that supports multiple languages.
+ 
+9. **Secure Authentication Libraries:**
+    - Use libraries like [Auth0](https://auth0.com/), [Okta](https://www.okta.com/), or [Firebase Authentication](https://firebase.google.com/docs/auth) for secure user authentication and authorization.
+
+
+### Testing
+
 
 
 ## 2. Describe your recent project experience
