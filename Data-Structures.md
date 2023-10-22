@@ -262,3 +262,434 @@ console.log(firstRecurringChar); // Output: 'B'
 
 ## LinkedList
 
+### 1. Reverse singly linked List
+
+```jsx
+
+class ListNode {
+    constructor(val) {
+        this.val = val;
+        this.next = null;
+    }
+}
+
+function reverseLinkedList(head) {
+    let prev = null;
+    let current = head;
+
+    while (current !== null) {
+        const nextNode = current.next;
+        current.next = prev;
+        prev = current;
+        current = nextNode;
+    }
+
+    return prev;
+}
+
+// Helper function to display the reversed linked list
+function displayLinkedList(head) {
+    let current = head;
+    while (current !== null) {
+        console.log(current.val);
+        current = current.next;
+    }
+}
+
+// Create a sample linked list
+const node1 = new ListNode(1);
+const node2 = new ListNode(2);
+const node3 = new ListNode(3);
+node1.next = node2;
+node2.next = node3;
+
+console.log("Original Linked List:");
+displayLinkedList(node1);
+
+// Reverse the linked list
+const reversedList = reverseLinkedList(node1);
+
+console.log("Reversed Linked List:");
+displayLinkedList(reversedList);
+
+
+```
+
+### 2. Detect a cycle
+
+```jsx
+
+class ListNode {
+    constructor(val) {
+        this.val = val;
+        this.next = null;
+    }
+}
+
+function hasCycle(head) {
+    if (!head || !head.next) {
+        return false; // No cycle if there are less than 2 nodes
+    }
+
+    let slow = head;
+    let fast = head;
+
+    while (fast && fast.next) {
+        slow = slow.next;      // Move the slow pointer by one step
+        fast = fast.next.next; // Move the fast pointer by two steps
+
+        if (slow === fast) {
+            return true; // If the two pointers meet, there is a cycle
+        }
+    }
+
+    return false; // If fast reaches the end, there is no cycle
+}
+
+// Create a sample linked list with a cycle
+const node1 = new ListNode(3);
+const node2 = new ListNode(2);
+const node3 = new ListNode(0);
+const node4 = new ListNode(-4);
+node1.next = node2;
+node2.next = node3;
+node3.next = node4;
+node4.next = node2; // Create a cycle
+
+const hasCycleResult = hasCycle(node1);
+console.log(hasCycleResult); // Output: true (a cycle is detected)
+
+
+```
+
+### 3. Find middle of LinkedList
+
+```jsx
+
+class ListNode {
+    constructor(val) {
+        this.val = val;
+        this.next = null;
+    }
+}
+
+function findMiddle(head) {
+    if (!head) {
+        return null; // Return null for an empty list
+    }
+
+    let slow= head;
+    let fast= head;
+
+    while (fast && fast.next) {
+        slow= slow.next;      // Move the slow by one step
+        fast= fast.next.next;         // Move the fast by two steps
+    }
+
+    return slow; // The tortoise will be at the middle when the hare reaches the end
+}
+
+// Create a sample linked list
+const node1 = new ListNode(1);
+const node2 = new ListNode(2);
+const node3 = new ListNode(3);
+const node4 = new ListNode(4);
+const node5 = new ListNode(5);
+node1.next = node2;
+node2.next = node3;
+node3.next = node4;
+node4.next = node5;
+
+const middleNode = findMiddle(node1);
+console.log(middleNode.val); // Output: 3 (the middle element)
+
+
+```
+
+### 4. Merge two sorted linkedlist
+
+```jsx
+
+class ListNode {
+    constructor(val) {
+        this.val = val;
+        this.next = null;
+    }
+}
+
+function mergeTwoSortedLists(l1, l2) {
+    const dummyHead = new ListNode(-1); // Create a dummy head to simplify code
+    let current = dummyHead;
+
+    while (l1 !== null && l2 !== null) {
+        if (l1.val < l2.val) {
+            current.next = l1;
+            l1 = l1.next;
+        } else {
+            current.next = l2;
+            l2 = l2.next;
+        }
+        current = current.next;
+    }
+
+    // If one of the lists is exhausted, link the rest of the other list
+    if (l1 !== null) {
+        current.next = l1;
+    }
+    if (l2 !== null) {
+        current.next = l2;
+    }
+
+    return dummyHead.next; // Return the merged list (skip the dummy head)
+}
+
+// Create two sorted linked lists
+const list1 = new ListNode(1);
+list1.next = new ListNode(2);
+list1.next.next = new ListNode(4);
+
+const list2 = new ListNode(1);
+list2.next = new ListNode(3);
+list2.next.next = new ListNode(5);
+
+const mergedList = mergeTwoSortedLists(list1, list2);
+
+// Function to display the merged linked list
+function displayLinkedList(head) {
+    let current = head;
+    while (current !== null) {
+        console.log(current.val);
+        current = current.next;
+    }
+}
+
+console.log("Merged Linked List:");
+displayLinkedList(mergedList);
+
+
+```
+
+### Reverse Doubly linked List
+
+```jsx
+
+class DoublyListNode {
+    constructor(val) {
+        this.val = val;
+        this.next = null;
+        this.prev = null;
+    }
+}
+
+class DoublyLinkedList {
+    constructor() {
+        this.head = null;
+        this.tail = null;
+    }
+
+    // Other methods for inserting nodes, etc. (not shown here)
+
+    // Reverse the doubly linked list
+    reverse() {
+        let current = this.head; // Initialize a pointer at the current head node
+        while (current) {
+            // Swap the next and prev pointers of the current node
+            const temp = current.next;
+            current.next = current.prev;
+            current.prev = temp;
+
+            if (!temp) {
+                // Update the head as the tail when we reach the end
+                this.tail = this.head;
+                this.head = current;
+            }
+
+            current = temp; // Move to the next node in the original direction
+        }
+    }
+}
+
+// Example usage:
+const doublyLinkedList = new DoublyLinkedList();
+doublyLinkedList.append(1);
+doublyLinkedList.append(2);
+doublyLinkedList.append(3);
+
+console.log("Original Doubly Linked List:");
+console.log(doublyLinkedList.toArray());
+
+doublyLinkedList.reverse();
+
+console.log("Reversed Doubly Linked List:");
+console.log(doublyLinkedList.toArray());
+
+
+```
+
+## Stack and Queues
+
+### 1. Valid Parantheses
+
+```jsx
+function isValidParentheses(s) {
+    const stack = [];
+    const parenthesesMap = {
+        '(': ')',
+        '[': ']',
+        '{': '}'
+    };
+
+    for (let char of s) {
+        if (parenthesesMap[char]) {
+            // If it's an opening parenthesis, push it onto the stack
+            stack.push(char);
+        } else {
+            // If it's a closing parenthesis
+            if (stack.length === 0) {
+                // If the stack is empty, it's invalid
+                return false;
+            }
+
+            const lastOpenParenthesis = stack.pop();
+            if (parenthesesMap[lastOpenParenthesis] !== char) {
+                // If the last opening parenthesis doesn't match the current closing one, it's invalid
+                return false;
+            }
+        }
+    }
+
+    // If the stack is empty at the end, it's valid
+    return stack.length === 0;
+}
+
+// Test cases
+console.log(isValidParentheses("()")); // true
+console.log(isValidParentheses("()[]{}")); // true
+console.log(isValidParentheses("(]")); // false
+console.log(isValidParentheses("([)]")); // false
+console.log(isValidParentheses("{[]}")); // true
+
+
+```
+
+### 2. Stack using Queue and queue using stacks
+
+### Implementing a Queue Using Stacks
+
+A queue is a data structure with two main operations: `enqueue` (adding an element to the end) and `dequeue` (removing an element from the front). You can implement a queue using two stacks. One stack, `stack1`, is used for enqueueing elements, and the other stack, `stack2`, is used for dequeueing elements.
+
+Here's the implementation:
+
+```javascript
+class QueueUsingStacks {
+    constructor() {
+        this.stack1 = [];
+        this.stack2 = [];
+    }
+
+    enqueue(x) {
+        // Simply push the element onto stack1
+        this.stack1.push(x);
+    }
+
+    dequeue() {
+        // If stack2 is empty, transfer elements from stack1 to stack2 in reverse order
+        if (this.stack2.length === 0) {
+            while (this.stack1.length > 0) {
+                this.stack2.push(this.stack1.pop());
+            }
+        }
+        
+        // Pop the front element from stack2
+        return this.stack2.pop();
+    }
+
+    isEmpty() {
+        return this.stack1.length === 0 && this.stack2.length === 0;
+    }
+}
+```
+
+**Explanation:**
+- In this implementation, the `enqueue` operation is straightforward. You simply push the element onto `stack1`.
+
+- For the `dequeue` operation, you need to ensure that the front element is at the top of `stack2` to simulate the behavior of a queue. If `stack2` is empty, you transfer elements from `stack1` to `stack2` to reverse their order.
+
+- The `isEmpty` method checks if both `stack1` and `stack2` are empty, indicating that the queue is empty.
+
+### Implementing Stacks Using a Queue
+
+A stack is a data structure with two main operations: `push` (adding an element to the top) and `pop` (removing an element from the top). You can implement a stack using a single queue. Here's the implementation:
+
+```javascript
+class StackUsingQueue {
+    constructor() {
+        this.queue = [];
+    }
+
+    push(x) {
+        // Get the current size of the queue (the number of elements)
+        const size = this.queue.length;
+
+        // Add the new element to the queue
+        this.queue.push(x);
+
+        // Rotate the elements to make the new element at the front
+        for (let i = 0; i < size; i++) {
+            this.queue.push(this.queue.shift());
+        }
+    }
+
+    pop() {
+        return this.queue.shift();
+    }
+
+    isEmpty() {
+        return this.queue.length === 0;
+    }
+}
+```
+
+**Explanation:**
+- In this implementation, the `push` operation is implemented by first getting the current size of the queue (the number of elements), then adding the new element to the queue. After that, we rotate the elements in the queue by shifting them repeatedly until the new element becomes the front element.
+
+- The `pop` operation simply dequeues the front element from the queue.
+
+- The `isEmpty` method checks if the queue is empty.
+
+### 3. Trapping Rain water
+
+```jsx
+
+function trap(height) {
+    if (height.length < 3) return 0; // Not enough bars to trap water
+
+    let leftMax = 0; // Initialize the maximum height on the left side
+    let rightMax = 0; // Initialize the maximum height on the right side
+    let left = 0; // Initialize the left pointer
+    let right = height.length - 1; // Initialize the right pointer
+    let trappedWater = 0; // Initialize the total trapped water
+
+    while (left < right) {
+        leftMax = Math.max(leftMax, height[left]);
+        rightMax = Math.max(rightMax, height[right]);
+
+        if (leftMax < rightMax) {
+            // Water trapped at the left pointer depends on leftMax
+            trappedWater += leftMax - height[left];
+            left++;
+        } else {
+            // Water trapped at the right pointer depends on rightMax
+            trappedWater += rightMax - height[right];
+            right--;
+        }
+    }
+
+    return trappedWater;
+}
+
+
+
+
+```
+
