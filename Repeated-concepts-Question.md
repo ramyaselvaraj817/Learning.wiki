@@ -571,6 +571,73 @@ self service tool for API
 * useQuery will manage caching, data retrieval, and background data synchronization.
 * Inside your React components, use the custom hooks and useQuery to fetch and manage data.
 
+### Jenkins
+
+* Jenkins is an open-source automation server that is primarily used for continuous integration and continuous delivery (CI/CD) in software development. It automates the building, testing, and deployment of applications, making the development and release process more efficient and reliable.
+
+* Version Control: We use a version control system like Git to manage our source code. Developers commit their changes to a central repository.
+
+* Triggering Builds: Whenever a developer pushes code to the repository, Jenkins can be configured to detect these changes automatically. It can trigger a build process whenever new code is pushed to the repository.
+
+* Build Process: Jenkins runs a predefined build process that could include tasks like compiling code, running tests, and generating build artifacts.
+
+* Automated Testing: After the build process, Jenkins can execute automated tests on the application to ensure that it works correctly.
+
+* Reporting: Jenkins generates reports on the build and test results, which can be sent to the development team for review.
+
+* Deployment: Once the build and testing stages are successful, Jenkins can automatically deploy the application to a staging or production server. It can also handle deployments to multiple environments based on specific conditions
+
+```jsx
+pipeline {
+    agent any
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                // Checkout your source code from your version control system.
+                checkout scm
+            }
+        }
+        
+        stage('Build') {
+            steps {
+                // Execute your build script (e.g., for a Node.js project).
+                sh 'npm install'
+                sh 'npm run build'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                // Execute your testing script (e.g., unit tests).
+                sh 'npm test'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                // Execute your deployment script (e.g., deploy to a server or cloud platform).
+                sh 'npm run deploy'
+            }
+        }
+    }
+    
+    post {
+        success {
+            // Additional steps to run when the pipeline succeeds.
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            // Additional steps to run when the pipeline fails.
+            echo 'Pipeline failed!'
+        }
+    }
+}
+
+
+
+
+```
 
 ### Content management system - slots
 
