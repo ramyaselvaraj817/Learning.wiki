@@ -626,6 +626,61 @@ Using portals in React is particularly useful when creating modals because it al
    <div id="modal-root"></div>
    ```
 
+### Modal with Styles
+```jsx
+import React, { useState } from 'react';
+
+// Basic CSS for the modal (you can customize this)
+const modalStyles = {
+  overlay: {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modal: {
+    backgroundColor: '#fff',
+    borderRadius: '5px',
+    padding: '20px',
+    boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
+    maxWidth: '80%',
+  },
+};
+
+const Modal = ({ isOpen, onClose, children }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div style={modalStyles.overlay}>
+      <div style={modalStyles.modal}>
+        <button onClick={onClose} style={{ float: 'right', cursor: 'pointer' }}>
+          Close
+        </button>
+        {children}
+      </div>
+    </div>
+  );
+};
+
+export default function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setIsModalOpen(true)}>Open Modal</button>
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+        <h2>Modal Content</h2>
+        <p>This is the content of the modal.</p>
+      </Modal>
+    </div>
+  );
+}
+```
 ### 9. Pagination
 
 Creating a pagination component in React is a common task when dealing with large sets of data. Here, I'll show you how to create a basic pagination component using sample API data. For this example, I'll use the `jsonplaceholder.typicode.com` API, which provides sample data.
