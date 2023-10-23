@@ -167,7 +167,21 @@ no-new-func: To disallow the use of the Function constructor.
 
 ### Testing
 
+### GIT
 
+### git pull 
+fetches changes from a remote repository and merges them into the current branch.
+
+### git fetch
+ only fetches changes from a remote repository but does not perform the merge. It allows you to see what changes are available before merging.
+
+### git cherrypick
+
+"cherry-picking" refers to the process of selecting and applying a specific commit from one branch to another. It allows you to take a single commit (or a range of commits) from one branch and apply it to another branch. This can be useful when you want to bring in a specific change from one branch without merging the entire branch.
+
+```jsx 
+git cherry-pick <commit-SHA>
+```
 
 ## 2. Describe your recent project experience
 
