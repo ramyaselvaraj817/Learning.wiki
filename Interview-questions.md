@@ -697,8 +697,142 @@ After performing cleanup, call process.exit(0) to gracefully exit the applicatio
 * Integer to Roman
 * package json vs yarn
 * cherry pick
-* what is singlePage application
-* immutablejs
+### what is singlePage application
+A Single Page Application (SPA) is a type of web application or website that interacts with the user by dynamically rewriting the current page rather than loading entire new pages from the server. In a SPA, the web page is loaded once, typically as an initial HTML file, and the subsequent content is fetched, processed, and rendered using JavaScript. 
+### immutablejs
+
+**Immutable.js** is a library for JavaScript that provides a set of immutable data structures and utilities for managing data in an immutable way. It is often used in Redux applications to help manage the state of the application in a predictable and efficient manner. Immutable.js ensures that data is not mutated directly, which is a fundamental concept in Redux and helps prevent unintentional side effects in your application.
+
+Here's how Immutable.js can be used in a Redux application:
+
+**1. Installation**:
+
+To use Immutable.js in your Redux project, you need to install it using a package manager like npm or Yarn:
+
+```bash
+npm install immutable
+```
+
+**2. Creating Immutable Data Structures**:
+
+You can create Immutable.js data structures like `Map` and `List` to store your Redux state. These data structures ensure that the state remains immutable and can be efficiently updated:
+
+```javascript
+import { Map, List } from 'immutable';
+
+const initialState = Map({
+  todos: List([]),
+  user: Map({}),
+});
+```
+
+**3. Updating State**:
+
+In Redux, you should not directly mutate the state. Instead, you create new copies of the state when making updates. Immutable.js provides methods for creating these new copies efficiently:
+
+```javascript
+const addTodo = (state, text) => {
+  return state.update('todos', todos => todos.push(text));
+};
+```
+
+**4. Reducers**:
+
+In your Redux reducers, you can use Immutable.js to handle state updates in an immutable way. For example:
+
+```javascript
+import { Map, List } from 'immutable';
+
+const initialState = Map({
+  todos: List([]),
+  user: Map({}),
+});
+
+function rootReducer(state = initialState, action) {
+  switch (action.type) {
+    case 'ADD_TODO':
+      return addTodo(state, action.text);
+    // Handle other actions here
+    default:
+      return state;
+  }
+}
+```
+
+**5. Selectors**:
+
+Immutable.js can be used in selectors to retrieve data from the state:
+
+```javascript
+export const selectTodos = state => state.get('todos');
+export const selectUser = state => state.get('user');
+```
+
+**6. Integration with Redux**:
+
+To use Immutable.js in your Redux project, you may need to integrate it with other Redux libraries, such as `redux-immutable` or `immutable-reducer`. These libraries help ensure that your Redux store works seamlessly with Immutable.js.
+
+```javascript
+import { createStore } from 'redux';
+import { combineReducers } from 'redux-immutable';
+import rootReducer from './reducers';
+
+const store = createStore(combineReducers(rootReducer));
+```
+
+
+
 * how to cache in front end
-* how to cache in backend
-* map vs set
+### how to cache in backend
+
+For distributed caching, consider libraries like redis, node-cache, or memcached.
+
+### map vs set
+
+Maps are designed for storing key-value associations and are used when you need to look up values by keys. Sets, on the other hand, are used for maintaining collections of unique values without any key-value pairs. 
+
+**CRUD operations on a Map:**
+
+```javascript
+// Create a new Map
+const myMap = new Map();
+
+// Create
+myMap.set('key1', 'value1');
+myMap.set('key2', 'value2');
+
+// Read
+console.log(myMap.get('key1')); // Output: 'value1'
+
+// Update
+myMap.set('key1', 'new_value');
+
+// Delete
+myMap.delete('key2');
+```
+
+**CRUD operations on a Set:**
+
+```javascript
+// Create a new Set
+const mySet = new Set();
+
+// Create
+mySet.add('value1');
+mySet.add('value2');
+mySet.add('value2'); // Won't be added because it's a duplicate
+
+// Read
+console.log(mySet.has('value1')); // Output: true
+
+// Update (Sets do not provide a direct way to update values as they are meant for unique values)
+
+// Delete
+mySet.delete('value2');
+```
+
+
+
+### content management system
+
+Content Management in React refers to the practice of managing and displaying dynamic content within a React application. This dynamic content can include text, images, videos, and other media, and it's typically retrieved from various sources such as databases, content management systems (CMS), APIs, or external services. Content management is a crucial aspect of web development, especially when building websites or applications that require frequent updates and content changes. Here are key aspects of content management in React:
