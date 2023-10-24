@@ -815,6 +815,8 @@ The time complexity of the `findMatchingIndex` function is O(log n), where "n" i
 
 https://leetcode.com/discuss/interview-question/3060829/Goldman-Sachs-Imp-Questions/1763364
 
+https://practice.geeksforgeeks.org/explore?page=1&company[]=Goldman%20Sachs&sortBy=submissions
+
 
 
 
