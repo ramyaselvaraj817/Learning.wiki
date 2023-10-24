@@ -791,11 +791,14 @@ const result = findMatchingIndex(sortedArray);
 console.log(`Matching index: ${result}`);
 ```
 
+https://www.geeksforgeeks.org/goldman-sachs-interview-preparation/
+
 The time complexity of the `findMatchingIndex` function is O(log n), where "n" is the length of the sorted array.
 
 1. First repeating character in a string
 2. unique paths - Dynamic programming
 3. House robber leetcode
+
 
 * [Given a string, find its first non-repeating character](http://www.geeksforgeeks.org/given-a-string-find-its-first-non-repeating-character/)
 * [Dynamic Programming | Set 11 (Egg Dropping Puzzle)](http://www.geeksforgeeks.org/dynamic-programming-set-11-egg-dropping-puzzle/)
