@@ -716,3 +716,79 @@ function trap(height) {
 
 ```
 
+## Binary Search Tree
+
+### finding a node with a specific value in a Binary Search Tree (BST)
+
+**Finding a Node in a BST:**
+
+```javascript
+class TreeNode {
+  constructor(value) {
+    this.value = value;
+    this.left = null;
+    this.right = null;
+  }
+}
+
+function findNode(root, target) {
+  if (!root) {
+    return null;
+  }
+
+  if (root.value === target) {
+    return root;
+  } else if (root.value > target) {
+    return findNode(root.left, target);
+  } else {
+    return findNode(root.right, target);
+  }
+}
+
+// Example usage:
+const root = new TreeNode(10);
+root.left = new TreeNode(5);
+root.right = new TreeNode(15);
+root.left.left = new TreeNode(3);
+root.left.right = new TreeNode(7);
+
+const targetValue = 7;
+const foundNode = findNode(root, targetValue);
+
+if (foundNode) {
+  console.log(`Found node with value ${targetValue}: ${foundNode.value}`);
+} else {
+  console.log(`Node with value ${targetValue} not found.`);
+}
+```
+
+The time complexity of the `findNode` function is O(h), where "h" is the height of the BST. In a balanced BST, the average time complexity is O(log n), where "n" is the number of nodes. In the worst case (highly unbalanced tree), it can be O(n).
+
+## **Finding a Value Matching Its Index in a Sorted Array:**
+
+```javascript
+function findMatchingIndex(arr) {
+  let left = 0;
+  let right = arr.length - 1;
+
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
+    if (arr[mid] === mid) {
+      return mid;
+    } else if (arr[mid] > mid) {
+      right = mid - 1;
+    } else {
+      left = mid + 1;
+    }
+  }
+
+  return -1; // No matching index found
+}
+
+// Example usage:
+const sortedArray = [-10, -5, 2, 3, 7, 9, 12, 30];
+const result = findMatchingIndex(sortedArray);
+console.log(`Matching index: ${result}`);
+```
+
+The time complexity of the `findMatchingIndex` function is O(log n), where "n" is the length of the sorted array.
