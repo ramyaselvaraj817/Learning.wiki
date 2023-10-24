@@ -797,21 +797,21 @@ The time complexity of the `findMatchingIndex` function is O(log n), where "n" i
 2. unique paths - Dynamic programming
 3. House robber leetcode
 
-[Given a string, find its first non-repeating character](http://www.geeksforgeeks.org/given-a-string-find-its-first-non-repeating-character/)
-[Dynamic Programming | Set 11 (Egg Dropping Puzzle)](http://www.geeksforgeeks.org/dynamic-programming-set-11-egg-dropping-puzzle/)
-[Check if two arrays are equal or not](http://www.geeksforgeeks.org/check-if-two-arrays-are-equal-or-not/)
-[Sort an array in wave form](http://www.geeksforgeeks.org/sort-array-wave-form-2/)
-[Ugly Numbers](http://www.geeksforgeeks.org/ugly-numbers/)
-[Reverse words in a given string](http://www.geeksforgeeks.org/reverse-words-in-a-given-string/)
-[Find Excel column name from a given column number](http://www.geeksforgeeks.org/find-excel-column-name-given-number/)
-[Given only a pointer/reference to a node to be deleted in a singly linked list, how do you delete it?](http://www.geeksforgeeks.org/given-only-a-pointer-to-a-node-to-be-deleted-in-a-singly-linked-list-how-do-you-delete-it/)
-[How to determine if a binary tree is height-balanced?](http://www.geeksforgeeks.org/how-to-determine-if-a-binary-tree-is-balanced/)
-[Write a function to get the intersection point of two Linked Lists.](http://www.geeksforgeeks.org/write-a-function-to-get-the-intersection-point-of-two-linked-lists/)
-[Implement Queue using Stacks](http://www.geeksforgeeks.org/queue-using-stacks/)
-[Merge Sort](http://www.geeksforgeeks.org/merge-sort/)
-[Queue | Set 1 (Introduction and Array Implementation)](http://www.geeksforgeeks.org/queue-set-1introduction-and-array-implementation/)
-[QuickSort](http://www.geeksforgeeks.org/quick-sort/)
-[Flattening a Linked List](http://www.geeksforgeeks.org/flattening-a-linked-list/)
+* [Given a string, find its first non-repeating character](http://www.geeksforgeeks.org/given-a-string-find-its-first-non-repeating-character/)
+* [Dynamic Programming | Set 11 (Egg Dropping Puzzle)](http://www.geeksforgeeks.org/dynamic-programming-set-11-egg-dropping-puzzle/)
+* [Check if two arrays are equal or not](http://www.geeksforgeeks.org/check-if-two-arrays-are-equal-or-not/)
+* [Sort an array in wave form](http://www.geeksforgeeks.org/sort-array-wave-form-2/)
+* [Ugly Numbers](http://www.geeksforgeeks.org/ugly-numbers/)
+* [Reverse words in a given string](http://www.geeksforgeeks.org/reverse-words-in-a-given-string/)
+* [Find Excel column name from a given column number](http://www.geeksforgeeks.org/find-excel-column-name-given-number/)
+* [Given only a pointer/reference to a node to be deleted in a singly linked list, how do you delete it?](http://www.geeksforgeeks.org/given-only-a-pointer-to-a-node-to-be-deleted-in-a-singly-linked-list-how-do-you-delete-it/)
+* [How to determine if a binary tree is height-balanced?](http://www.geeksforgeeks.org/how-to-determine-if-a-binary-tree-is-balanced/)
+* [Write a function to get the intersection point of two Linked Lists.](http://www.geeksforgeeks.org/write-a-function-to-get-the-intersection-point-of-two-linked-lists/)
+* [Implement Queue using Stacks](http://www.geeksforgeeks.org/queue-using-stacks/)
+* [Merge Sort](http://www.geeksforgeeks.org/merge-sort/)
+* [Queue | Set 1 (Introduction and Array Implementation)](http://www.geeksforgeeks.org/queue-set-1introduction-and-array-implementation/)
+* [QuickSort](http://www.geeksforgeeks.org/quick-sort/)
+* [Flattening a Linked List](http://www.geeksforgeeks.org/flattening-a-linked-list/)
 
 https://leetcode.com/discuss/interview-question/3060829/Goldman-Sachs-Imp-Questions/1763364
 
@@ -832,15 +832,15 @@ https://practice.geeksforgeeks.org/explore?page=1&company[]=Goldman%20Sachs&sort
 
 Interview Kickstart
 
-You have a sorted array arr[] of distinct integers. Arrange the elements into a sequence such that arr[1] >= arr[2] <= arr[3] >= arr[4] <= arr[5]..
-Find the contiguous subarray within an array, A of length N, which has the largest sum.
-What is a linked list, and what are its types? 
-Can doubly-linked be implemented using a single pointer variable in every node? 
-Given a list of nonnegative integers, arrange them such that they form the largest number. For example:  Given [3, 30, 34, 5, 9], the largest formed number is 9534330.
-How will you implement a queue using a stack? 
-Can you check if a given Binary Tree is BST or not? 
-Given a positive integer n and a string s consisting only of letters D or I, you have to find any permutation of the first n positive integer that satisfies the given input string. D means the next number is smaller, while I means the next number is greater. Note that the length of given string s will always equal to n - 1, and the solution should be in linear time and space. 
-Which data structures are used for the BFS and DFS of a graph?
-What are Infix, prefix, Postfix notations?
-Given an array, find the pivot/position where the left sum of the array is equal to the right sum.
-Given an array, find the minimum length sub-array with a given sum.
+* You have a sorted array arr[] of distinct integers. Arrange the elements into a sequence such that arr[1] >= arr[2] <= arr[3] >= arr[4] <= arr[5]..
+* Find the contiguous subarray within an array, A of length N, which has the largest sum.
+* What is a linked list, and what are its types? 
+* Can doubly-linked be implemented using a single pointer variable in every node? 
+* Given a list of nonnegative integers, arrange them such that they form the largest number. For example:  Given [3, 30, 34, 5, 9], the largest formed number is 9534330.
+* How will you implement a queue using a stack? 
+* Can you check if a given Binary Tree is BST or not? 
+* Given a positive integer n and a string s consisting only of letters D or I, you have to find any permutation of the first n positive integer that satisfies the given input string. D means the next number is smaller, while I means the next number is greater. Note that the length of given string s will always equal to n - 1, and the solution should be in linear time and space. 
+* Which data structures are used for the BFS and DFS of a graph?
+* What are Infix, prefix, Postfix notations?
+* Given an array, find the pivot/position where the left sum of the array is equal to the right sum.
+* Given an array, find the minimum length sub-array with a given sum.
