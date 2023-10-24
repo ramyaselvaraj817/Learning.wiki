@@ -4,6 +4,7 @@
 * [React Coding](https://github.com/ramyaselvaraj817/interview/wiki/React-Interview-Coding)
 * [Javascript coding](https://github.com/ramyaselvaraj817/interview/wiki/Javascript-coding-round)
 * [JS ](https://github.com/ramyaselvaraj817/interview/wiki/JS-Coding)
+* [React-Components](https://github.com/ramyaselvaraj817/interview/wiki/React-Components)
 
 # React
 *  [React Overview](https://github.com/ramyaselvaraj817/interview/wiki/React-overview)
