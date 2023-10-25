@@ -341,76 +341,84 @@ export default App;
 
 ```jsx
 
-import React, { useState } from 'react';
-import './Popover.css'; // Import your CSS file
+import { useState } from "react";
 
-const Popover = ({ content, children }) => {
-  const [showPopover, setShowPopover] = useState(false);
+const popOverWrapper = {
+  position: "relative",
+  display: "inline-block",
+};
 
-  const togglePopover = () => {
-    setShowPopover(!showPopover);
+const triggerContent = {
+  cursor: "pointer",
+};
+
+const PopOverChild = ({ content, children, position }) => {
+  const calculatePopoverStyles = (position) => {
+    const baseStyles = {
+      position: "absolute",
+      backgroundColor: "#fff",
+      border: "1px solid #ccc",
+      boxShadow: "0 2px 4px rgba(0, 0, 0, 0.2)",
+      padding: "10px",
+      zIndex: 100,
+      display: "block",
+      minWidth: "200px",
+      maxWidth: "300px",
+      borderRadius: "4px",
+      color: "#333",
+      fontSize: "14px",
+    };
+
+    switch (position) {
+      case "bottom":
+        return {
+          ...baseStyles,
+          top: "100%",
+        };
+      case "top":
+        return {
+          ...baseStyles,
+          bottom: "100%",
+        };
+      case "right":
+        return {
+          ...baseStyles,
+          left: "100%",
+        };
+      case "left":
+        return {
+          ...baseStyles,
+          right: "100%",
+        };
+      default:
+        return baseStyles;
+    }
+  };
+
+  const [showpopover, setShowpopover] = useState(false);
+
+  const togglePopOver = () => {
+    setShowpopover(!showpopover);
   };
 
   return (
-    <div className="popover-container">
-      <div className="popover-trigger" onClick={togglePopover}>
+    <div style={popOverWrapper}>
+      <div style={triggerContent} onClick={togglePopOver}>
         {children}
       </div>
-      {showPopover && <div className="popover-content">{content}</div>}
+      {showpopover && (
+        <div style={calculatePopoverStyles(position)}>{content}</div>
+      )}
     </div>
   );
 };
 
-export default Popover;
+export default PopOverChild;
 
 
-/* Popover container styles */
-.popover-container {
-  position: relative;
-  display: inline-block;
-}
-
-/* Popover trigger button styles (customize as needed) */
-.popover-trigger {
-  cursor: pointer;
-  user-select: none;
-}
-
-/* Popover content styles (customize as needed) */
-.popover-content {
-  position: absolute;
-  background-color: #fff;
-  border: 1px solid #ccc;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  padding: 10px;
-  z-index: 100;
-  top: 100%;
-  left: 0;
-  display: block;
-  min-width: 200px;
-  max-width: 300px;
-  border-radius: 4px;
-  color: #333;
-  margin-top: 8px;
-  font-size: 14px;
-}
-
-
-import React from 'react';
-import Popover from './Popover';
-
-const App = () => {
-  return (
-    <div>
-      <Popover content="This is a popover!">
-        <button>Open Popover</button>
-      </Popover>
-    </div>
-  );
-};
-
-export default App;
-
+<PopOverChild content="Hello this is a popover" position="top">
+        <button>Click PopOver</button>
+</PopOverChild>
 
 
 ```
