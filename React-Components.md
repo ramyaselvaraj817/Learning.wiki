@@ -422,3 +422,96 @@ export default PopOverChild;
 
 
 ```
+
+## 6. Accordion 
+
+```jsx
+
+import React, { useState } from 'react';
+import './Accordion.css'; // Import your CSS file
+
+const Accordion = ({ items }) => {
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  const onTitleClick = (index) => {
+    setActiveIndex(index === activeIndex ? null : index);
+  };
+
+  return (
+    <div className="accordion">
+      {items.map((item, index) => (
+        <div className="accordion-item" key={index}>
+          <div
+            className={`accordion-title ${activeIndex === index ? 'active' : ''}`}
+            onClick={() => onTitleClick(index)}
+          >
+            {item.title}
+          </div>
+          {activeIndex === index && (
+            <div className="accordion-content">{item.content}</div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Accordion;
+
+
+import React from 'react';
+import Accordion from './Accordion';
+
+const items = [
+  {
+    title: 'Section 1',
+    content: 'Content for section 1 goes here.',
+  },
+  {
+    title: 'Section 2',
+    content: 'Content for section 2 goes here.',
+  },
+  // Add more sections as needed
+];
+
+function App() {
+  return (
+    <div>
+      <h1>Accordion Example</h1>
+      <Accordion items={items} />
+    </div>
+  );
+}
+
+export default App;
+
+
+
+/* Add your custom styles for the Accordion component here */
+
+.accordion {
+  width: 100%;
+}
+
+.accordion-item {
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+.accordion-title {
+  cursor: pointer;
+  background-color: #f0f0f0;
+  padding: 10px;
+}
+
+.accordion-title.active {
+  background-color: #e0e0e0;
+}
+
+.accordion-content {
+  padding: 10px;
+}
+
+
+
+```
