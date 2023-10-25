@@ -336,3 +336,81 @@ export default App;
 
 
 ```
+
+## 5. PopOver
+
+```jsx
+
+import React, { useState } from 'react';
+import './Popover.css'; // Import your CSS file
+
+const Popover = ({ content, children }) => {
+  const [showPopover, setShowPopover] = useState(false);
+
+  const togglePopover = () => {
+    setShowPopover(!showPopover);
+  };
+
+  return (
+    <div className="popover-container">
+      <div className="popover-trigger" onClick={togglePopover}>
+        {children}
+      </div>
+      {showPopover && <div className="popover-content">{content}</div>}
+    </div>
+  );
+};
+
+export default Popover;
+
+
+/* Popover container styles */
+.popover-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Popover trigger button styles (customize as needed) */
+.popover-trigger {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Popover content styles (customize as needed) */
+.popover-content {
+  position: absolute;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  z-index: 100;
+  top: 100%;
+  left: 0;
+  display: block;
+  min-width: 200px;
+  max-width: 300px;
+  border-radius: 4px;
+  color: #333;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+
+import React from 'react';
+import Popover from './Popover';
+
+const App = () => {
+  return (
+    <div>
+      <Popover content="This is a popover!">
+        <button>Open Popover</button>
+      </Popover>
+    </div>
+  );
+};
+
+export default App;
+
+
+
+```
