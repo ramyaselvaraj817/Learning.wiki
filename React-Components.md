@@ -515,3 +515,95 @@ export default App;
 
 
 ```
+## 7. Image Carousel
+
+```jsx
+
+import React, { useState } from 'react';
+import './ImageCarousel.css'; // Import your CSS file
+
+const ImageCarousel = ({ images }) => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const nextImage = () => {
+    setCurrentImageIndex((currentImageIndex + 1) % images.length);
+  };
+
+  const prevImage = () => {
+    setCurrentImageIndex(
+      currentImageIndex === 0 ? images.length - 1 : currentImageIndex - 1
+    );
+  };
+
+  return (
+    <div className="image-carousel">
+      <button className="carousel-button" onClick={prevImage}>
+        &lt;
+      </button>
+      <img
+        src={images[currentImageIndex]}
+        alt={`Image ${currentImageIndex + 1}`}
+        className="carousel-image"
+      />
+      <button className="carousel-button" onClick={nextImage}>
+        &gt;
+      </button>
+    </div>
+  );
+};
+
+export default ImageCarousel;
+
+
+import React from 'react';
+import ImageCarousel from './ImageCarousel';
+
+const images = [
+  'image1.jpg',
+  'image2.jpg',
+  'image3.jpg',
+  // Add more image URLs as needed
+];
+
+function App() {
+  return (
+    <div>
+      <h1>Image Carousel Example</h1>
+      <ImageCarousel images={images} />
+    </div>
+  );
+}
+
+export default App;
+
+
+/* Add your custom styles for the ImageCarousel component here */
+
+.image-carousel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.carousel-button {
+  font-size: 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  padding: 10px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.carousel-image {
+  max-width: 100%;
+  max-height: 300px; /* Adjust the height as needed */
+  object-fit: cover;
+}
+
+
+
+```
