@@ -258,3 +258,81 @@ CSS
 
 
 ```
+
+## 4. Context Menu
+
+```jsx
+import React, { useState } from 'react';
+
+const ContextMenu = ({ isVisible, top, left, items, onClose }) => {
+  if (!isVisible) {
+    return null;
+  }
+
+  const menuStyle = {
+    position: 'fixed',
+    top: `${top}px`,
+    left: `${left}px`,
+    backgroundColor: 'white',
+    border: '1px solid #ccc',
+    boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.2)',
+    zIndex: 1000,
+  };
+
+  const handleItemClick = (item) => {
+    onClose();
+    item.action(); // Execute the action associated with the clicked item
+  };
+
+  return (
+    <div style={menuStyle}>
+      <ul>
+        {items.map((item, index) => (
+          <li key={index} onClick={() => handleItemClick(item)}>
+            {item.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+const App = () => {
+  const [contextMenu, setContextMenu] = useState({
+    isVisible: false,
+    top: 0,
+    left: 0,
+    items: [],
+  });
+
+  const handleContextMenu = (event) => {
+    event.preventDefault();
+
+    setContextMenu({
+      isVisible: true,
+      top: event.clientY,
+      left: event.clientX,
+      items: [
+        { label: 'Option 1', action: () => alert('Option 1 clicked') },
+        { label: 'Option 2', action: () => alert('Option 2 clicked') },
+      ],
+    });
+  };
+
+  const closeContextMenu = () => {
+    setContextMenu({ isVisible: false });
+  };
+
+  return (
+    <div onContextMenu={handleContextMenu}>
+      <h1>Right-click me for context menu</h1>
+      <ContextMenu {...contextMenu} onClose={closeContextMenu} />
+    </div>
+  );
+};
+
+export default App;
+
+
+
+```
