@@ -119,6 +119,142 @@ const Login = () => {
 export default Login;
 
 
+```
+
+## 2. Grocery
+
+```jsx
+
+import { useState, useEffect } from "react";
+import "./Grocery.css";
+
+const Grocery = () => {
+  const [input, setInput] = useState(0);
+  const [linesArray, setLinesArray] = useState([
+    [2, 3, 4],
+    [1, 4, 5],
+    [3],
+    [4],
+    [2],
+  ]);
+
+  const handleInputChange = (e) => {
+    setInput(e.target.value);
+  };
+  const handleCheckout = () => {
+    let leastAmount = Number.MAX_SAFE_INTEGER;
+    let leastItemArray;
+    debugger;
+    for (let line of linesArray) {
+      let sum = line.reduce((acc, curr) => acc + curr);
+      if (sum < leastAmount) {
+        leastAmount = sum;
+        leastItemArray = line;
+      }
+    }
+    leastItemArray.push(input);
+    setInput(0);
+  };
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setLinesArray((prevState) => {
+        return prevState.map((line) => {
+          return [line[0] > 0 ? line[0] - 1 : line.slice(2), ...line.slice(1)];
+        });
+      });
+    }, 1000);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, []);
+  return (
+    <section>
+      <h2>Grocery Checkout Page</h2>
+      <div>
+        <label htmlFor="groceryInput">Enter Items</label>
+        <input
+          type="number"
+          id="groceryInput"
+          value={input}
+          onChange={handleInputChange}
+        />
+      </div>
+      <div className="lines__array">
+        {linesArray.map((line) => (
+          <div>
+            {line.map((item) => (
+              <div>{item}</div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <button onClick={handleCheckout}>Submit</button>
+    </section>
+  );
+};
+
+export default Grocery;
+
+
+
+
+```
+
+## 3. Star Component
+
+```jsx
+import { useState } from "react";
+import "./Star.css";
+
+const StarRating = () => {
+  const [rating, setRating] = useState(2);
+
+  const handleRateChange = (i) => {
+    setRating(i);
+  };
+
+  const renderRating = () => {
+    let starsArray = [];
+    for (let i = 1; i <= 5; i++) {
+      let starClass = i <= rating ? "filled" : "empty";
+      starsArray.push(
+        <span
+          className={starClass}
+          index={i}
+          onClick={() => handleRateChange(i)}
+        >
+          ✰
+        </span>
+      );
+    }
+    return starsArray;
+  };
+
+  return (
+    <section>
+      <h2>Star Rating Component</h2>
+      <div>{renderRating()}</div>
+    </section>
+  );
+};
+
+export default StarRating;
+
+CSS
+
+.filled {
+  font-size: 24px;
+  color: orange;
+  cursor: pointer;
+}
+
+.empty {
+  font-size: 24px;
+  color: grey;
+  cursor: pointer;
+}
 
 
 ```
