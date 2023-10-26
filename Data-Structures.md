@@ -789,12 +789,128 @@ function findMatchingIndex(arr) {
 const sortedArray = [-10, -5, 2, 3, 7, 9, 12, 30];
 const result = findMatchingIndex(sortedArray);
 console.log(`Matching index: ${result}`);
-```
-
-https://www.geeksforgeeks.org/goldman-sachs-interview-preparation/
 
 The time complexity of the `findMatchingIndex` function is O(log n), where "n" is the length of the sorted array.
+```
 
+## Goldman sachs
+
+### 1. Given a string, find its first non-repeating character
+```jsx
+
+function solution (input) {
+    var obj = {};
+    for (let i = 0; i < input.length; i++) {
+        if (obj.hasOwnProperty(input[i])) {
+            obj[input[i]] += 1;
+        } else {
+            obj[input[i]] = 1;
+        }
+    }
+    for (let i = 0; i < input.length; i++) {
+        if (obj[input[i]] === 1) {
+            return input[i];
+        }
+    }
+}
+
+
+
+```
+
+### 2. Egg Dropping Puzzle
+
+```jsx
+
+ /* Function to get minimum number of  trials needed in worst case with n  eggs and k floors */
+
+    function eggDrop(n,k)
+    {
+     
+        // If there are no floors, then 
+        // no trials needed. OR if there 
+        // is one floor, one trial needed. 
+
+        if (k == 1 || k == 0)
+            return k; 
+         
+        // We need k trials for one egg 
+        // and k floors 
+
+        if (n == 1)
+            return k; 
+         
+        let min = Number.MAX_VALUE;
+        let x, res; 
+         
+        // Consider all droppings from 
+        // 1st floor to kth floor and 
+        // return the minimum of these 
+        // values plus 1.
+
+        for (x = 1; x <= k; x++)
+        {
+            res = Math.max(eggDrop(n - 1, x - 1), 
+                           eggDrop(n, k - x)); 
+            if (res < min)
+                min = res;
+        }
+        return min + 1;
+    }
+
+```
+### 3. Check if two arrays are equal or not
+
+```jsx
+
+function areEqual(arr1, arr2)
+    {
+        let N = arr1.length;
+        let M = arr2.length;
+ 
+        // If lengths of array are not equal means
+        // array are not equal
+        if (N != M)
+            return false;
+ 
+        // Sort both arrays
+        arr1.sort();
+        arr2.sort();
+ 
+        // Linearly compare elements
+        for (let i = 0; i < N; i++)
+            if (arr1[i] != arr2[i])
+                return false;
+ 
+        // If all elements were same.
+        return true;
+    }
+
+```
+
+### 4. Reverse words in given string
+
+```jsx
+function reverseWords(str) {
+  // Split the string into words using spaces as the delimiter
+  const words = str.split(' ');
+
+  // Reverse the order of the words
+  const reversedWords = words.reverse();
+
+  // Join the reversed words back into a string
+  const reversedString = reversedWords.join(' ');
+
+  return reversedString;
+}
+
+const input = "Hello World";
+const reversed = reverseWords(input);
+console.log(reversed); // Output: "World Hello"
+
+```
+
+### 5. 
 1. First repeating character in a string
 2. unique paths - Dynamic programming
 3. House robber leetcode
